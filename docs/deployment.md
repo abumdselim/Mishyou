@@ -41,3 +41,19 @@ environment. Never commit these.
 Cloudflare Dashboard → Workers & Pages → mishu → Deployments → Roll back to
 any previous deployment. Or: `git checkout <sha> && npm run build && npx
 wrangler pages deploy out --project-name=mishu`.
+
+## v2.0 (2026-12-23) — the cinematic rebuild
+
+- Hero: dark charcoal field, B&W cut-out portrait (rembg + filmic curve),
+  CSS focus light + film grain, zoom-out settle + scroll drift.
+- Transitions FIXED: GSAP was stacking yPercent on a parsed pixel offset
+  (curtain permanently offscreen). All curtain tweens now use explicit
+  fromTo with y:0 — cover/reveal visible on every navigation.
+- Scrolled header: full bar glides down (wordmark left, Menu pill right),
+  replaces the scale-pop hamburger.
+- Menu: nav vertically centered, generous link rhythm, hover slide.
+- Footer: Quick Links + Contributions columns.
+- Type scale +1 notch; all soft text brightened (no washed-out gray);
+  em dashes removed from all visible copy; mobile headings left-aligned.
+- Perf: idle-stop cursor ticker, will-change cleanup, bg-scrub transition
+  removed, 60fps verified on animated scroll.
