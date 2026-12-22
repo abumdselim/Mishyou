@@ -15,7 +15,10 @@
 - Production static export verified at 1440/768/375 (screenshots in the build
   log): no horizontal overflow, no console errors, fonts/images loaded,
   transition and toggle flows tested headless.
-- Deployed: pushed to github.com/abumdselim/Mishyou, served on Cloudflare.
+- Deployed LIVE: https://mishu.dev (+ www) on Cloudflare Pages (project `mishu`,
+  alias mishu-3yc.pages.dev). Domain cut over from the old `mishu-site` Worker;
+  all app worker routes (mishu.dev/app*, /ii*, /iileads*, /LEADBD_*) and email
+  routing verified intact after cutover. See docs/deployment.md.
 
 ## Owner-review items (drafts, marked — not placeholders in UI)
 

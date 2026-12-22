@@ -1,43 +1,43 @@
 # Deployment
 
-## Target
+## Current live state (2026-12-23)
 
-Static export (`out/`) on **Cloudflare Pages**, project `mishu`, custom domain
-`mishu.dev` (owner-managed DNS). Repository: `github.com/abumdselim/Mishyou`.
+- **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
+- **https://www.mishu.dev** — also attached (same deployment)
+- Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
+  is taken by another account; the production alias is mishu-3yc.pages.dev)
+- Repo: `github.com/abumdselim/Mishyou` (branch `main`)
 
-## Commands (run from the repo root)
+### DNS / routing state on the mishu.dev zone (Cloudflare)
+
+| Record | Points to | Note |
+|---|---|---|
+| `mishu.dev` CNAME (proxied) | `mishu-3yc.pages.dev` | apex flattened, serves the portfolio |
+| `www.mishu.dev` CNAME (proxied) | `mishu-3yc.pages.dev` | |
+| `new.mishu.dev` AAAA 100:: | Worker `mishu-portfolio` | previous iteration, kept |
+| `test.mishu.dev` AAAA 100:: | Worker `premium-portfolio` | kept |
+| `bot.mishu.dev` AAAA 100:: | Worker `mishu-bot` | kept |
+| `phs.mishu.dev` AAAA 100:: | Worker `phs-bridge` | kept |
+| MX ×3 + SPF + DKIM TXT | Cloudflare Email Routing + Resend | untouched — hi@mishu.dev unaffected |
+
+Worker **routes** on the zone are untouched, so the apps keep serving from
+`mishu.dev/app*`, `mishu.dev/ii*`, `mishu.dev/iileads*`, `mishu.dev/LEADBD_*`
+(verified 200 after cutover). The previous root site (`mishu-site` Worker
+custom domain on mishu.dev/www) was detached when the domain moved to Pages —
+the Worker itself still exists if anything needs recovering.
+
+## Redeploy (run from the repo root)
 
 ```bash
-npm run build                                   # produces ./out
+npm run build
 npx wrangler pages deploy out --project-name=mishu --branch=main
 ```
 
-Wrangler authenticates via `CLOUDFLARE_API_TOKEN` (account-scoped token held by
-the owner; never committed, passed as an environment variable at deploy time).
-
-## Custom domain
-
-Cloudflare Pages → mishu project → Custom domains → add `mishu.dev`
-(CNAME to `<project>.pages.dev`, or the apex via Cloudflare DNS on the same
-account — automatic once the zone is in the account).
+Wrangler needs `CLOUDFLARE_API_TOKEN` (+ `CLOUDFLARE_ACCOUNT_ID`) in the
+environment. Never commit these.
 
 ## Rollback
 
-Pages keeps every deployment: Dashboard → Deployments → "Roll back to this
-deployment". Or redeploy a previous commit:
-
-```bash
-git checkout <previous-tag> && npm run build && npx wrangler pages deploy out --project-name=mishu
-```
-
-## CI note
-
-The repo has no workflow yet (kept minimal for v1). A GitHub Actions workflow
-can later run `npm run build` + deploy on push to `main` using a repo secret
-`CLOUDFLARE_API_TOKEN` (Pages:Edit scoped). Ask the owner before adding.
-
-## Security
-
-- No secrets in the repo (`.gitignore` covers `.env*`).
-- Static site: nothing server-rendered, no runtime credentials in the bundle.
-- The contact form is a `mailto:` handoff — no data ever touches a server.
+Cloudflare Dashboard → Workers & Pages → mishu → Deployments → Roll back to
+any previous deployment. Or: `git checkout <sha> && npm run build && npx
+wrangler pages deploy out --project-name=mishu`.
