@@ -1,0 +1,86 @@
+# DESIGN SYSTEM — philosophy, tokens, components
+
+Derived from the owner's measured research of dennissnellenberg.com and adapted
+to Mishu's identity. This document is binding for visual changes.
+
+## Philosophy
+
+- **One motif, reused**: dark charcoal curtains and hems with wide flat arcs
+  cover and reveal everything — preloader, page transitions, footer entrance,
+  menu edge. The arc is the brand gesture.
+- **Everything decays, nothing snaps**: scroll lerps at 0.1, the pointer drags
+  three lerped ghosts, buttons chase for 1.5s and return elastically, text
+  unmasks word-by-word and re-arms when you scroll back.
+- **Motion never touches layout**: transforms and opacity only (CLS 0 target).
+- **Editorial minimalism**: no decoration that isn't information. The h5-label
+  (.6em uppercase +.05em, 50% opacity) is the signature typographic voice.
+- **Rhythm from the viewport**: section padding `clamp(5em, 21vh, 12em)`,
+  container padding `clamp(1.25rem, 8vw, 7.5rem)` — space scales with the screen.
+
+## Palette
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-text` | `#1C1D20` | primary text |
+| `--color-bg` | `#FFFFFF` | page background |
+| `--color-bg-alt` | `#E9EAEB` | services/research wash |
+| `--color-bg-dark` | `#141517` | curtain, menu, footer, case-next |
+| `--color-bg-hero` | `#999D9E` | hero gray |
+| `--color-blue` | `#455CE9` | the single accent: links, fills, active |
+| `--color-border` | `rgba(28,29,32,.175)` | hairlines (`.225` ≤540px) |
+
+Blue is the only accent. It appears as: text links, button fill wipe, active
+nav, marquee dots, hamburger active, ::selection.
+
+## Type
+
+Instrument Sans (OFL, next/font) — the licensed-safe stand-in for Neue Montreal.
+Noto Sans Bengali for the Bangla greeting in the preloader.
+
+| Class | Size | Notes |
+|---|---|---|
+| `h1` | `clamp(3.25em,7vw,8em)*.875` / 1.065 | page titles |
+| `.h2` | `clamp(3.25em,5vw,4.5em)*.75` | section titles, footer CTA |
+| `.h3` | `clamp(2.66em,4.65vw,5.32em)` | sub-sections |
+| `.h4` | `clamp(1.55em,2.3vw,2.5em)` / 1.45 | intro lead |
+| `.h5-label` | `.6em` uppercase `+.05em` 50% | the micro-label, everywhere |
+| `.big-name` | `max(9em,15vw)` (`max(4.5em,18.5vw)` ≤540) | hero name band |
+| `.p-big` / `.p-small` | 1.2em / .8em | lead / fine print |
+
+Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
+
+## Interaction catalogue (closed set)
+
+| Interaction | Key constants (lib/motion-config.ts) |
+|---|---|
+| Preloader | 9 greetings ×150ms, y−50 fade .8s power4.out; exit .8s power4.inOut; hem 10vh→0 1s |
+| Page transition | cover .5s power4.in → reveal .8s power3.inOut; hem .85s; destination word .8s power4.out; 7s timeout |
+| once-in | from 50vh (12vh mobile), 1.5s expo.out stagger .07 home / 1s .05 pages |
+| Smooth scroll | Lenis lerp 0.1, native on touch |
+| Hero parallax | portrait +306px, role −45px, name −337px x (all ×vw/1440 on small screens); arrow 90° ≥721px |
+| Magnetic | budgets 50/24/20/100/25 (text ½), chase 1.5s power4.out, return elastic 1.5s; off ≤540px |
+| Fill wipe | circle 150%×200% slides through centre, .6s power2.inOut; label colour .3s (+.3 leave delay) |
+| Cursor | 3 layers ÷12/÷7/÷6; disc+label inflate .4s (0.34,1,.64,1); ×1.66 on tiles; preview strip .6s power2.inOut |
+| Work rows | 44/20/22/14 grid; hover: title −0.1×pad, meta +0.1×pad, siblings dim .33 |
+| Word masks | y 110%→0, 1s power3.out, stagger .01, reversible (restart…reset) |
+| Fade-ins | y 2em, 1.75s expo.out |
+| Marquee | 18s loop, direction flips with scroll, no velocity scaling |
+| Menu | panel .8s cubic(.7,0,.2,1); arc 6vw→0 .85s; links 15vw delays .1–.22; backdrop .35; Escape closes |
+| Footer | hem 7.5vh→0 scrub; 1s clock (Asia/Dhaka) |
+| View toggle | fade .25 → 700ms deterministic jump → swap → fade-in; 14-day persistence |
+
+## States & accessibility
+
+- `prefers-reduced-motion`: Lenis off, preloader skipped, curtain transitions
+  become instant settles, reveals/marquee/parallax disabled. Hamburger always visible.
+- Focus: visible 2px blue outline, skip-to-content link, menu is a labelled
+  dialog, form fields have real `<label>`s, honeypot hidden field.
+- Touch: no hover dependence — cursor/magnetics/fill previews are gated to
+  `(hover:hover)(pointer:fine) >540px`; rows/tiles remain plain taps.
+
+## What to avoid
+
+- No gradients-as-decoration, no glow blobs, no stock themes, no emoji icons.
+- No new interactions outside the catalogue above without the owner's ask.
+- No layout-animating properties (width/height/top/left) except the
+  hem/flattening arcs which are scrub-driven by design.
