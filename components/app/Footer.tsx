@@ -1,13 +1,15 @@
 'use client';
 /**
  * Footer.tsx — dark footer with the rounded hem that scrubs flat as the
- * section rises (research §A 20), the magnetic circle CTA (100/50) and the
- * 1s-tick local clock (Asia/Dhaka).
+ * section rises (research §A 20), the magnetic circle CTA (100/50), the
+ * Quick Links / Contributions columns (owner request) and the 1s-tick local
+ * clock (Asia/Dhaka).
  */
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
 import { M } from '@/lib/motion-config';
-import { site, socials } from '@/content/site';
+import { site, socials, navLinks } from '@/content/site';
+import { projects } from '@/content/projects';
 import { SocialIcon, ArrowIcon } from '@/components/icons';
 
 function Clock() {
@@ -30,7 +32,7 @@ function Clock() {
 
   return (
     <span className="clock" ref={ref} aria-live="off">
-      —
+      &nbsp;
     </span>
   );
 }
@@ -87,9 +89,36 @@ export default function Footer() {
           </a>
         </div>
 
+        <div className="footer__columns">
+          <nav className="footer__col" aria-label="Quick links">
+            <p className="h5-label footer__col-title">Quick Links</p>
+            <ul className="footer__links">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} data-transition-label={link.label}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="footer__col">
+            <p className="h5-label footer__col-title">Contributions</p>
+            <ul className="footer__links">
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/work/${p.slug}`} data-transition-label={p.title}>
+                    {p.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
         <div className="footer__bottom">
           <p className="h5-label">
-            © {new Date().getFullYear()} {site.name} — {site.version}
+            &copy; {new Date().getFullYear()} {site.name} · {site.version}
           </p>
           <div className="social-icons on-dark">
             {socials.map((s) => (

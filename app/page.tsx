@@ -7,7 +7,6 @@ import Footer from '@/components/app/Footer';
 import Reveal from '@/components/app/Reveal';
 import { ArrowIcon } from '@/components/icons';
 import { researchAreas, site } from '@/content/site';
-import { projects } from '@/content/projects';
 
 export default function HomePage() {
   return (
@@ -18,7 +17,7 @@ export default function HomePage() {
       <section className="section container intro">
         <Reveal>
           <p className="p-big" data-reveal="words">
-            I&apos;m the founder of Intactic — a design-led software company from
+            I&apos;m the founder of Intactic, a design-led software company from
             Dhaka and Singapore. I design and engineer websites, SaaS platforms
             and AI-driven systems: products built with care, from first sketch
             to production.
@@ -34,15 +33,12 @@ export default function HomePage() {
       </section>
 
       {/* ---- works ------------------------------------------------------- */}
-      <section className="section container" id="works" aria-label="Selected works">
+      <section className="section container" id="works" aria-label="Works">
         <div className="section-header">
-          <div>
-            <p className="h5-label">({projects.length} selected works)</p>
-            <h2 className="h2">Works</h2>
-          </div>
+          <h2 className="h2">Works</h2>
         </div>
         <WorkList />
-        <div className="u-center mt-cta">
+        <div className="u-left mt-cta">
           <a href="/work" className="btn-click" data-magnetic="pill" data-fill data-transition-label="Work">
             <span className="btn-fill" aria-hidden="true" />
             <span data-magnetic-label>Explore More Projects</span>
@@ -58,8 +54,8 @@ export default function HomePage() {
       <section className="section container" id="writings" aria-label="Writing">
         <div className="section-header">
           <div>
-            <p className="h5-label">Case studies, Blogs &amp; Opinions</p>
             <h2 className="h2">Writings</h2>
+            <p className="h5-label section-header__sub">Case studies, Blogs &amp; Opinions</p>
           </div>
         </div>
         <PostGrid />
@@ -70,22 +66,21 @@ export default function HomePage() {
         <div className="research-grid">
           <Reveal>
             <div>
-              <p className="h5-label">(Ongoing)</p>
               <h2 className="h2">
                 Researches &amp;
                 <br />
                 Collaborations
               </h2>
-              <p className="p-big" data-reveal="words" style={{ marginTop: '1.2em', fontSize: 'clamp(1.1em,1.7vw,1.4em)' }}>
-                The questions behind the products — and the people I&apos;d
-                like to answer them with.
+              <p className="p-big" data-reveal="words" style={{ marginTop: '1.2em', fontSize: 'clamp(1.15em,1.8vw,1.5em)' }}>
+                The questions behind the products, and the people I&apos;d like
+                to answer them with.
               </p>
               <p style={{ marginTop: '1.6em', color: 'var(--color-text-soft)' }}>
                 Open to research collaborations and joint ventures, through{' '}
                 <a className="text-link" href="https://intactic.net" target="_blank" rel="noreferrer noopener">
                   Intactic
-                </a>{' '}
-                — <a className="text-link" href="/contact" data-transition-label="Contact">get in touch</a>.
+                </a>
+                . <a className="text-link" href="/contact" data-transition-label="Contact">Get in touch</a>.
               </p>
             </div>
           </Reveal>

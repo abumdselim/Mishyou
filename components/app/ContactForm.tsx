@@ -35,7 +35,7 @@ export default function ContactForm() {
     const looking = String(data.get('looking-for') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
 
-    const subject = `New project inquiry — ${name}${org ? ` (${org})` : ''}`;
+    const subject = `New project inquiry: ${name}${org ? ` (${org})` : ''}`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,

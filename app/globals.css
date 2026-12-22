@@ -77,11 +77,11 @@ select {
 
 :root {
   --color-text: #1C1D20;
-  --color-text-soft: rgba(28, 29, 32, 0.5);
+  --color-text-soft: rgba(28, 29, 32, 0.78);
   --color-bg: #FFFFFF;
   --color-bg-alt: #E9EAEB;
   --color-bg-dark: #141517;
-  --color-bg-hero: #999D9E;
+  --color-bg-hero: #141517;
   --color-blue: #455CE9;
   --color-white: #FFFFFF;
 
@@ -117,7 +117,7 @@ html.is-transitioning {
 
 body {
   font-family: var(--font-sans);
-  font-size: clamp(16px, 1.2vw, 19px);
+  font-size: clamp(17px, 1.25vw, 20px);
   font-weight: 400;
   line-height: 1.6;
   color: var(--color-text);
@@ -170,7 +170,7 @@ button {
 
 .h-display,
 h1 {
-  font-size: calc(clamp(3.25em, 7vw, 8em) * 0.875);
+  font-size: calc(clamp(3.6em, 7.6vw, 8.8em) * 0.875);
   font-weight: 500;
   line-height: 1.065;
   letter-spacing: -0.02em;
@@ -178,7 +178,7 @@ h1 {
 
 .h2,
 h2 {
-  font-size: calc(clamp(3.25em, 5vw, 4.5em) * 0.75);
+  font-size: calc(clamp(3.6em, 5.4vw, 5em) * 0.8);
   font-weight: 500;
   line-height: 1.065;
   letter-spacing: -0.02em;
@@ -186,7 +186,7 @@ h2 {
 
 .h3,
 h3 {
-  font-size: clamp(2.66em, 4.65vw, 5.32em);
+  font-size: clamp(2.9em, 5vw, 5.8em);
   font-weight: 500;
   line-height: 1.065;
   letter-spacing: -0.02em;
@@ -194,30 +194,30 @@ h3 {
 
 .h4,
 h4 {
-  font-size: clamp(1.55em, 2.3vw, 2.5em);
+  font-size: clamp(1.7em, 2.5vw, 2.75em);
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
 
-/* The signature micro-label: .6em, uppercase, +0.05em, 50% — used everywhere */
+/* The signature micro-label: .66em, uppercase, +0.05em — clearly readable. */
 .h5-label {
-  font-size: 0.6em;
+  font-size: 0.66em;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.5;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
   line-height: 1.065;
 }
 
 .p-big {
-  font-size: 1.2em;
-  line-height: 1.55;
+  font-size: 1.32em;
+  line-height: 1.5;
   letter-spacing: -0.01em;
 }
 
 .p-small {
-  font-size: 0.8em;
+  font-size: 0.86em;
   line-height: 1.75;
   letter-spacing: 0.015em;
 }
@@ -256,6 +256,13 @@ h4 {
 
 .section-header .h5-label {
   margin-bottom: 0.8em;
+}
+
+/* label placed under the heading (owner request) */
+.section-header__sub {
+  display: block;
+  margin-top: 0.9em;
+  opacity: 0.92;
 }
 
 main {
@@ -556,33 +563,75 @@ html.is-loading .curtain {
 }
 
 /* --------------------------------------------------------------------------
-   Hamburger — fixed top-right, scale(0) until scrolled
+   Site header — glides down once the page is scrolled (body.scrolled)
    -------------------------------------------------------------------------- */
 
-.hamburger {
+.site-header {
   position: fixed;
-  top: clamp(1.1em, 2.2vh, 2em);
-  right: clamp(1.25rem, 3vw, 3.5rem);
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 101;
-  scale: 0;
-  transition: scale 0.4s var(--curve-pop);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.9em, 2vh, 1.35em) clamp(1.25rem, 3vw, 3.5rem);
+  transform: translateY(-110%);
+  transition: transform 0.55s var(--curve-resize);
+  /* soft scrim so white type stays readable over any section */
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 21, 23, 0.92),
+    rgba(20, 21, 23, 0.72) 62%,
+    rgba(20, 21, 23, 0)
+  );
+  pointer-events: none;
 }
 
-body.scrolled .hamburger {
-  scale: 1;
+body.scrolled .site-header {
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
-.hamburger .btn-click {
+.site-header__wordmark {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95em;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateX(-1.2em);
+  transition:
+    opacity 0.5s var(--curve-resize) 0.08s,
+    transform 0.5s var(--curve-resize) 0.08s;
+}
+
+body.scrolled .site-header__wordmark {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.site-header__menu {
   border-color: transparent;
   padding: 0.95em 1.35em;
+  background: rgba(20, 21, 23, 0.55);
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--curve-resize) 0.12s,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  color: #fff;
 }
 
-.hamburger.is-open .btn-click {
+body.scrolled .site-header__menu {
+  opacity: 1;
+}
+
+.site-header.is-menu-open .site-header__menu {
   background: var(--color-blue);
   border-color: transparent;
 }
 
-.hamburger.is-open [data-magnetic-label] {
+.site-header.is-menu-open .site-header__menu [data-magnetic-label] {
   color: #fff;
   transition-delay: 0s;
 }
@@ -608,15 +657,15 @@ body.scrolled .hamburger {
   top: calc(50% + 0.3em);
 }
 
-.hamburger.is-open .bars span {
+.site-header.is-menu-open .bars span {
   top: 50%;
 }
 
-.hamburger.is-open .bars span:first-child {
+.site-header.is-menu-open .bars span:first-child {
   transform: rotate(45deg);
 }
 
-.hamburger.is-open .bars span:last-child {
+.site-header.is-menu-open .bars span:last-child {
   transform: rotate(-45deg);
 }
 
@@ -680,25 +729,29 @@ body.scrolled .hamburger {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   padding: clamp(2em, 6vh, 4em) clamp(1.5em, 3vw, 3em) clamp(1.5em, 4vh, 2.5em);
   height: 100%;
   overflow-y: auto;
 }
 
+.menu__nav {
+  margin-block: auto;
+}
+
 .menu__label {
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 1.5em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.6em;
 }
 
 .menu__links {
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
+  gap: 0.18em;
 }
 
 .menu__link {
-  font-size: clamp(2.2em, 6vw, 3.4em);
+  font-size: clamp(2.5em, 6.5vw, 3.8em);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -706,7 +759,6 @@ body.scrolled .hamburger {
   display: inline-block;
   transform: translateX(15vw);
   opacity: 0;
-  will-change: transform;
   align-self: flex-start;
 }
 
@@ -722,9 +774,15 @@ body.scrolled .hamburger {
 .menu__link .row-line {
   display: inline-block;
   padding: 0.12em 0.25em;
+  transition: color 0.35s var(--curve-fast), transform 0.35s var(--curve-fast);
 }
 
-.menu__link.is-active {
+.menu__link:hover .row-line {
+  color: var(--color-blue);
+  transform: translateX(0.22em);
+}
+
+.menu__link.is-active .row-line {
   color: var(--color-blue);
 }
 
@@ -734,7 +792,7 @@ body.scrolled .hamburger {
   flex-wrap: wrap;
   gap: 1.5em 2.5em;
   align-items: center;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .menu__foot a {
@@ -742,7 +800,11 @@ body.scrolled .hamburger {
 }
 
 .menu__email {
-  font-size: 0.9em;
+  font-size: 0.95em;
+}
+
+.menu__location {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* --------------------------------------------------------------------------
@@ -795,18 +857,55 @@ body.scrolled .hamburger {
 }
 
 /* --------------------------------------------------------------------------
-   Home hero — 115vh, #999D9E, portrait + name band
+   Home hero — dark cinematic field, cut-out portrait, focus light
    -------------------------------------------------------------------------- */
 
 .hero {
   --hero-pad: clamp(1.4em, 3.5vh, 3em);
   position: relative;
-  min-height: 115vh;
+  min-height: 110vh;
+  min-height: 110svh;
   background: var(--color-bg-hero);
-  color: var(--color-text);
+  color: #fff;
   display: flex;
   flex-direction: column;
   overflow: clip;
+  /* faint top-light so the charcoal has depth, never flat */
+  background-image: radial-gradient(
+    ellipse 120% 70% at 50% -20%,
+    rgba(233, 234, 235, 0.05),
+    transparent 60%
+  );
+}
+
+/* the focus light: pools behind the subject, follows the pointer */
+.hero__glow {
+  position: absolute;
+  right: -6vw;
+  top: 12%;
+  width: clamp(30em, 56vw, 56em);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(233, 234, 235, 0.15),
+    rgba(233, 234, 235, 0.07) 26%,
+    rgba(233, 234, 235, 0.035) 42%,
+    rgba(69, 92, 233, 0.04) 58%,
+    transparent 78%
+  );
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* film grain — one static layer, zero runtime cost */
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 .hero__top {
@@ -815,18 +914,24 @@ body.scrolled .hamburger {
   justify-content: space-between;
   align-items: flex-start;
   gap: 2em;
+  position: relative;
+  z-index: 3;
 }
 
 .hero__role {
   max-width: 11em;
+  color: #fff;
 }
 
 .hero__role .h4 {
   font-weight: 500;
+  font-size: clamp(1.9em, 2.8vw, 3em);
 }
 
-.hero__role .h5-label {
-  margin-top: 0.9em;
+.hero__location {
+  margin-top: 1.2em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero__arrow {
@@ -834,7 +939,8 @@ body.scrolled .hamburger {
   width: clamp(4.2em, 6vw, 5.6em);
   height: clamp(4.2em, 6vw, 5.6em);
   border-radius: 999px;
-  border: 1px solid rgba(28, 29, 32, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -846,50 +952,79 @@ body.scrolled .hamburger {
   height: 44%;
 }
 
+/* the cut-out: sits in the light, melts back into the charcoal.
+   Centering uses the standalone `translate` property so GSAP's `transform`
+   (scroll drift + zoom) composes on top instead of clobbering it. */
 .hero__portrait {
   position: absolute;
-  right: var(--container-pad);
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(11em, 25vw, 24em);
+  right: clamp(0.5em, 3.5vw, 4.5em);
+  top: 45%;
+  translate: 0 -50%;
+  width: clamp(16em, 31vw, 29em);
   z-index: 2;
+  pointer-events: none;
 }
 
 .hero__portrait-inner {
-  aspect-ratio: 4 / 4.85;
-  border-radius: 8px;
-  overflow: hidden;
+  position: relative;
   will-change: transform;
 }
 
 .hero__portrait-inner img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+  height: auto;
+  /* the photo dissolves into the field: strong bottom fade for the flow,
+     plus a thin side feather so no rectangular edge is detectable */
+  -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 52%,
+      rgba(0, 0, 0, 0.7) 74%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 97%
+    ),
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(
+      to bottom,
+      #000 52%,
+      rgba(0, 0, 0, 0.7) 74%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 97%
+    ),
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
 }
 
 .hero__name {
   margin-top: auto;
-  padding: 0 var(--container-pad) calc(var(--hero-pad) + 0.5em);
+  /* the full name must land inside the first viewport — the hero is 110vh,
+     so the name block is padded up by 12vh to compensate. */
+  padding: 0 var(--container-pad) calc(12vh + var(--hero-pad) + 0.5em);
   position: relative;
   z-index: 3;
+  color: #fff;
 }
 
 .big-name {
-  font-size: max(9em, 15vw);
+  font-size: max(9.5em, 15vw);
   line-height: 0.94;
   font-weight: 500;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
-.big-name .row-1 {
+.big-name .row-mask {
   display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.big-name .row {
+  display: block;
+  will-change: transform;
 }
 
 .big-name .row-2 {
-  display: block;
   margin-left: clamp(2em, 22vw, 26em);
 }
 
@@ -931,7 +1066,6 @@ body.scrolled .hamburger {
   border-top: 1px solid var(--color-border);
   position: relative;
   transition: opacity 0.3s ease-out;
-  will-change: transform;
 }
 
 .work-list:hover .work-row {
@@ -945,7 +1079,7 @@ body.scrolled .hamburger {
 
 .work-row__title {
   display: inline-block;
-  font-size: clamp(1.75em, 3.4vw, 3.1em);
+  font-size: clamp(1.95em, 3.7vw, 3.4em);
   font-weight: 500;
   line-height: 1.065;
   letter-spacing: -0.02em;
@@ -955,7 +1089,7 @@ body.scrolled .hamburger {
 
 .work-row__field,
 .work-row__tagline {
-  font-size: 0.85em;
+  font-size: 0.9em;
   color: var(--color-text-soft);
   transition: transform 0.3s var(--curve-fast);
 }
@@ -1005,7 +1139,6 @@ body.scrolled .hamburger {
   height: 100%;
   object-fit: cover;
   transition: scale 0.5s var(--curve-fast);
-  will-change: scale;
 }
 
 .tile:hover img {
@@ -1087,7 +1220,7 @@ body.scrolled .hamburger {
 }
 
 .post-card__title {
-  font-size: clamp(1.25em, 1.8vw, 1.7em);
+  font-size: clamp(1.4em, 2vw, 1.9em);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -1097,7 +1230,7 @@ body.scrolled .hamburger {
 .post-card__excerpt {
   margin-top: 0.7em;
   color: var(--color-text-soft);
-  font-size: 0.92em;
+  font-size: 0.95em;
 }
 
 .post-card .read-more {
@@ -1135,7 +1268,7 @@ body.scrolled .hamburger {
 }
 
 .research-item h3 {
-  font-size: clamp(1.4em, 2.4vw, 2.1em);
+  font-size: clamp(1.55em, 2.6vw, 2.3em);
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -1143,7 +1276,7 @@ body.scrolled .hamburger {
 .research-item p {
   margin-top: 0.45em;
   color: var(--color-text-soft);
-  font-size: 0.92em;
+  font-size: 0.95em;
   max-width: 34em;
 }
 
@@ -1203,33 +1336,62 @@ body.scrolled .hamburger {
   max-width: 8.5em;
 }
 
+/* link columns: Quick Links + Contributions (owner request) */
+.footer__columns {
+  margin-top: clamp(4em, 12vh, 8em);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 24em));
+  gap: clamp(2em, 6vw, 6em);
+}
+
+.footer__col-title {
+  color: #fff;
+  margin-bottom: 1.2em;
+}
+
+.footer__links {
+  display: grid;
+  gap: 0.55em;
+}
+
+.footer__links a {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95em;
+  display: inline-block;
+  transition: color 0.3s var(--curve-fast), transform 0.3s var(--curve-fast);
+}
+
+.footer__links a:hover {
+  color: var(--color-blue);
+  transform: translateX(0.35em);
+}
+
 .footer__bottom {
   margin-top: clamp(4em, 12vh, 8em);
   padding-top: 1.6em;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-wrap: wrap;
   gap: 1.2em 2.5em;
   justify-content: space-between;
   align-items: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .footer__bottom .h5-label {
   color: #fff;
-  opacity: 0.5;
 }
 
 .footer .social-icon {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .clock {
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  opacity: 0.5;
   font-weight: 500;
+  color: #fff;
 }
 
 /* --------------------------------------------------------------------------
@@ -1367,7 +1529,7 @@ body.scrolled .hamburger {
 }
 
 .case-next__label {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .case-next__title {
@@ -1452,7 +1614,7 @@ body.scrolled .hamburger {
 }
 
 .service-row h3 {
-  font-size: clamp(1.5em, 2.6vw, 2.3em);
+  font-size: clamp(1.65em, 2.8vw, 2.5em);
   font-weight: 500;
 }
 
@@ -1462,9 +1624,10 @@ body.scrolled .hamburger {
   max-width: 36em;
 }
 
-/* bg color scrub target */
+/* bg-scrub target: GSAP drives the colour directly — no CSS transition,
+   which would restart a full-page repaint on every scroll tick */
 .bg-scrub {
-  transition: background-color 0.2s linear;
+  /* no transition: gsap owns it */
 }
 
 /* --------------------------------------------------------------------------
@@ -1610,6 +1773,11 @@ body.scrolled .hamburger {
   justify-content: center;
 }
 
+.u-left {
+  display: flex;
+  justify-content: flex-start;
+}
+
 .mt-cta {
   margin-top: clamp(3em, 9vh, 5em);
 }
@@ -1688,7 +1856,7 @@ body.scrolled .hamburger {
 
   .work-row__title {
     grid-area: title;
-    font-size: clamp(1.6em, 7.4vw, 2.3em);
+    font-size: clamp(1.8em, 8vw, 2.5em);
   }
 
   .work-row__field {
@@ -1715,6 +1883,52 @@ body.scrolled .hamburger {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2em;
+  }
+
+  /* owner request: on mobile every headline sits left — one visual rhythm */
+  .section-header,
+  .page-header,
+  .section-header > div,
+  .intro,
+  .footer__cta,
+  .hero__top,
+  .hero__name {
+    text-align: left;
+  }
+
+  .u-center {
+    justify-content: flex-start;
+  }
+
+  /* hero: portrait above the name, all anchored left */
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__portrait {
+    width: clamp(11em, 54vw, 20em);
+    right: 3.5vw;
+    top: 33%;
+    translate: 0 -50%;
+  }
+
+  .hero__glow {
+    right: -22vw;
+    top: 8%;
+    width: 90vw;
+  }
+
+  .big-name {
+    font-size: max(5em, 19vw);
+  }
+
+  .hero__name {
+    padding-bottom: calc(2.5vh + var(--hero-pad) + 0.5em);
+  }
 }
 
 @media (max-width: 540px) {
@@ -1727,17 +1941,12 @@ body.scrolled .hamburger {
     padding-block: var(--section-pad-sm);
   }
 
-  .hero__portrait {
-    width: clamp(10em, 56vw, 18em);
-    top: 44%;
-  }
-
-  .big-name {
-    font-size: max(4.5em, 18.5vw);
-  }
-
   .post-card {
     grid-template-columns: 1fr;
+  }
+
+  .footer__columns {
+    grid-template-columns: 1fr 1fr;
   }
 
   .case-next__img {
@@ -1759,7 +1968,19 @@ body.scrolled .hamburger {
     scroll-behavior: auto !important;
   }
 
-  .hamburger {
-    scale: 1; /* always reachable */
+  .site-header {
+    transform: none; /* always reachable */
+    pointer-events: auto;
+  }
+
+  .site-header__wordmark,
+  .site-header__menu {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__portrait-inner img {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

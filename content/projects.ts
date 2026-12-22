@@ -24,34 +24,34 @@ export const projects: Project[] = [
     tagline: 'Out of the box design',
     image: '/images/intactic-logo.webp',
     description:
-      'Designed and developed the Intactic corporate website — responsive on every device, with an out-of-the-box design.',
+      'Designed and developed the Intactic corporate website, responsive on every device, with an out-of-the-box design.',
     live: 'https://intactic.net',
     caseBlocks: [
       {
         kind: 'text',
         title: 'A studio site that breaks the template',
         body: [
-          'Intactic is a design-led software company — the site had to say that in the first five seconds. Instead of another corporate template, we built the brand’s own visual language: strong typography, generous negative space and motion that carries the story from section to section.',
-          'Every breakpoint was designed, not just made to fit. The layout recomposes itself across phones, tablets and desktops while keeping the same editorial rhythm — responsive in the true sense of the word.',
+          'Intactic is a design-led software company, the site had to say that in the first five seconds. Instead of another corporate template, we built the brand’s own visual language: strong typography, generous negative space and motion that carries the story from section to section.',
+          'Every breakpoint was designed, not just made to fit. The layout recomposes itself across phones, tablets and desktops while keeping the same editorial rhythm, responsive in the true sense of the word.',
         ],
       },
       {
         kind: 'image',
         image: '/images/project-intactic.webp',
         variant: 'device',
-        caption: 'The site’s design language — layered depth and a single electric blue accent.',
+        caption: 'The site’s design language, layered depth and a single electric blue accent.',
       },
       {
         kind: 'logo',
         image: '/images/intactic-logo.webp',
-        note: 'The Intactic mark — a pixel-built “I” that assembles like the company itself.',
+        note: 'The Intactic mark, a pixel-built “I” that assembles like the company itself.',
       },
       {
         kind: 'text',
         title: 'Built to be kept',
         body: [
           'Beyond the surface, the site is engineered for longevity: a strict design token system, performance budgets on every page, and a structure the team can extend without breaking the brand.',
-          'Design, development and content — all under one roof, exactly how Intactic works with its clients.',
+          'Design, development and content, all under one roof, exactly how Intactic works with its clients.',
         ],
         bg: '#E9EAEB',
       },
@@ -70,21 +70,21 @@ export const projects: Project[] = [
         kind: 'text',
         title: "The shop doesn't stop when the internet does",
         body: [
-          'Retail in Bangladesh runs on thin margins and thinner connectivity. Ongko was designed offline-first: every sale, ledger and inventory change happens locally and syncs when a connection appears — the shop never waits for the cloud.',
-          'I lead the team building Ongko — from the data model that makes offline sync safe, to the interface a shop assistant can learn in minutes.',
+          'Retail in Bangladesh runs on thin margins and thinner connectivity. Ongko was designed offline-first: every sale, ledger and inventory change happens locally and syncs when a connection appears, the shop never waits for the cloud.',
+          'I lead the team building Ongko, from the data model that makes offline sync safe, to the interface a shop assistant can learn in minutes.',
         ],
       },
       {
         kind: 'image',
         image: '/images/project-ongko.webp',
         variant: 'device',
-        caption: 'Counters, ledgers and inventory — reimagined as calm software.',
+        caption: 'Counters, ledgers and inventory, reimagined as calm software.',
       },
       {
         kind: 'text',
         title: 'AI where it earns its place',
         body: [
-          'The AI in Ongko is not decoration — it reads the shop’s own history to surface what actually matters: what to restock, what’s leaking margin, what the next week looks like.',
+          'The AI in Ongko is not decoration, it reads the shop’s own history to surface what actually matters: what to restock, what’s leaking margin, what the next week looks like.',
           'Intelligence on local data, explained in plain language, on hardware the shop already owns.',
         ],
         bg: '#E9EAEB',
@@ -98,13 +98,13 @@ export const projects: Project[] = [
     tagline: 'Built for Advocates',
     image: '/images/project-ainangon.webp',
     description:
-      'An AI-driven chamber management system — legal tech built with care, passion and professionalism for Advocates.',
+      'An AI-driven chamber management system, legal tech built with care, passion and professionalism for Advocates.',
     caseBlocks: [
       {
         kind: 'text',
         title: 'Chambers deserve better software',
         body: [
-          'An advocate’s chamber runs on cases, dates, documents and trust — yet most of it still runs on paper and memory. Ainangon is a chamber management system built for exactly that reality.',
+          'An advocate’s chamber runs on cases, dates, documents and trust, yet most of it still runs on paper and memory. Ainangon is a chamber management system built for exactly that reality.',
           'It is legal tech built with care, passion and professionalism: every workflow is shaped around how advocates actually work, not how software wishes they did.',
         ],
       },
@@ -112,13 +112,13 @@ export const projects: Project[] = [
         kind: 'image',
         image: '/images/project-ainangon.webp',
         variant: 'device',
-        caption: 'Order inside the chambers — cases, dates and documents in one calm place.',
+        caption: 'Order inside the chambers, cases, dates and documents in one calm place.',
       },
       {
         kind: 'text',
         title: 'AI with professional judgement',
         body: [
-          'Ainangon’s AI assists — drafting, organising, retrieving — while the advocate stays in charge of every decision. Legal work demands that division of roles, and the system respects it.',
+          'Ainangon’s AI assists, drafting, organising, retrieving, while the advocate stays in charge of every decision. Legal work demands that division of roles, and the system respects it.',
           'The result is a chamber that spends less time on administration and more time on advocacy.',
         ],
         bg: '#E9EAEB',

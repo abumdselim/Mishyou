@@ -1,22 +1,27 @@
 'use client';
 /**
- * Hamburger.tsx — fixed top-right pill. scale(0) until the page has scrolled
- * 30% of the viewport (body.scrolled, set by AppShell), pops in with
- * .4s cubic-bezier(.34,1.5,.64,1) — research §A 11. Magnetic 50/25.
+ * Header.tsx — the scrolled-state header (replaces the bare hamburger pill).
+ *
+ * At rest the bar sits above the viewport. Once the page has scrolled 30%
+ * (body.scrolled, set by AppShell) the whole bar glides down with the resize
+ * curve — wordmark from the left, menu pill from the right — no overshoot,
+ * corporate-smooth. While the menu is open it stays reachable above the
+ * backdrop, and the pill flips to its filled state.
  */
 import { useEffect, useRef, useState } from 'react';
 import { MENU } from '@/lib/bus';
+import { site } from '@/content/site';
 
-export default function Hamburger() {
+export default function Header() {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLButtonElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
     const onClose = () => {
       setOpen(false);
       // keep focus out of the closed menu
-      ref.current?.focus({ preventScroll: true });
+      btnRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener('menu:open', onOpen);
     window.addEventListener('menu:close', onClose);
@@ -27,11 +32,14 @@ export default function Hamburger() {
   }, []);
 
   return (
-    <div className={`hamburger${open ? ' is-open' : ''}`}>
+    <header className={`site-header${open ? ' is-menu-open' : ''}`}>
+      <a href="/" className="site-header__wordmark" data-transition-label="Home">
+        {site.name}
+      </a>
       <button
-        ref={ref}
+        ref={btnRef}
         type="button"
-        className="btn-click"
+        className="btn-click site-header__menu"
         data-magnetic="hamburger"
         data-fill
         aria-expanded={open}
@@ -46,6 +54,6 @@ export default function Hamburger() {
           <span />
         </span>
       </button>
-    </div>
+    </header>
   );
 }

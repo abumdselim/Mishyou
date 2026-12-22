@@ -19,7 +19,7 @@ export default function ContactView() {
             something.
           </h1>
           <p className="subtitle p-big">
-            A website, a platform, or an AI-driven system — tell me what the
+            A website, a platform, or an AI-driven system, tell me what the
             room needs. Replies within 48 hours.
           </p>
         </section>
@@ -42,7 +42,7 @@ export default function ContactView() {
             <div className="contact-details__item">
               <p className="h5-label">Studio</p>
               <p>
-                Intactic — design-led software company,
+                Intactic, design-led software company,
                 <br />
                 Dhaka, Bangladesh &amp; Singapore.
               </p>
@@ -53,7 +53,7 @@ export default function ContactView() {
               </p>
             </div>
             <div className="contact-details__item">
-              <p className="h5-label">Socials</p>
+              <p className="h5-label">Social links</p>
               <div className="social-icons" style={{ marginTop: '0.5em' }}>
                 {socials.map((s) => (
                   <a
@@ -74,7 +74,7 @@ export default function ContactView() {
             <div className="contact-details__item">
               <p className="h5-label">Base</p>
               <p>
-                {site.location} — GMT+6,
+                {site.location}, GMT+6,
                 <br />
                 working worldwide.
               </p>

@@ -16,7 +16,7 @@ export default function PostView({ post }: { post: Post }) {
       <PageIntro>
         <section className="container page-header">
           <p className="h5-label">
-            {post.category} — Writing
+            {post.category} · Writing
           </p>
           <h1>{post.title}</h1>
         </section>

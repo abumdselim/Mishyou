@@ -24,7 +24,7 @@ export default function SocialsBand() {
             rel="noreferrer noopener"
             className="social-icon"
             data-magnetic="social"
-            aria-label={`${s.label} — opens in a new tab`}
+            aria-label={`${s.label}, opens in a new tab`}
           >
             <span className="btn-fill" aria-hidden="true" />
             <SocialIcon name={s.key} />

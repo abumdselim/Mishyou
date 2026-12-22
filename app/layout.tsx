@@ -20,13 +20,13 @@ const bengali = Noto_Sans_Bengali({
 export const metadata: Metadata = {
   metadataBase: new URL('https://mishu.dev'),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} · ${site.role}`,
+    template: `%s · ${site.name}`,
   },
   description: site.description,
   keywords: ['Selim M Mishu', 'Intactic', 'Ongko', 'Ainangon', 'developer', 'founder', 'Bangladesh'],
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
     url: '/',
     siteName: site.name,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
   },
 };

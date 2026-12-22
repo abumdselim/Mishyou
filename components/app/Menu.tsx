@@ -4,6 +4,10 @@
  * Panel slides in .8s cubic-bezier(.7,0,.2,1); links cascade from 15vw with
  * .1/.13/.16/.19/.22 delays; backdrop fades to .35; Escape/backdrop closes;
  * smooth scroll pauses while open. research §A 12–13.
+ *
+ * Layout: nav block is vertically centered (owner feedback: the links were
+ * cramped against the top) with generous per-link rhythm; contact foot is
+ * pinned to the bottom of the panel.
  */
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -62,9 +66,9 @@ export default function Menu() {
       >
         <span className="menu__arc" aria-hidden="true" />
         <div className="menu__inner">
-          <div>
+          <nav className="menu__nav" aria-label="Site navigation">
             <p className="h5-label menu__label">Navigation</p>
-            <nav className="menu__links">
+            <div className="menu__links">
               {navLinks.map((link, i) => {
                 const href = link.href.replace(/\/$/, '') || '/';
                 const isActive = href === current;
@@ -73,7 +77,6 @@ export default function Menu() {
                     key={link.href}
                     href={link.href}
                     data-transition-label={link.label}
-                    data-magnetic="nav"
                     className={`menu__link${isActive ? ' is-active' : ''}`}
                     style={{ ['--link-delay' as string]: `${0.1 + i * 0.03}s` }}
                     aria-current={isActive ? 'page' : undefined}
@@ -82,8 +85,8 @@ export default function Menu() {
                   </a>
                 );
               })}
-            </nav>
-          </div>
+            </div>
+          </nav>
 
           <div className="menu__foot">
             <div className="social-icons on-dark">
@@ -105,9 +108,7 @@ export default function Menu() {
             <a className="menu__email" href={`mailto:${site.email}`} data-magnetic="social">
               {site.email}
             </a>
-            <p className="h5-label" style={{ color: 'rgba(255,255,255,.45)' }}>
-              {site.location}
-            </p>
+            <p className="h5-label menu__location">{site.location}</p>
           </div>
         </div>
       </div>

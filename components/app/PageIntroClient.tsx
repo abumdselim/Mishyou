@@ -7,14 +7,14 @@ export default function PageIntroClient({
   title,
   subtitle,
 }: {
-  label: string;
+  label?: string;
   title: string;
   subtitle?: string;
 }) {
   return (
     <PageIntro>
       <section className="container page-header">
-        <p className="h5-label">{label}</p>
+        {label && <p className="h5-label">{label}</p>}
         <h1>{title}</h1>
         {subtitle && <p className="subtitle p-big">{subtitle}</p>}
       </section>

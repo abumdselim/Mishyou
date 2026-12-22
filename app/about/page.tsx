@@ -14,11 +14,11 @@ import { site } from '@/content/site';
 const services = [
   {
     title: 'Design',
-    text: 'Brand, product and interface design that starts with positioning — the visual language your company can keep using after launch.',
+    text: 'Brand, product and interface design that starts with positioning: the visual language your company can keep using after launch.',
   },
   {
     title: 'Development',
-    text: 'Full-stack engineering with TypeScript, React and Node — from marketing sites to platforms that run entire operations.',
+    text: 'Full-stack engineering with TypeScript, React and Node, from marketing sites to platforms that run entire operations.',
   },
   {
     title: 'AI Systems',
@@ -26,7 +26,7 @@ const services = [
   },
   {
     title: 'Product Strategy',
-    text: 'Venture building through Intactic — research, validation and shipping products like Ongko and Ainangon end to end.',
+    text: 'Venture building through Intactic: research, validation and shipping products like Ongko and Ainangon end to end.',
   },
 ];
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
             builds companies.
           </h1>
           <p className="subtitle p-big">
-            {site.name} — {site.role}. Founder of Intactic.
+            {site.name}, {site.role} of Intactic.
           </p>
         </section>
       </PageIntro>
@@ -72,10 +72,10 @@ export default function AboutPage() {
         <div className="about-grid">
           <div className="about-grid__image" data-reveal="fade">
             <Image
-              src="/images/portrait-about.webp"
-              alt={`Portrait of ${site.name}`}
-              width={640}
-              height={640}
+              src="/images/about-river.webp"
+              alt={`${site.name} by the river in Chattogram`}
+              width={1100}
+              height={1375}
               sizes="(max-width: 900px) 100vw, 40vw"
             />
           </div>
@@ -83,19 +83,19 @@ export default function AboutPage() {
             <div className="about-grid__text">
               <p className="p-big" data-reveal="words">
                 I&apos;m a wanderer who writes software. These days I&apos;m the
-                founder of Intactic — a design-led software company from Dhaka,
+                founder of Intactic, a design-led software company from Dhaka,
                 Bangladesh and Singapore, where strategy, design, engineering
                 and AI sit under one roof.
               </p>
               <p data-reveal="fade">
                 Before Intactic, I spent years engineering software independently
-                for clients around the world — shipping products across time
+                for clients around the world, shipping products across time
                 zones and learning what actually survives contact with real
                 users. That period built the conviction behind the company:
                 great software comes from one team owning the whole problem.
               </p>
               <p data-reveal="fade">
-                Intactic&apos;s vision is simple to say and hard to do — build
+                Intactic&apos;s vision is simple to say and hard to do: build
                 ventures and client work with the same care: Ongko brings
                 offline-first, AI-driven management to shops; Ainangon brings
                 that discipline to advocates and their chambers. Care, passion
@@ -103,7 +103,7 @@ export default function AboutPage() {
                 criteria.
               </p>
               <p data-reveal="fade">
-                Outside the editor, I&apos;m still wandering — {site.location},
+                Outside the editor, I&apos;m still wandering: {site.location},
                 GMT+6, and wherever the next interesting problem lives.
               </p>
             </div>

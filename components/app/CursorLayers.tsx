@@ -37,8 +37,13 @@ export default function CursorLayers() {
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      dirty = true;
     };
+    // the lerp converges: once every layer is within a sub-pixel of the
+    // pointer we stop writing transforms entirely — an idle page costs zero.
+    let dirty = true;
     const tick = () => {
+      if (!dirty) return;
       pos.image.x += (mx - pos.image.x) / M.cursor.lerp.image;
       pos.image.y += (my - pos.image.y) / M.cursor.lerp.image;
       pos.btn.x += (mx - pos.btn.x) / M.cursor.lerp.btn;
@@ -49,6 +54,13 @@ export default function CursorLayers() {
       gsap.set(preview, { x: pos.image.x, y: pos.image.y });
       gsap.set(btn, { x: pos.btn.x, y: pos.btn.y });
       gsap.set(label, { x: pos.label.x, y: pos.label.y });
+
+      if (
+        Math.abs(mx - pos.label.x) < 0.05 &&
+        Math.abs(my - pos.label.y) < 0.05
+      ) {
+        dirty = false;
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });

@@ -84,7 +84,7 @@ export default function CaseView({ project, next }: { project: Project; next: Pr
         <div className="case-image" data-reveal="fade">
           <Image
             src={project.image}
-            alt={`${project.title} — cover`}
+            alt={`${project.title} cover`}
             width={1600}
             height={900}
             priority

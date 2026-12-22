@@ -13,7 +13,7 @@ import { initMagnetic, initFill } from '@/lib/interactions';
 import { MENU } from '@/lib/bus';
 import Preloader from './Preloader';
 import CursorLayers from './CursorLayers';
-import Hamburger from './Hamburger';
+import Header from './Header';
 import Menu from './Menu';
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -96,9 +96,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   // ---- page-scoped interactions rebind after every navigation ---------------
+  // scoped to body (not #main) so the persistent header + menu buttons
+  // keep their magnetic and fill behaviours too.
   useEffect(() => {
-    const scope = mainRef.current;
-    if (!scope) return;
+    const scope = document.body;
     const cleanMag = initMagnetic(scope);
     const cleanFill = initFill(scope);
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -149,7 +150,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       <CursorLayers />
-      <Hamburger />
+      <Header />
       <Menu />
 
       <div id="main" ref={mainRef}>

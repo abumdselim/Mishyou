@@ -8,9 +8,9 @@ export const site = {
   timezoneLabel: 'Chattogram, Bangladesh',
   email: 'hi@mishu.dev',
   domain: 'mishu.dev',
-  version: 'Portfolio — v1.0',
+  version: 'Portfolio v2.0',
   description:
-    'Selim M Mishu — developer & founder. Founder of Intactic, building design-led software, AI products and legal tech from Bangladesh.',
+    'Selim M Mishu, developer & founder. Founder of Intactic, building design-led software, AI products and legal tech from Bangladesh.',
 } as const;
 
 export const socials = [
@@ -57,18 +57,18 @@ export const services = [
 export const researchAreas = [
   {
     title: 'Offline-First Systems',
-    text: 'Local-first data and sync that survive unreliable networks — the architecture behind Ongko.',
+    text: 'Local-first data and sync that survive unreliable networks, the architecture behind Ongko.',
   },
   {
     title: 'Applied AI for Business',
-    text: 'AI-driven workflows for shops, chambers and operations teams — intelligence where the work happens.',
+    text: 'AI-driven workflows for shops, chambers and operations teams, intelligence where the work happens.',
   },
   {
     title: 'Legal Tech & Access to Justice',
-    text: 'Software for advocates and chambers — built with the care the profession deserves (Ainangon).',
+    text: 'Software for advocates and chambers, built with the care the profession deserves (Ainangon).',
   },
   {
     title: 'Design-Led Engineering',
-    text: 'Brand, product and engineering shaped together from day one — the Intactic way of building.',
+    text: 'Brand, product and engineering shaped together from day one, the Intactic way of building.',
   },
 ];

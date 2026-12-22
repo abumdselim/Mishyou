@@ -8,8 +8,13 @@
  *   → scroll to top instantly → reveal .8s power3.inOut (hem flattens .85s)
  *   → signalEnter() → page intro plays from 50vh
  *
- * The curtain starts life covering the screen (html.is-loading, set by the
- * inline head script) so the preloader owns the very first paint.
+ * Transform discipline (THE fix for invisible transitions):
+ *   GSAP parses CSS transforms into PIXELS, so a CSS `translateY(-101%)`
+ *   becomes an internal `y: -909px`. Animating `yPercent` afterwards stacks a
+ *   percent component ON TOP of that pixel offset — the curtain sits offscreen
+ *   forever and no transition is ever visible. Every animation here therefore
+ *   uses fromTo() with an explicit `y: 0` so the pixel channel stays zero and
+ *   yPercent is the single source of truth.
  */
 import { gsap } from './gsap';
 import { M } from './motion-config';
@@ -33,37 +38,42 @@ class TransitionController {
 
   bind(root: HTMLElement | null, hem: HTMLElement | null, word: HTMLElement | null, wordWrap: HTMLElement | null) {
     this.refs = { root, hem, word, wordWrap };
+    if (root) {
+      // Normalize once, while the curtain is in its CSS state. is-loading =
+      // preloader owns the first paint (covered); otherwise park it above.
+      const covered = document.documentElement.classList.contains('is-loading');
+      gsap.set(root, { y: 0, yPercent: covered ? 0 : -101 });
+    }
   }
 
   private get reduced() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /** Lock the curtain in its covered position (called by the preloader). */
-  holdCovered() {
-    const { root, hem } = this.refs;
-    if (!root || !hem) return;
-    gsap.set(root, { yPercent: 0 });
-    gsap.set(hem, { height: '10vh', borderRadius: '0 0 50% 50%' });
-  }
-
   /** Animate the curtain up and away — the preloader exit. */
   async preloaderExit() {
     const { root, hem } = this.refs;
     if (!root || !hem) return;
+    // take ownership of the covered position BEFORE dropping the CSS class,
+    // so the handoff from `html.is-loading .curtain` to GSAP never snaps.
+    gsap.set(root, { y: 0, yPercent: 0 });
     document.documentElement.classList.remove('is-loading');
     const tl = gsap.timeline();
-    tl.to(root, {
-      yPercent: -101,
-      duration: M.preloader.exit.duration,
-      ease: M.preloader.exit.ease,
-    }).to(
+    tl.fromTo(
+      root,
+      { y: 0, yPercent: 0 },
+      {
+        yPercent: -101,
+        duration: M.preloader.exit.duration,
+        ease: M.preloader.exit.ease,
+      },
+    ).to(
       hem,
       { height: 0, borderRadius: '0 0 0% 0%', duration: M.preloader.hem.duration, ease: M.preloader.hem.ease },
       0.25,
     );
     await tl.then();
-    gsap.set(root, { yPercent: -101 });
+    gsap.set(root, { y: 0, yPercent: -101 });
   }
 
   /** Start a link-driven navigation: cover, then push (caller pushes after). */
@@ -73,8 +83,8 @@ class TransitionController {
     const { root, hem, word, wordWrap } = this.refs;
 
     gsap.set(hem, { height: '10vh', borderRadius: '0 0 50% 50%' });
-    if (this.wordLabel) {
-      word!.textContent = this.wordLabel;
+    if (this.wordLabel && word && wordWrap) {
+      word.textContent = this.wordLabel;
       gsap.set(wordWrap, { autoAlpha: 1 });
       gsap.fromTo(
         word,
@@ -82,11 +92,17 @@ class TransitionController {
         { yPercent: 0, duration: M.transition.word.duration, ease: M.transition.word.ease, delay: 0.18 },
       );
     }
-    await gsap.to(root, {
-      yPercent: 0,
-      duration: this.quick ? M.transition.quick.cover : M.transition.cover.duration,
-      ease: M.transition.cover.ease,
-    }).then();
+    await gsap
+      .fromTo(
+        root,
+        { y: 0, yPercent: -101 },
+        {
+          yPercent: 0,
+          duration: this.quick ? M.transition.quick.cover : M.transition.cover.duration,
+          ease: M.transition.cover.ease,
+        },
+      )
+      .then();
   }
 
   /** Route rendered → slide the curtain away and release the page. */
@@ -99,8 +115,9 @@ class TransitionController {
       tl.to(word, { yPercent: -120, duration: 0.45, ease: 'power3.in' }, 0)
         .set(wordWrap, { autoAlpha: 0 }, 0.45);
     }
-    tl.to(
+    tl.fromTo(
       root,
+      { y: 0, yPercent: 0 },
       {
         yPercent: -101,
         duration: this.quick ? M.transition.quick.reveal : M.transition.reveal.duration,
@@ -118,7 +135,7 @@ class TransitionController {
       M.transition.hem.delay,
     );
     await tl.then();
-    gsap.set(root, { yPercent: -101 });
+    gsap.set(root, { y: 0, yPercent: -101 });
   }
 
   /**
