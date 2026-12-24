@@ -857,14 +857,16 @@ body.scrolled .site-header__menu {
 }
 
 /* --------------------------------------------------------------------------
-   Home hero — dark cinematic field, cut-out portrait, focus light
+   Home hero — "Poster Depth": two full-width display lines, the colour
+   studio portrait emerging from the gap between them, layered in front.
+   The panel's wide flat top arc echoes the curtain hem (brand gesture).
    -------------------------------------------------------------------------- */
 
 .hero {
   --hero-pad: clamp(1.4em, 3.5vh, 3em);
   position: relative;
-  min-height: 110vh;
-  min-height: 110svh;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--color-bg-hero);
   color: #fff;
   display: flex;
@@ -878,30 +880,11 @@ body.scrolled .site-header__menu {
   );
 }
 
-/* the focus light: pools behind the subject, follows the pointer */
-.hero__glow {
-  position: absolute;
-  right: -6vw;
-  top: 12%;
-  width: clamp(30em, 56vw, 56em);
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle at 50% 46%,
-    rgba(233, 234, 235, 0.15),
-    rgba(233, 234, 235, 0.07) 26%,
-    rgba(233, 234, 235, 0.035) 42%,
-    rgba(69, 92, 233, 0.04) 58%,
-    transparent 78%
-  );
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* film grain — one static layer, zero runtime cost */
+/* film grain — one static layer over the whole poster, photo included */
 .hero__grain {
   position: absolute;
   inset: 0;
+  z-index: 5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.05;
   mix-blend-mode: overlay;
@@ -915,21 +898,24 @@ body.scrolled .site-header__menu {
   align-items: flex-start;
   gap: 2em;
   position: relative;
-  z-index: 3;
+  z-index: 6;
 }
 
 .hero__role {
-  max-width: 11em;
+  /* wide enough that the role never wraps — the top block stays compact
+     so the poster lines and the CTA row both fit the first viewport */
+  max-width: 18em;
   color: #fff;
 }
 
 .hero__role .h4 {
   font-weight: 500;
-  font-size: clamp(1.9em, 2.8vw, 3em);
+  font-size: clamp(1.6em, 2.2vw, 2.4em);
+  line-height: 1.25;
 }
 
 .hero__location {
-  margin-top: 1.2em;
+  margin-top: 0.9em;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.9);
 }
@@ -952,86 +938,129 @@ body.scrolled .site-header__menu {
   height: 44%;
 }
 
-/* the cut-out: sits in the light, melts back into the charcoal.
-   Centering uses the standalone `translate` property so GSAP's `transform`
-   (scroll drift + zoom) composes on top instead of clobbering it. */
+/* the poster canvas: everything centres in the space between top and CTA rows */
+.hero__stage {
+  flex: 1 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1vh, 2.5vh, 2.5vh) 0;
+  z-index: 1;
+}
+
+/* SELIM flush left, MISHU flush right — the staircase the portrait bridges.
+   The type sits IN FRONT of the photo: every letter stays readable while
+   the layering keeps the poster depth (reference DNA: name over portrait). */
+.big-name {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vh, 2rem);
+  padding-inline: var(--container-pad);
+  position: relative;
+  z-index: 3;
+  color: #fff;
+  text-transform: uppercase;
+  /* sized by width AND height so a 720px-tall laptop never clips the
+     second line or pushes the CTA row below the fold */
+  font-size: min(22vw, 38vh, 26em);
+  line-height: 0.84;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.big-name .row-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.03em;
+  will-change: transform;
+}
+
+.big-name .row {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.big-name .row-mask--2 {
+  align-self: flex-end;
+}
+
+/* the portrait: sits BEHIND the type — the white letters cross it,
+   which is the poster's depth cue. Centering uses the standalone
+   `translate` property so GSAP's `transform` (scroll drift + zoom)
+   composes on top instead of clobbering it. */
 .hero__portrait {
   position: absolute;
-  right: clamp(0.5em, 3.5vw, 4.5em);
-  top: 45%;
-  translate: 0 -50%;
-  width: clamp(16em, 31vw, 29em);
+  left: 48%;
+  top: 50%;
+  translate: -50% -50%;
+  width: clamp(13em, 20vw, 19em);
   z-index: 2;
   pointer-events: none;
 }
 
 .hero__portrait-inner {
   position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  /* straight editorial crop; a soft shadow grounds the panel in the field */
+  box-shadow: 0 2.5em 6em rgba(0, 0, 0, 0.45);
   will-change: transform;
+}
+
+/* faint top scrim — keeps the white letters legible where they cross
+   the photo's bright backdrop */
+.hero__portrait-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 21, 23, 0.3),
+    rgba(20, 21, 23, 0) 45%
+  );
+  pointer-events: none;
 }
 
 .hero__portrait-inner img {
   width: 100%;
-  height: auto;
-  /* the photo dissolves into the field: strong bottom fade for the flow,
-     plus a thin side feather so no rectangular edge is detectable */
-  -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 52%,
-      rgba(0, 0, 0, 0.7) 74%,
-      rgba(0, 0, 0, 0.25) 88%,
-      transparent 97%
-    ),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-      to bottom,
-      #000 52%,
-      rgba(0, 0, 0, 0.7) 74%,
-      rgba(0, 0, 0, 0.25) 88%,
-      transparent 97%
-    ),
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-composite: intersect;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  /* knits the warm studio tones into the charcoal field */
+  filter: saturate(0.9) contrast(1.04) brightness(0.94);
 }
 
-.hero__name {
-  margin-top: auto;
-  /* the full name must land inside the first viewport — the hero is 110vh,
-     so the name block is padded up by 12vh to compensate. */
-  padding: 0 var(--container-pad) calc(12vh + var(--hero-pad) + 0.5em);
+/* CTA row — one primary action, one quiet ghost */
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 2.25em;
+  padding: 0 var(--container-pad) calc(var(--hero-pad) + 0.5em);
   position: relative;
-  z-index: 3;
+  z-index: 6;
   color: #fff;
 }
 
-.big-name {
-  font-size: max(9.5em, 15vw);
-  line-height: 0.94;
+/* ghost link: quiet, white; the blue arrives on interaction (accent rule).
+   Generous padding keeps the tap target comfortable on touch. */
+.link-ghost {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  font-size: 0.95em;
   font-weight: 500;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.big-name .row-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.04em;
-}
-
-.big-name .row {
-  display: block;
+  /* comfortable touch target (44px+) without looking like a button */
+  padding: 1.15em 0;
+  transition: color 0.3s ease-in-out;
   will-change: transform;
 }
 
-.big-name .row-2 {
-  margin-left: clamp(2em, 22vw, 26em);
-}
-
-@media (max-width: 720px) {
-  .big-name .row-2 {
-    margin-left: 14vw;
-  }
+.link-ghost:hover,
+.link-ghost:focus-visible {
+  color: var(--color-blue);
 }
 
 /* --------------------------------------------------------------------------
@@ -1904,30 +1933,32 @@ body.scrolled .site-header__menu {
     justify-content: flex-start;
   }
 
-  /* hero: portrait above the name, all anchored left */
+  /* hero poster: lines nearly fill the width, portrait sits behind the type */
   .hero {
     min-height: 100svh;
   }
 
-  .hero__portrait {
-    width: clamp(11em, 54vw, 20em);
-    right: 3.5vw;
-    top: 33%;
-    translate: 0 -50%;
+  .hero__stage {
+    padding-top: 1vh;
   }
 
-  .hero__glow {
-    right: -22vw;
-    top: 8%;
-    width: 90vw;
+  .hero__portrait {
+    width: 56vw;
   }
 
   .big-name {
-    font-size: max(5em, 19vw);
+    font-size: 21vw;
+    gap: clamp(0.5rem, 1.5vh, 1.25rem);
   }
 
-  .hero__name {
-    padding-bottom: calc(2.5vh + var(--hero-pad) + 0.5em);
+  .hero__cta {
+    flex-wrap: wrap;
+    gap: 1.1em 1.75em;
+  }
+
+  .hero__cta .btn-click {
+    font-size: 0.85em;
+    padding: 0.95em 1.6em;
   }
 }
 
@@ -1977,10 +2008,5 @@ body.scrolled .site-header__menu {
   .site-header__menu {
     opacity: 1;
     transform: none;
-  }
-
-  .hero__portrait-inner img {
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }

@@ -69,7 +69,9 @@ export const M = {
     words: { duration: 1.0, ease: 'power3.out', stagger: 0.01 },
     fade: { duration: 1.75, ease: 'expo.out', y: '2em' },
   },
-  /** Hero parallax — measured px ranges (research §A 9) */
+  /** Hero parallax — measured px ranges (research §A 9). Poster Depth:
+   *  the two name lines slide APART (±nameRange) so the gap widens on
+   *  scroll while the portrait drifts down through it. */
   hero: {
     portraitRange: 306,
     roleRange: -45,

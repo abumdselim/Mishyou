@@ -44,7 +44,7 @@ Noto Sans Bengali for the Bangla greeting in the preloader.
 | `.h3` | `clamp(2.66em,4.65vw,5.32em)` | sub-sections |
 | `.h4` | `clamp(1.55em,2.3vw,2.5em)` / 1.45 | intro lead |
 | `.h5-label` | `.6em` uppercase `+.05em` 50% | the micro-label, everywhere |
-| `.big-name` | `max(9em,15vw)` (`max(4.5em,18.5vw)` ≤540) | hero name band |
+| `.big-name` | `min(22vw, 38vh, 26em)` (`21vw` ≤720) | hero poster lines: SELIM flush left, MISHU flush right, white, crossing the portrait (type in front) |
 | `.p-big` / `.p-small` | 1.2em / .8em | lead / fine print |
 
 Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
@@ -57,7 +57,7 @@ Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
 | Page transition | cover .5s power4.in → reveal .8s power3.inOut; hem .85s; destination word .8s power4.out; 7s timeout |
 | once-in | from 50vh (12vh mobile), 1.5s expo.out stagger .07 home / 1s .05 pages |
 | Smooth scroll | Lenis lerp 0.1, native on touch |
-| Hero parallax | portrait +306px, role −45px, name −337px x (all ×vw/1440 on small screens); arrow 90° ≥721px |
+| Hero poster | enter: portrait zoom-settle 1.8s expo.out + rows unmask + role/CTA fade-slide; scroll: portrait drifts +306px & scales .9, name lines slide APART (±337px), role +45px, arrow 90° ≥721px; hover: portrait follows pointer ±16/±10px lerped (M.hero) |
 | Magnetic | budgets 50/24/20/100/25 (text ½), chase 1.5s power4.out, return elastic 1.5s; off ≤540px |
 | Fill wipe | circle 150%×200% slides through centre, .6s power2.inOut; label colour .3s (+.3 leave delay) |
 | Cursor | 3 layers ÷12/÷7/÷6; disc+label inflate .4s (0.34,1,.64,1); ×1.66 on tiles; preview strip .6s power2.inOut |

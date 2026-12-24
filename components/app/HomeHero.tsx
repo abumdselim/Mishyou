@@ -1,18 +1,20 @@
 'use client';
 /**
- * HomeHero.tsx — dark cinematic hero.
+ * HomeHero.tsx — "Poster Depth" hero.
  *
- * The owner's brief: a charcoal field that flows seamlessly into his cut-out,
- * black-and-white portrait, with a soft "focus light" pooling around him.
- * Motion values follow the measured reference (research §A 3/9).
+ * The name IS the layout: SELIM flush left, MISHU flush right, two full-width
+ * display lines; the colour studio portrait emerges from the gap between
+ * them, layered IN FRONT of the type (poster depth). The panel's wide flat
+ * top arc echoes the curtain hem — the brand gesture.
  *
- * Choreography:
+ * Choreography (all from the closed interaction catalogue — DESIGN_SYSTEM.md):
  *   enter  : portrait zooms OUT from 1.12 and settles (expo.out), name rows
- *            unmask upward, role slides in from below — all off the
+ *            unmask upward, role + CTA + arrow fade in — off the
  *            `site:enter` signal so it starts the instant the curtain lifts.
  *   scroll : the portrait drifts down slower than the page while scaling to
- *            0.9 (the zoom-out), the name band slides left, the arrow turns.
- *   hover  : the light and the portrait follow the pointer, heavily lerped.
+ *            0.9 (the zoom-out); the two name lines slide APART (SELIM left,
+ *            MISHU right) so the gap widens as you scroll; the arrow turns.
+ *   hover  : the portrait follows the pointer, heavily lerped.
  */
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -20,12 +22,11 @@ import { gsap } from '@/lib/gsap';
 import { M } from '@/lib/motion-config';
 import { site } from '@/content/site';
 import { appState } from '@/lib/bus';
-import { ArrowDownIcon } from '@/components/icons';
+import { ArrowDownIcon, ArrowIcon } from '@/components/icons';
 
 export default function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
@@ -42,12 +43,8 @@ export default function HomeHero() {
     const ctx = gsap.context(() => {
       // ---------- initial states (set while the curtain still covers) ------
       gsap.set(portraitRef.current, { scale: 1.12, yPercent: 5 });
-      gsap.set(
-        rowRefs.current.filter(Boolean),
-        { yPercent: 112 },
-      );
-      gsap.set('[data-hero-role]', { y: '3.5rem', autoAlpha: 0 });
-      gsap.set('[data-hero-arrow]', { autoAlpha: 0 });
+      gsap.set(rowRefs.current.filter(Boolean), { yPercent: 112 });
+      gsap.set('[data-hero-fade]', { y: '2.5rem', autoAlpha: 0 });
 
       // ---------- enter: zoom-out settle + masked name rise ---------------
       const play = () => {
@@ -61,16 +58,10 @@ export default function HomeHero() {
         )
           .fromTo(rows, { yPercent: 112 }, { yPercent: 0, duration: 1.3, stagger: 0.09 }, 0.15)
           .fromTo(
-            '[data-hero-role]',
-            { y: '3.5rem', autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 1.1 },
-            0.35,
-          )
-          .fromTo(
-            '[data-hero-arrow]',
-            { autoAlpha: 0, rotate: -12 },
-            { autoAlpha: 1, rotate: 0, duration: 1 },
-            0.6,
+            '[data-hero-fade]',
+            { y: '2.5rem', autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.12 },
+            0.4,
           );
       };
       if (appState.entered) {
@@ -103,12 +94,21 @@ export default function HomeHero() {
           scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
         },
       );
-      // name band slides left
+      // name lines slide APART — the gap widens as you scroll
       gsap.fromTo(
-        '[data-hero-name]',
+        '[data-hero-line-1]',
         { x: 0 },
         {
           x: M.hero.nameRange * k,
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+        },
+      );
+      gsap.fromTo(
+        '[data-hero-line-2]',
+        { x: 0 },
+        {
+          x: -M.hero.nameRange * k,
           ease: 'none',
           scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
         },
@@ -126,19 +126,15 @@ export default function HomeHero() {
         );
       }
 
-      // ---------- pointer: light + subject follow, heavily lerped ---------
+      // ---------- pointer: the portrait follows, heavily lerped -----------
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 720) {
         const px = gsap.quickTo(portraitRef.current, 'x', { duration: 1.2, ease: 'power3.out' });
         const py = gsap.quickTo(portraitRef.current, 'y', { duration: 1.2, ease: 'power3.out' });
-        const gx = gsap.quickTo(glowRef.current, 'x', { duration: 1.6, ease: 'power3.out' });
-        const gy = gsap.quickTo(glowRef.current, 'y', { duration: 1.6, ease: 'power3.out' });
         const onMove = (e: MouseEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
-          px(nx * 14);
+          px(nx * 16);
           py(ny * 10);
-          gx(nx * 46);
-          gy(ny * 34);
         };
         mouseHandler = onMove;
         window.addEventListener('mousemove', onMove, { passive: true });
@@ -153,12 +149,11 @@ export default function HomeHero() {
 
   return (
     <section className="hero" ref={sectionRef}>
-      {/* the focus light — pools behind the subject, melts into the charcoal */}
-      <div className="hero__glow" ref={glowRef} aria-hidden="true" />
+      {/* film grain — one static layer over the whole poster, photo included */}
       <div className="hero__grain" aria-hidden="true" />
 
       <div className="hero__top">
-        <div className="hero__role" data-hero-role>
+        <div className="hero__role" data-hero-role data-hero-fade>
           <h1 className="h4">
             {site.role}
             <span className="sr-only">: {site.name}</span>
@@ -170,39 +165,27 @@ export default function HomeHero() {
           </p>
         </div>
 
-        <div className="hero__arrow" data-hero-arrow aria-hidden="true">
+        <div className="hero__arrow" data-hero-arrow data-hero-fade aria-hidden="true">
           <ArrowDownIcon />
         </div>
       </div>
 
-      <div className="hero__portrait" data-hero-scroll>
-        <div className="hero__portrait-inner" ref={portraitRef} data-hero-portrait>
-          <Image
-            src="/images/portrait-hero.webp"
-            alt={`Portrait of ${site.name}`}
-            width={900}
-            height={1005}
-            priority
-            sizes="(max-width: 720px) 52vw, 30vw"
-          />
-        </div>
-      </div>
-
-      <div className="hero__name" data-hero-name>
-        <h2 className="big-name">
-          <span className="row-mask">
+      {/* ---- the poster: two full-width lines, portrait in front ---------- */}
+      <div className="hero__stage">
+        <h2 className="big-name" aria-label={site.name}>
+          <span className="row-mask" data-hero-line-1>
             <span
               className="row"
               ref={(el) => {
                 rowRefs.current[0] = el;
               }}
             >
-              Selim M
+              Selim
             </span>
           </span>
-          <span className="row-mask">
+          <span className="row-mask row-mask--2" data-hero-line-2>
             <span
-              className="row row-2"
+              className="row"
               ref={(el) => {
                 rowRefs.current[1] = el;
               }}
@@ -211,6 +194,41 @@ export default function HomeHero() {
             </span>
           </span>
         </h2>
+
+        <div className="hero__portrait" data-hero-scroll>
+          <div className="hero__portrait-inner" ref={portraitRef} data-hero-portrait>
+            <Image
+              src="/images/portrait-about.webp"
+              alt={`Studio portrait of ${site.name}`}
+              width={640}
+              height={640}
+              priority
+              sizes="(max-width: 720px) 66vw, 26vw"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* ---- CTAs: one primary action + one ghost ------------------------- */}
+      <div className="hero__cta" data-hero-fade>
+        {/* plain <a> on purpose: the curtain transition controller
+            (lib/transition.ts) intercepts anchor clicks — same pattern
+            as every other internal link on the site */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
+          href="/work"
+          className="btn-click on-dark"
+          data-magnetic="pill"
+          data-fill
+          data-transition-label="Work"
+        >
+          <span className="btn-fill" aria-hidden="true" />
+          <span data-magnetic-label>View Selected Work</span>
+          <ArrowIcon />
+        </a>
+        <a className="link-ghost" href="/contact" data-transition-label="Contact">
+          Get in Touch
+        </a>
       </div>
     </section>
   );
