@@ -583,11 +583,14 @@ html.is-loading .curtain {
   justify-content: flex-end;
   padding: clamp(0.9em, 2vh, 1.35em) clamp(1.25rem, 3vw, 3.5rem);
   transform: translateY(-110%);
-  transition: transform 0.55s var(--curve-resize);
+  /* owner request: the pill must FLOAT in very smooth and slow once the
+     hero has scrolled away — a long expo-out glide, never a pop */
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
-body.scrolled .site-header {
+body.scrolled .site-header,
+.site-header.is-menu-open {
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -598,7 +601,7 @@ body.scrolled .site-header {
   background: rgba(20, 21, 23, 0.55);
   opacity: 0;
   transition:
-    opacity 0.5s var(--curve-resize) 0.12s,
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s,
     background-color 0.3s ease,
     border-color 0.3s ease;
   color: #fff;
@@ -928,16 +931,17 @@ body.scrolled .site-header__menu {
   height: 44%;
 }
 
-/* the poster canvas: everything centres in the space the bottom block leaves.
-   z-index 3 — the stage (name lines) must sit ABOVE the full-bleed portrait
-   layer (z 2): the letters cross the photo, which is the poster's depth cue. */
+/* the poster canvas: the name block sits LOW (bottom-anchored) so the
+   subject's face stays clear above the letters (owner placement fix);
+   z-index 3 — the stage (name lines) must sit ABOVE the portrait layer
+   (z 2): the letters cross the photo, which is the poster's depth cue. */
 .hero__stage {
   flex: 1 0 auto;
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(3vh, 7vh, 8vh) 0 clamp(1vh, 2.5vh, 2.5vh);
+  justify-content: flex-end;
+  padding: clamp(3vh, 7vh, 8vh) 0 clamp(2vh, 3.5vh, 3.5vh);
   z-index: 3;
 }
 
@@ -954,8 +958,9 @@ body.scrolled .site-header__menu {
   color: #fff;
   text-transform: uppercase;
   /* sized by width AND height so a 720px-tall laptop never clips the
-     second line or pushes the role/CTA block below the fold */
-  font-size: min(22vw, 34vh, 26em);
+     second line or pushes the role/CTA block below the fold — and low
+     enough that the portrait's face stays clear above the letters */
+  font-size: min(19vw, 23vh, 22em);
   line-height: 0.84;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -981,8 +986,10 @@ body.scrolled .site-header__menu {
   align-self: flex-end;
 }
 
-/* the portrait: full-bleed backdrop, centred edge to edge. The -3% bleed
-   guarantees the pointer lerp and the scroll drift never expose an edge. */
+/* the portrait: a centred column at full hero height — the WHOLE photo is
+   visible (zoomed out from the old edge-to-edge cover crop), edges dissolving
+   into the charcoal field with a soft mask (owner: professional zoom-out).
+   The -3% outer bleed + the 112% img height keep drift/scale edge-safe. */
 .hero__portrait {
   position: absolute;
   inset: -3%;
@@ -995,6 +1002,9 @@ body.scrolled .site-header__menu {
   width: 100%;
   height: 100%;
   overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   will-change: transform;
 }
 
@@ -1017,11 +1027,30 @@ body.scrolled .site-header__menu {
   pointer-events: none;
 }
 
+/* soft horizontal dissolve — the photo melts into the dark field instead of
+   ending in a hard vertical line; the -3% bleed keeps the fade off-screen.
+   translateY(3%) biases the crop downward so the head keeps its top —
+   the shirt, not the hair, takes the overflow. */
 .hero__portrait-inner img {
-  width: 100%;
-  height: 100%;
+  height: 112%;
+  width: auto;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 50%;
+  transform: translateY(3%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
   /* dims the studio backdrop so the white display lines stay crisp */
   filter: saturate(0.92) contrast(1.05) brightness(0.82);
 }
@@ -2108,6 +2137,9 @@ body.scrolled .site-header__menu {
   }
 
   .hero__stage {
+    /* bottom-anchored on phones: the giant lines sit just above the role
+       block and the FACE stays clear above them (owner: placement fix) */
+    justify-content: flex-end;
     padding-top: 5vh;
   }
 

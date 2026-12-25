@@ -1,5 +1,40 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.4: hero zoom-out, text placement, hero-gated menu pill + full entrance QA
+
+**Task (owner, Bangla + credentials re-sent)**: (0) push the pending docs
+commit; (1) zoom the hero photo OUT, professionally; (2) fix hero text
+alignment/placement; (3) the Menu pill must never sit on the hero — it
+floats in smooth and slow only after scrolling down past the hero;
+(4) verify the page-enter animation plays on every page.
+
+**Work**:
+- Pushed docs commit 13737d6 (PAT via temp file, deleted after).
+- Portrait: `.hero__portrait-inner` → flex-centred; img `height:112%;
+  width:auto` (whole photo visible), soft horizontal `mask-image` dissolve,
+  `translateY(3%)` keeps the head's top; -3% bleed + scale-up scrub stay
+  edge-safe (verified at half-scroll screenshot).
+- Placement: `.hero__stage` bottom-anchored (`flex-end`), big-name
+  `min(19vw,23vh,22em)` — hair→sunglasses stay clear above the letters at
+  1280/1440/1920/768/375 (screenshots reviewed); mobile stage bottom-anchored
+  too (was: lines across the face).
+- Menu pill: AppShell gate — home `scrollY > innerHeight`, other pages 35%;
+  slow expo-out float (.95s transform, .75s opacity +.18s);
+  `.is-menu-open` forces the header visible (safety).
+- QA tooling added: scripts/serve-static.js (ESM rewrite of the lost
+  helper), shot-hero.mjs, qa-entrances.mjs, qa-overflow.mjs.
+- Docs: this file + PROJECT_STATE (v2.4).
+
+**Verification**: qa-entrances ALL PASS (pill gate 5 assertions; cold-load
+preloader on 5 routes; curtain cover→destination-word→reveal on all 21
+in-app nav legs; zero console errors); qa-overflow ALL PASS (8 widths
+320–1920 × 6 routes + reduced-motion static hero); tsc clean; eslint clean
+on changed files (baseline debt elsewhere unchanged, documented); build
+clean; screenshots at 5 viewports reviewed (VLM).
+
+**Not done / next**: owner real-device pass (mobile dvh/rubber-band);
+higher-res portrait source (640px upscales soft at 1920 — owner-review item).
+
 ## 2026-12-25 — Research onboarding + live-state verification + doc sync
 
 **Task (owner, Bangla)**: read the Master charter, then the research folder —

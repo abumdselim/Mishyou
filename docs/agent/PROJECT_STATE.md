@@ -1,7 +1,30 @@
-# PROJECT STATE — v2.3 (2026-12-25)
+# PROJECT STATE — v2.4 (2026-12-25)
 
 ## Done
 
+- **v2.4 hero zoom-out + placement + hero-gated menu pill (2026-12-25,
+  owner-requested)**: (1) the portrait is now a CENTRED COLUMN at full hero
+  height — the whole 640×640 photo is visible (was an edge-to-edge cover
+  crop showing only the head); edges dissolve into the charcoal field via a
+  soft horizontal mask; `translateY(3%)` biases the crop so the head keeps
+  its top; the -3% bleed + scroll scale-up (1→1.18) stay edge-safe.
+  (2) Name block sits LOW (stage `flex-end`, font `min(19vw,23vh,22em)`,
+  was 22vw/34vh centred) so the face — hair to sunglasses — stays clear
+  above the letters on every viewport; role + CTA row unchanged at
+  bottom-left. (3) Menu pill NEVER shows on the home hero: gate is now
+  `scrollY > innerHeight` on `/` (was 30% → pill sat on the photo) and 35%
+  on inner pages; entrance re-timed to a slow expo-out float
+  (transform .95s, opacity .75s +.18s). (4) scripts/serve-static.js added
+  (ESM; mirrors Cloudflare Pages clean-URL resolution; the earlier copy was
+  lost) + QA tooling: shot-hero.mjs (5 viewports × top/half/past),
+  qa-entrances.mjs (pill gate + cold-load + curtain nav on ALL routes),
+  qa-overflow.mjs (8 widths × 6 routes + reduced-motion).
+  QA: ALL PASS — pill hidden at 30%/85% on hero, visible past 100vh, hides
+  again on scroll-up, 35% gate on /work; cold-load preloader on /, /work,
+  /capabilities/legal-tech, /writing, /contact; curtain cover→word→reveal
+  on all 21 nav legs; zero console errors; zero horizontal overflow at
+  320–1920 on 6 routes; reduced-motion static hero visible; tsc + eslint
+  (changed files) + build clean. Screenshots reviewed at 1280/1440/1920/768/375.
 - **v2.3 Capabilities + Projects rename (2026-12-25, owner-requested)**: new
   home section “Capabilities — What I do & what I offer to do” sits BEFORE
   the work section; ten capability rows (owner's five: UI/UX & Prototypes,

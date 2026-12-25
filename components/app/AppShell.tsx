@@ -110,15 +110,24 @@ export default function AppShell({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  // ---- scrolled state for the hamburger (fires at top -30%) ----------------
+  // ---- scrolled state for the Menu pill -------------------------------------
+  // Home: the pill must never sit on the full-bleed hero photo (owner
+  // request) — it floats in only after the hero has fully scrolled past.
+  // Every other page has a half-viewport intro; the short 35% gate there
+  // keeps the menu reachable without covering anything art-directed.
   useEffect(() => {
     const onScroll = () => {
-      const scrolled = window.scrollY > window.innerHeight * 0.3;
-      document.body.classList.toggle('scrolled', scrolled);
+      const gate =
+        window.location.pathname === '/' ? window.innerHeight : window.innerHeight * 0.35;
+      document.body.classList.toggle('scrolled', window.scrollY > gate);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('popstate', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('popstate', onScroll);
+    };
   }, []);
 
   // ---- Escape closes the menu (reference's only keyboard binding) ----------
