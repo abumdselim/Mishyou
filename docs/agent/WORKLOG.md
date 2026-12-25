@@ -1,5 +1,46 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — Research onboarding + live-state verification + doc sync
+
+**Task (owner, Bangla)**: read the Master charter, then the research folder —
+the measured post-mortem of the reference site behind the portfolio's design
+(extensive facts + geometric measurements) — so all interactivity and
+responsive work is done "absolutely correctly".
+
+**Work**:
+- Read the full research archive (30 md + evidence JSONs): master report,
+  layout geometry, responsive behaviour, typography, colours/spacing, all
+  animation/interaction docs, animation architecture (constants table),
+  implementation gaps + roadmap.
+- Live-state verification: mishu.dev / www / pages.dev alias are serving
+  **v2.3** (bcc8aae→4c647f3 content): /capabilities + 10 slugs 200, sitemap
+  11 capability URLs, "Projects that I built" home heading, hero__bottom,
+  no "Based in". Docs previously recorded only v2.2 live — drift fixed.
+- Research committed into the repo at `docs/research/` (text only, 592KB;
+  screenshots/recordings ~7.7MB stay in the owner's zip — noted in its
+  README). It now matches PROJECT_OVERVIEW's claim that the research is the
+  source of truth for motion-config.
+- Audit of build vs measured constants (grep-verified, paths in brackets):
+  Lenis lerp 0.1 native touch [lib/lenis.ts]; cursor ÷12/÷7/÷6 single
+  ticker [CursorLayers.tsx]; magnetic budgets 50/25·24/12·20/10·100/50·25/15
+  + elastic.out 1.5 return, gate 540 [motion-config.ts]; curtain cover .5s
+  power4.in / reveal .8s power3.inOut / hem .85s + #141517 [motion-config,
+  globals.css]; preloader 150ms beat [Preloader.tsx]; marquee 18s direction
+  flip [Marquee.tsx]; section rhythm clamp(5em,21vh,12em) + borders
+  .175→.225@540 [globals.css]; work rows 44/20/22/14 [globals.css]; menu
+  link delays 0.1+i×.03 [Menu.tsx]; scrolled state at 30% [Header.tsx].
+  Deviations all owner-directed + documented: Poster-Depth full-bleed hero,
+  menu-only scrolled header, brighter label opacity (.92 vs reference .5),
+  once-in mobile 12vh (vs 10vh).
+- No code changes: the build already matches the research; nothing new to
+  deploy (docs don't affect the static export).
+
+**Verification**: live curls above; grep audit above; docs re-read after edit.
+
+**Not done / next**: push of the doc commits needs the owner's PAT again
+(single-use, deleted last session); owner real-device pass (hero + capability
+pages + menu at laptop heights) still open.
+
 ## 2026-12-25 — v2.3: Capabilities section + per-capability pages + Projects rename + first live deploy
 
 **Task (two messages)**: (1) push + deploy v2.2 — owner re-sent all

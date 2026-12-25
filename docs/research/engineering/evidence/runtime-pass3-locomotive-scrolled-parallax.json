@@ -1,0 +1,455 @@
+{
+ "instance": {
+  "scrollType": "object",
+  "options": {
+   "lerp": null,
+   "smooth": true,
+   "tablet": null,
+   "smartphone": null,
+   "multiplier": null,
+   "firefoxMultiplier": null,
+   "touchMultiplier": null,
+   "getSpeed": null,
+   "getDirection": null
+  },
+  "inner": "TypeError: Cannot read properties of undefined (reading 'lerp')",
+  "currentY": 0,
+  "animatedScroll_available": true
+ },
+ "scrolled_threshold": [
+  {
+   "y": 0,
+   "scrolled": false
+  },
+  {
+   "y": 100,
+   "scrolled": false
+  },
+  {
+   "y": 200,
+   "scrolled": false
+  },
+  {
+   "y": 260,
+   "scrolled": false
+  },
+  {
+   "y": 269,
+   "scrolled": false
+  },
+  {
+   "y": 271,
+   "scrolled": true
+  },
+  {
+   "y": 280,
+   "scrolled": true
+  },
+  {
+   "y": 300,
+   "scrolled": true
+  },
+  {
+   "y": 400,
+   "scrolled": true
+  }
+ ],
+ "hamburger_reveal": [
+  {
+   "t": 0,
+   "scaleX": 1
+  },
+  {
+   "t": 17,
+   "scaleX": 1
+  },
+  {
+   "t": 33,
+   "scaleX": 1
+  },
+  {
+   "t": 49,
+   "scaleX": 1
+  },
+  {
+   "t": 65,
+   "scaleX": 1
+  },
+  {
+   "t": 81,
+   "scaleX": 1
+  },
+  {
+   "t": 98,
+   "scaleX": 1
+  },
+  {
+   "t": 114,
+   "scaleX": 1
+  },
+  {
+   "t": 130,
+   "scaleX": 1
+  },
+  {
+   "t": 146,
+   "scaleX": 1
+  },
+  {
+   "t": 162,
+   "scaleX": 1
+  },
+  {
+   "t": 179,
+   "scaleX": 1
+  },
+  {
+   "t": 195,
+   "scaleX": 1
+  },
+  {
+   "t": 211,
+   "scaleX": 1
+  },
+  {
+   "t": 227,
+   "scaleX": 1
+  },
+  {
+   "t": 243,
+   "scaleX": 1
+  },
+  {
+   "t": 259,
+   "scaleX": 1
+  },
+  {
+   "t": 276,
+   "scaleX": 1
+  },
+  {
+   "t": 292,
+   "scaleX": 1
+  },
+  {
+   "t": 308,
+   "scaleX": 1
+  },
+  {
+   "t": 324,
+   "scaleX": 1
+  },
+  {
+   "t": 340,
+   "scaleX": 1
+  },
+  {
+   "t": 357,
+   "scaleX": 1
+  },
+  {
+   "t": 373,
+   "scaleX": 1
+  },
+  {
+   "t": 389,
+   "scaleX": 1
+  },
+  {
+   "t": 405,
+   "scaleX": 1
+  },
+  {
+   "t": 422,
+   "scaleX": 1
+  },
+  {
+   "t": 439,
+   "scaleX": 1
+  },
+  {
+   "t": 456,
+   "scaleX": 1
+  },
+  {
+   "t": 472,
+   "scaleX": 1
+  },
+  {
+   "t": 489,
+   "scaleX": 1
+  },
+  {
+   "t": 508,
+   "scaleX": 1
+  },
+  {
+   "t": 525,
+   "scaleX": 1
+  },
+  {
+   "t": 541,
+   "scaleX": 1
+  },
+  {
+   "t": 557,
+   "scaleX": 1
+  },
+  {
+   "t": 576,
+   "scaleX": 1
+  },
+  {
+   "t": 593,
+   "scaleX": 1
+  },
+  {
+   "t": 609,
+   "scaleX": 1
+  },
+  {
+   "t": 625,
+   "scaleX": 1
+  },
+  {
+   "t": 641,
+   "scaleX": 1
+  },
+  {
+   "t": 657,
+   "scaleX": 1
+  },
+  {
+   "t": 673,
+   "scaleX": 1
+  },
+  {
+   "t": 690,
+   "scaleX": 1
+  },
+  {
+   "t": 706,
+   "scaleX": 1
+  },
+  {
+   "t": 723,
+   "scaleX": 1
+  },
+  {
+   "t": 739,
+   "scaleX": 1
+  },
+  {
+   "t": 756,
+   "scaleX": 1
+  },
+  {
+   "t": 773,
+   "scaleX": 1
+  },
+  {
+   "t": 789,
+   "scaleX": 1
+  },
+  {
+   "t": 806,
+   "scaleX": 1
+  },
+  {
+   "t": 824,
+   "scaleX": 1
+  },
+  {
+   "t": 840,
+   "scaleX": 1
+  },
+  {
+   "t": 857,
+   "scaleX": 1
+  },
+  {
+   "t": 873,
+   "scaleX": 1
+  },
+  {
+   "t": 889,
+   "scaleX": 1
+  },
+  {
+   "t": 906,
+   "scaleX": 1
+  },
+  {
+   "t": 923,
+   "scaleX": 1
+  },
+  {
+   "t": 940,
+   "scaleX": 1
+  },
+  {
+   "t": 956,
+   "scaleX": 1
+  },
+  {
+   "t": 973,
+   "scaleX": 1
+  },
+  {
+   "t": 989,
+   "scaleX": 1
+  },
+  {
+   "t": 1006,
+   "scaleX": 1
+  },
+  {
+   "t": 1022,
+   "scaleX": 1
+  },
+  {
+   "t": 1039,
+   "scaleX": 1
+  },
+  {
+   "t": 1055,
+   "scaleX": 1
+  },
+  {
+   "t": 1073,
+   "scaleX": 1
+  },
+  {
+   "t": 1090,
+   "scaleX": 1
+  },
+  {
+   "t": 1106,
+   "scaleX": 1
+  },
+  {
+   "t": 1124,
+   "scaleX": 1
+  },
+  {
+   "t": 1140,
+   "scaleX": 1
+  },
+  {
+   "t": 1156,
+   "scaleX": 1
+  },
+  {
+   "t": 1173,
+   "scaleX": 1
+  },
+  {
+   "t": 1190,
+   "scaleX": 1
+  }
+ ],
+ "parallax_inventory_home": [
+  {
+   "cls": "overlay personal-image no-select once-in is-inview",
+   "speed": -3,
+   "dir": "vertical"
+  },
+  {
+   "cls": "header-above-h4 is-inview",
+   "speed": 1,
+   "dir": "vertical"
+  },
+  {
+   "cls": "name-h1 is-inview",
+   "speed": 4,
+   "dir": "horizontal"
+  },
+  {
+   "cls": "btn btn-round is-inview",
+   "speed": 2,
+   "dir": "vertical"
+  },
+  {
+   "cls": "section footer",
+   "speed": -4,
+   "dir": "vertical"
+  },
+  {
+   "cls": "btn btn-round",
+   "speed": -1,
+   "dir": "horizontal"
+  }
+ ],
+ "parallax_frames_home": [
+  {
+   "target": 0,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 0,
+    "header-above-h4 is-inview": 30,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": 93,
+    "section footer": 0,
+    "btn btn-round": 0
+   }
+  },
+  {
+   "target": 600,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 170,
+    "header-above-h4 is-inview": -27,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": 95,
+    "section footer": 0,
+    "btn btn-round": 0
+   }
+  },
+  {
+   "target": 1200,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 310,
+    "header-above-h4 is-inview": -45,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": -25,
+    "section footer": 0,
+    "btn btn-round": 0
+   }
+  },
+  {
+   "target": 1800,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 310,
+    "header-above-h4 is-inview": -45,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": -106,
+    "section footer": 0,
+    "btn btn-round": 0
+   }
+  },
+  {
+   "target": 2400,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 310,
+    "header-above-h4 is-inview": -45,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": 0,
+    "section footer is-inview": -153
+   }
+  },
+  {
+   "target": 3000,
+   "containerY": 0,
+   "els": {
+    "overlay personal-image no-select once-in is-inview": 310,
+    "header-above-h4 is-inview": -45,
+    "name-h1 is-inview": 0,
+    "btn btn-round is-inview": 0,
+    "section footer is-inview": -8
+   }
+  }
+ ]
+}

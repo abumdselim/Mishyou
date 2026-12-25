@@ -1,8 +1,10 @@
 # Deployment
 
-## Current live state (2026-12-23)
+## Current live state (2026-12-25)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
+  — running **v2.3** (capabilities pages + Projects rename), verified 2026-12-25:
+  /capabilities + 10 slugs 200 on apex/www/alias, sitemap carries the 11 URLs
 - **https://www.mishu.dev** — also attached (same deployment)
 - Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
   is taken by another account; the production alias is mishu-3yc.pages.dev)

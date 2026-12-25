@@ -21,6 +21,13 @@
   6-link menu, /work rename, zero overflow home/capability pages at
   1440/375, zero console errors; VLM desktop 9/10, menu PASS.
   Known-absorbed: marquee services strip unchanged (decorative).
+- **v2.3 verified LIVE (2026-12-25, post-session check)**: /capabilities and
+  all 10 slugs → 200 on mishu.dev / www / mishu-3yc.pages.dev; sitemap carries
+  the 11 capability URLs; home shows the "Projects that I built" heading and
+  hero__bottom; no "Based in" text. (The deploy itself ran in the v2.3 session;
+  this entry records the verification that the live build matches HEAD 4c647f3.)
+  The research archive is now committed at `docs/research/` (text files;
+  heavy media stays in the owner's zip).
 - **v2.2 deployed LIVE (2026-12-25)**: pushed main (bcc8aae..b723312, PAT via
   temp file, deleted after) + wrangler direct upload (57 files) to the
   `mishu` Pages project — https://mishu.dev / www / mishu-3yc.pages.dev all
