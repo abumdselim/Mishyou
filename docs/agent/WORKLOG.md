@@ -1,5 +1,44 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.6.1: research audit closed — 1024px smooth-scroll gate (last binding gap)
+
+**Task**: finish the research↔build constant audit (owner's standing
+instruction: interactivity/responsive "exactly correct" per
+`docs/research/`) and close any gap found.
+
+**Audit result** (grep + runtime, all verified against
+`docs/research/engineering/animation-architecture.md §2`,
+`interactions/custom-cursor.md`, `design/responsive-behaviour.md`):
+- Cursor 3-layer lerp ÷12 image / ÷7 btn / ÷6 label →
+  `M.cursor.lerp {image:12, btn:7, label:6}` — exact match.
+- Lenis lerp 0.1, native touch (`syncTouch` false) — match.
+- 540 gate: 8 enforcement points (magnetic, cursor, once-in 12vh-mobile
+  [documented deviation], layout) — match. 721 GSAP split in
+  `HomeHero.tsx` — match.
+- Magnetic budgets 50/25, 24/12, 20/10, 100/50, 25/15 + elastic leave —
+  match. Menu .8 power4.inOut / arc .85 / links 15vw .1–.22 / backdrop .35
+  — match. Reveals 1.0 power3.out .01 + 1.75 expo.out 2em — match.
+  Curtain .5/.8/.85 — match. Rows 44/20/22/14 — match. Rhythm
+  clamp(5em,21vh,12em) — match. Clock 1s Dhaka — match.
+- Marquee deletion + hero-gated menu pill = recorded owner decisions, not gaps.
+- **Gap found**: the binding "smooth scroll OFF at ≤1024px" rule (the
+  reference's Locomotive tablet breakpoint) was not implemented — Lenis
+  ran unconditionally.
+
+**Fix** (`lib/lenis.ts`): `SMOOTH_GATE = 1024` — `initLenis()` returns
+null at ≤1024; a passive resize listener destroys the instance when
+crossing below the gate and re-creates it above. ScrollTrigger keeps
+working off native scroll (it listens to window scroll by default);
+menu scroll-lock already has the `body.overflow` fallback; stop/start
+and scroll-to-top are null-safe. Parallax/reveals stay active below the
+gate, exactly like Locomotive's non-smooth mode.
+
+**Verification**: tsc + eslint clean; build clean;
+`scripts/qa-smooth-gate.mjs` ALL PASS (1440 on; resize 1440→900 destroys,
+900→1100 re-creates; boundary 1024 native both fresh-load and resize;
+native scroll works at 900; 13 scroll-transforms active at 900);
+`qa-overflow.mjs` ALL PASS (320–1920 × 6 routes + reduced-motion).
+
 ## 2026-12-25 — v2.6: hero zoom-out + professional colour grading + full display name
 
 **Task (owner, Bangla + 2 annotated screenshots)**: (1) the portrait must

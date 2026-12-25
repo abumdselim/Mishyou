@@ -1,7 +1,16 @@
-# PROJECT STATE — v2.6 (2026-12-25)
+# PROJECT STATE — v2.6.1 (2026-12-25)
 
 ## Done
 
+- **v2.6.1 research audit closed + 1024px smooth-scroll gate (2026-12-25)**:
+  full constant audit against `docs/research/` finished — cursor lerp
+  ÷12/÷7/÷6, Lenis 0.1/native-touch, 540/721 gates, magnetic budgets,
+  menu/reveal/curtain timings, 44/20/22/14 rows, rhythm clamps ALL MATCH;
+  one binding gap found and fixed: smooth scroll now OFF at ≤1024px
+  (`lib/lenis.ts` `SMOOTH_GATE`, resize re-evaluation both ways;
+  ScrollTrigger stays on native scroll below the gate, parallax/reveals
+  still active). QA: `scripts/qa-smooth-gate.mjs` ALL PASS, qa-overflow
+  ALL PASS, tsc/eslint/build clean.
 - **v2.6 hero zoom-out + colour grading + full display name (2026-12-25,
   owner-requested)**: (1) portrait is a centred SQUARE `min(88vw, 86vh)`
   in a new `.hero__portrait-frame` wrapper — whole photo visible on every
