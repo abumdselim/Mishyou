@@ -881,6 +881,13 @@ body.scrolled .site-header__menu {
   .menu__foot {
     margin-top: 1.8em;
   }
+
+  /* short landscape screens (720–820px laptops): the base -3vh lift leaves
+     the glasses touching the glyph tops of "SELIM M" (1280×720 measured
+     2px of clearance) — deepen the lift so the face fully clears the type */
+  .hero__portrait-frame {
+    transform: translateY(-4.5vh);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -948,12 +955,22 @@ body.scrolled .site-header__menu {
   display: flex;
   flex-direction: column;
   overflow: clip;
-  /* faint top-light so the charcoal has depth, never flat */
-  background-image: radial-gradient(
-    ellipse 120% 70% at 50% -20%,
-    rgba(233, 234, 235, 0.05),
-    transparent 60%
-  );
+  /* colour bridge (v2.6): the photo's studio backdrop is warm umber
+     (#4e321c family) — instead of fighting it with cool gray, the field
+     carries a broad, low-alpha warm key-light behind the portrait so the
+     photo's edges dissolve into a tone CONTINUOUS with its own backdrop.
+     The faint cool top-light stays on top for depth, never flat. */
+  background-image:
+    radial-gradient(
+      ellipse 68% 56% at 50% 46%,
+      rgba(62, 42, 26, 0.36),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 120% 70% at 50% -20%,
+      rgba(233, 234, 235, 0.05),
+      transparent 60%
+    );
 }
 
 /* film grain — one static layer over the whole poster, photo included */
@@ -1013,7 +1030,8 @@ body.scrolled .site-header__menu {
   z-index: 3;
 }
 
-/* SELIM flush left, MISHU flush right — the staircase the portrait bridges.
+/* "SELIM M" flush left, "MISHU" flush right — the staircase the portrait
+   bridges (owner: the display name is the full "Selim M Mishu").
    The type sits IN FRONT of the photo: every letter stays readable while
    the layering keeps the poster depth (reference DNA: name over portrait). */
 .big-name {
@@ -1047,6 +1065,10 @@ body.scrolled .site-header__menu {
 .big-name .row {
   display: block;
   white-space: nowrap;
+  /* opens the word gap of "SELIM M" — uppercase M + a bare space reads
+     as "SELIMM M" at display sizes; a touch of word-spacing restores the
+     word boundary (owner: the name must read "Selim M Mishu") */
+  word-spacing: 0.14em;
   will-change: transform;
 }
 
@@ -1054,10 +1076,11 @@ body.scrolled .site-header__menu {
   align-self: flex-end;
 }
 
-/* the portrait: a centred column at full hero height — the WHOLE photo is
-   visible (zoomed out from the old edge-to-edge cover crop), edges dissolving
-   into the charcoal field with a soft mask (owner: professional zoom-out).
-   The -3% outer bleed + the 112% img height keep drift/scale edge-safe. */
+/* the portrait: a centred SQUARE at min(88vw, 86vh) — v2.6 zooms the whole
+   photo further out on every viewport (owner request), so the subject reads
+   as a printed portrait floating on the charcoal field instead of a crop.
+   The -3% outer bleed keeps drift/scale edge-safe; the square never fills
+   the viewport, so scale >= 1 can never reveal a hard edge. */
 .hero__portrait {
   position: absolute;
   inset: -3%;
@@ -1076,8 +1099,37 @@ body.scrolled .site-header__menu {
   will-change: transform;
 }
 
+/* frame shrink-wraps the photo and carries the VERTICAL dissolve (the img
+   keeps the horizontal one) — two nested one-axis masks intersect, which
+   works in every browser without mask-composite. */
+.hero__portrait-frame {
+  position: relative;
+  flex: none;
+  width: min(88vw, 86vh);
+  /* landscape screens: lift the medallion so the eyes/glasses clear the
+     first display line (measured 1280×720 → 1920×1080); the shirt stays
+     behind the letters — the poster's depth cue survives */
+  transform: translateY(-3vh);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+}
+
 /* legibility scrim — top holds the header + first line, bottom holds the
-   role + CTA row; a soft side vignette keeps the field cinematic */
+   role + CTA row. v2.6: tinted WARM charcoal (26,21,17) instead of the old
+   cool (20,21,23) — darkening the umber backdrop with cool gray was going
+   muddy; a warm charcoal keeps the photo's hue family intact. */
 .hero__portrait-inner::after {
   content: '';
   position: absolute;
@@ -1085,42 +1137,40 @@ body.scrolled .site-header__menu {
   background:
     linear-gradient(
       to bottom,
-      rgba(20, 21, 23, 0.58) 0%,
-      rgba(20, 21, 23, 0.18) 26%,
-      rgba(20, 21, 23, 0.12) 48%,
-      rgba(20, 21, 23, 0.34) 70%,
-      rgba(20, 21, 23, 0.74) 100%
+      rgba(26, 21, 17, 0.56) 0%,
+      rgba(26, 21, 17, 0.16) 26%,
+      rgba(26, 21, 17, 0.1) 48%,
+      rgba(26, 21, 17, 0.3) 70%,
+      rgba(26, 21, 17, 0.72) 100%
     ),
-    radial-gradient(130% 100% at 50% 42%, transparent 52%, rgba(20, 21, 23, 0.38) 100%);
+    radial-gradient(130% 100% at 50% 42%, transparent 52%, rgba(26, 21, 17, 0.36) 100%);
   pointer-events: none;
 }
 
-/* soft horizontal dissolve — the photo melts into the dark field instead of
-   ending in a hard vertical line; the -3% bleed keeps the fade off-screen.
-   translateY(3%) biases the crop downward so the head keeps its top —
-   the shirt, not the hair, takes the overflow. */
+/* soft horizontal dissolve — the photo melts into the warm-charcoal field
+   instead of ending in a hard vertical line (the frame adds the vertical
+   one). v2.6 grade: desaturated to 0.8 so the amber backdrop stops
+   competing with the white display type, contrast up a touch, brightness
+   lifted from the old 0.82 crush so the subject keeps its tonal depth. */
 .hero__portrait-inner img {
-  height: 112%;
-  width: auto;
-  object-fit: cover;
-  object-position: 50% 50%;
-  transform: translateY(3%);
+  display: block;
+  width: 100%;
+  height: auto;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 14%,
-    #000 86%,
+    #000 22%,
+    #000 78%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 14%,
-    #000 86%,
+    #000 22%,
+    #000 78%,
     transparent 100%
   );
-  /* dims the studio backdrop so the white display lines stay crisp */
-  filter: saturate(0.92) contrast(1.05) brightness(0.82);
+  filter: saturate(0.8) contrast(1.07) brightness(0.85);
 }
 
 /* bottom block — the role caption sits directly above the CTA row
@@ -2164,8 +2214,16 @@ body.scrolled .site-header__menu {
   }
 
   .big-name {
-    font-size: 21vw;
+    /* 19vw: "SELIM M" + word-spacing needs guaranteed slack at 320–430
+       (21vw measured 1–2px — one fallback-font rounding from shaving M) */
+    font-size: 19vw;
     gap: clamp(0.5rem, 1.5vh, 1.25rem);
+  }
+
+  .hero__portrait-frame {
+    /* phones are portrait: the face already clears the type with room —
+       keep the medallion optically centred, no lift */
+    transform: none;
   }
 
   .hero__role {

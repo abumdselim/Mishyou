@@ -1,7 +1,27 @@
-# PROJECT STATE — v2.5 (2026-12-25)
+# PROJECT STATE — v2.6 (2026-12-25)
 
 ## Done
 
+- **v2.6 hero zoom-out + colour grading + full display name (2026-12-25,
+  owner-requested)**: (1) portrait is a centred SQUARE `min(88vw, 86vh)`
+  in a new `.hero__portrait-frame` wrapper — whole photo visible on every
+  viewport, subject ~25% smaller on desktop, mobile shows the full frame
+  (was a horizontal centre-crop); two nested one-axis masks dissolve it
+  into the field (frame vertical 16/84%, img horizontal 22/78% — no
+  `mask-composite`, full browser support); square lifted −3vh on landscape
+  screens (−4.5vh ≤820px height) so eyes/glasses clear "SELIM M"; phones
+  keep optical centre. (2) Colour-bridge grading: hero field gains a warm
+  key-light wash `rgba(62,42,26,.36)` (ellipse 68%×56% at 50% 46%)
+  sampled from the photo's umber backdrop; legibility scrim re-tinted
+  warm charcoal `rgba(26,21,17,…)`; grade `saturate(.8) contrast(1.07)
+  brightness(.85)` (was the 0.82 crush). (3) Name rows now "Selim M" /
+  "Mishu" with `word-spacing: .14em` (bare space between two uppercase
+  M's read "SELIMM M"); mobile `.big-name` 21vw → 19vw (21vw left 1–2px
+  text slack at 320–430 — now 21–27px). `scripts/measure-hero.mjs` added
+  (row boxes + text slack per viewport). QA: build/tsc/eslint clean, zero
+  console errors desktop+mobile, qa-overflow ALL PASS (320–1920 × 6
+  routes + reduced-motion), screenshots iterated at 1920/1440/1280/768/375
+  (top + half-scrolled).
 - **v2.4 deployed LIVE (2026-12-25)**: pushed main (13737d6..d7befcd, PAT via
   temp file, deleted after) + wrangler deploy (96 files) to the `mishu`
   Pages project. Live smoke ALL PASS on mishu.dev: preloader lifts, pill

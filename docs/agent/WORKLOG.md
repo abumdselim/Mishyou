@@ -1,5 +1,48 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.6: hero zoom-out + professional colour grading + full display name
+
+**Task (owner, Bangla + 2 annotated screenshots)**: (1) the portrait must
+zoom out FURTHER on both mobile and PC views; (2) the background colouring
+must be handled "more professionally — very professional colour balance";
+(3) the display name is "Selim M Mishu", shown like the screenshots'
+staircase.
+
+**Work** (all in `app/globals.css` + `components/app/HomeHero.tsx`):
+- **Zoom-out**: the portrait left the full-height column (112% of the
+  inner box) and became a centred SQUARE at `min(88vw, 86vh)` inside a new
+  `.hero__portrait-frame` wrapper — the whole photo visible, subject ~25%
+  smaller on desktop, and mobile now shows the entire frame instead of a
+  horizontal centre-crop. Vertical dissolve lives on the frame (mask
+  16/84%), horizontal stays on the img (widened to 22/78%) — two nested
+  one-axis masks intersect, no `mask-composite` needed (full browser
+  support). Landscape screens lift the square `translateY(-3vh)` (base)
+  / `-4.5vh` (≤820px height) so eyes/glasses clear the first display line;
+  phones keep optical centre (face already 70px+ clear).
+- **Colour balance (colour-bridge grading)**: sampled the photo's backdrop
+  (dark umber `#3f2819` left, bright amber `#df9f6c` right) and stopped
+  fighting it with cool grey — the hero field now carries a broad warm
+  key-light wash `rgba(62,42,26,.36)` (ellipse 68%×56% at 50% 46%) so the
+  photo's dissolve lands on a tone continuous with its own backdrop; the
+  legibility scrim re-tinted to warm charcoal `rgba(26,21,17,…)` (the old
+  cool `rgba(20,21,23,…)` was muddying the umber); grade moved from the
+  0.82 brightness crush to `saturate(.8) contrast(1.07) brightness(.85)` —
+  amber no longer competes with the white type, subject keeps tonal depth.
+- **Name**: rows are now "Selim M" / "Mishu" (aria-label was already
+  `site.name` = "Selim M Mishu"). `word-spacing: .14em` on `.row` — at
+  display sizes a bare space between two wide uppercase M's read as
+  "SELIMM M". Mobile `.big-name` 21vw → 19vw: with the initial, measured
+  text slack at 320–430px was 1–2px (one fallback-font rounding from
+  shaving the final M); now 21–27px at every width.
+- `scripts/measure-hero.mjs` added (name-row boxes + text slack per
+  viewport) — the measurement that drove the 19vw + lift decisions.
+
+**Verification**: tsc + eslint + build clean; zero console errors
+(desktop + mobile emulation); qa-overflow ALL PASS (320–1920 × 6 routes +
+reduced-motion static hero); text slack measured 21–46px at 320–768,
+364px at 1440; screenshots reviewed and iterated at 1920/1440/1280/768/
+375 (top + half-scrolled states).
+
 ## 2026-12-25 — v2.5: owner's 8-point refinement pass
 
 **Task (owner, Bangla/Banglish + 3 annotated phone screenshots)**: (1) hero

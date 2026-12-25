@@ -1,21 +1,24 @@
 'use client';
 /**
- * HomeHero.tsx — "Poster Depth" hero, full-bleed edition.
+ * HomeHero.tsx — "Poster Depth" hero, zoomed-out portrait edition.
  *
- * The colour studio portrait fills the whole hero edge to edge, centred;
- * the two giant display lines (SELIM flush left, MISHU flush right) cross
- * the photo IN FRONT — the poster's depth cue. The role line dropped to
- * the bottom as the single quiet caption, right above the CTA row
- * (owner request: no location line).
+ * The graded colour studio portrait sits as a centred square (min(88vw,
+ * 86vh)) on the charcoal field, edges dissolving into a warm key-light
+ * wash that bridges the photo's umber backdrop into the site charcoal;
+ * the two giant display lines ("SELIM M" flush left, "MISHU" flush
+ * right — the owner's full display name) cross the poster IN FRONT.
+ * The role line sits at the bottom as the single quiet caption, right
+ * above the CTA row (owner request: no location line).
  *
  * Choreography (all from the closed interaction catalogue — DESIGN_SYSTEM.md):
  *   enter  : portrait zooms OUT from 1.12 and settles (expo.out), name rows
  *            unmask upward, role + CTA + arrow fade in — off the
  *            `site:enter` signal so it starts the instant the curtain lifts.
  *   scroll : the photo scales UP to 1.18 and drifts gently down (edge-safe:
- *            the layer carries a -3% bleed, so no edge ever shows) while
- *            the two name lines slide APART (SELIM left, MISHU right) so
- *            the gap widens as you scroll; the arrow turns.
+ *            the layer carries a -3% bleed and the square never fills the
+ *            viewport, so no edge ever shows) while the two name lines slide
+ *            APART ("SELIM M" left, "MISHU" right) so the gap widens as you
+ *            scroll; the arrow turns.
  *   hover  : the portrait follows the pointer, heavily lerped.
  */
 import { useEffect, useRef } from 'react';
@@ -163,17 +166,19 @@ export default function HomeHero() {
         </div>
       </div>
 
-      {/* ---- the portrait: full-bleed backdrop, centred edge to edge ------ */}
+      {/* ---- the portrait: centred square backdrop, dissolving edges ----- */}
       <div className="hero__portrait" data-hero-scroll>
         <div className="hero__portrait-inner" ref={portraitRef} data-hero-portrait>
-          <Image
-            src="/images/portrait-about.webp"
-            alt={`Studio portrait of ${site.name}`}
-            width={640}
-            height={640}
-            priority
-            sizes="100vw"
-          />
+          <div className="hero__portrait-frame">
+            <Image
+              src="/images/portrait-about.webp"
+              alt={`Studio portrait of ${site.name}`}
+              width={640}
+              height={640}
+              priority
+              sizes="100vw"
+            />
+          </div>
         </div>
       </div>
 
@@ -187,7 +192,7 @@ export default function HomeHero() {
                 rowRefs.current[0] = el;
               }}
             >
-              Selim
+              Selim M
             </span>
           </span>
           <span className="row-mask row-mask--2" data-hero-line-2>

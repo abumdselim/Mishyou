@@ -25,7 +25,7 @@ to Mishu's identity. This document is binding for visual changes.
 | `--color-bg` | `#FFFFFF` | page background |
 | `--color-bg-alt` | `#E9EAEB` | services/research wash |
 | `--color-bg-dark` | `#141517` | curtain, menu, footer, case-next |
-| `--color-bg-hero` | `#141517` | hero poster base (sits under the full-bleed portrait) |
+| `--color-bg-hero` | `#141517` | hero poster base; v2.6 adds a warm key-light wash `rgba(62,42,26,.36)` (ellipse 68%×56% at 50% 46%) bridging the portrait's umber studio backdrop into the charcoal (colour-bridge grading) |
 | `--color-blue` | `#455CE9` | the single accent: links, fills, active |
 | `--color-border` | `rgba(28,29,32,.175)` | hairlines (`.225` ≤540px) |
 
@@ -44,7 +44,7 @@ Noto Sans Bengali for the Bangla greeting in the preloader.
 | `.h3` | `clamp(2.66em,4.65vw,5.32em)` | sub-sections |
 | `.h4` | `clamp(1.55em,2.3vw,2.5em)` / 1.45 | intro lead |
 | `.h5-label` | `.6em` uppercase `+.05em` 50% | the micro-label, everywhere |
-| `.big-name` | `min(22vw, 34vh, 26em)` (`21vw` ≤720) | hero poster lines: SELIM flush left, MISHU flush right, white + faint drop shadow, crossing the full-bleed portrait (type in front) |
+| `.big-name` | `min(19vw, 23vh, 22em)` (`19vw` ≤720) | hero poster lines: "SELIM M" flush left, "MISHU" flush right (v2.6 — the owner's full display name; `word-spacing: .14em` keeps the M a separate word at display sizes), white + faint drop shadow, crossing the portrait (type in front) |
 | `.p-big` / `.p-small` | 1.2em / .8em | lead / fine print |
 
 Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
@@ -57,7 +57,7 @@ Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
 | Page transition | cover .5s power4.in → reveal .8s power3.inOut; hem .85s; destination word .8s power4.out; 7s timeout |
 | once-in | from 50vh (12vh mobile), 1.5s expo.out stagger .07 home / 1s .05 pages |
 | Smooth scroll | Lenis lerp 0.1, native on touch |
-| Hero poster | full-bleed portrait (inset -3% bleed, scrim top+bottom, brightness .82); enter: zoom-settle 1.12→1 1.8s expo.out + rows unmask + role/CTA fade-slide; scroll: photo scales up to 1.18 & drifts +60px (edge-safe), name lines slide APART (±337px), role +45px, arrow 90° ≥721px; hover: photo follows pointer ±26/±16px lerped (M.hero) |
+| Hero poster | v2.6 zoomed-out portrait: centred square `min(88vw, 86vh)` (lifted −3vh ≥721px, −4.5vh ≤820px-height) dissolving into the warm-washed charcoal field via two nested one-axis masks (frame vertical 16/84%, img horizontal 22/78%) + warm scrims `rgba(26,21,17,…)` + grade `saturate(.8) contrast(1.07) brightness(.85)`; enter: zoom-settle 1.12→1 1.8s expo.out + rows unmask + role/CTA fade-slide; scroll: photo scales up to 1.18 & drifts +60px (edge-safe — the square never fills the viewport), name lines slide APART (±337px), role +45px, arrow 90° ≥721px; hover: photo follows pointer ±26/±16px lerped (M.hero) |
 | Scrolled header | menu-only: the Menu pill glides down at 30% scroll (v2.2: wordmark removed — nothing but the menu floats; pill bg .72 over the giant letterforms) |
 | Magnetic | budgets 50/24/20/100/25 (text ½), chase 1.5s power4.out, return elastic 1.5s; off ≤540px |
 | Fill wipe | circle 150%×200% slides through centre, .6s power2.inOut; label colour .3s (+.3 leave delay) |
