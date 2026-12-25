@@ -1,5 +1,43 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.8: premium SVG iconography across all pages (owner: "sob gula page khub professionally visual and premium svg icons diye design kore debe")
+
+**Set design** (`components/icons.tsx`): 14 hand-drawn icons in one
+language — 24×24 grid, stroke 1.5, round caps/joins, currentColor,
+fill=none. Each drawn for its word, not picked from a pack: PlanIcon
+(drafting compass), WebIcon (browser + code), SystemsIcon (layers),
+ChipIcon (chip + spark on the die), AgentsIcon (three-node graph),
+FlowIcon (step → decision → outcome), AdvisoryIcon (speech bubble),
+PathIcon (adoption curve + arrow), ShieldIcon (shield-check), NibIcon
+(pen nib), MailIcon, PinIcon, GlobeIcon, CompassIcon; plus
+ArrowUpRightIcon for outbound links. Blue stays interaction-only — the
+same rule the work-row arrows already speak. `Icon` registry +
+`IconName` type (content stores a key, views render it).
+
+**Application**:
+- capability pages: all 9 service rows end in an `.icon-tile` (hairline
+  rounded square, 1.5em icon; hover → blue + 0.25em push, mirroring the
+  work-row arrow); `content/capabilities.ts` services gained `icon` keys
+- about: the 4 "What I do" rows carry tiles (nib/web/chip/plan)
+- contact: mail/pin/globe inline label icons (soft ink, quieter than the
+  label); intactic.net got the ↗ ext-arrow
+- case pages: "Live" link got the ↗ ext-arrow (blue on hover)
+- 404: CompassIcon above "Lost?"
+- "What's included" lists: blue diamond markers (rotated square) replace
+  bare text rows
+- deliberately NOT iconised: index/work/writing cards, home rows, case
+  meta labels — nav rows keep the arrow language, typography stays king
+
+**QA**: tsc/eslint/build clean; 32 captures (16 routes × 1440/375) via
+new `scripts/shot-all.mjs` — zero real console errors (only the
+intentional 404 status on the test route), no horizontal overflow at 375
+on any route; hover state verified (blue tile); icon strokes reviewed at
+zoom (tiles, contact labels); contact sheets in /tmp/shots-v28/. New QA
+scripts: `scripts/shot-all.mjs`, `scripts/sheet.py` (PIL contact sheets).
+
+**Unfinished / next**: owner reviews icon metaphors (any swap is a
+one-line `icon:` change per service); live deploy pending go-ahead.
+
 ## 2026-12-25 — v2.7: capabilities restructured into three disciplines (owner's own list)
 
 **Task (owner)**: rebuild the Capabilities section around his three groups —

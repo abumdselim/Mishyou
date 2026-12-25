@@ -10,7 +10,7 @@ import PageIntro from '@/components/app/PageIntro';
 import Reveal from '@/components/app/Reveal';
 import Footer from '@/components/app/Footer';
 import type { Project } from '@/content/projects';
-import { ArrowIcon } from '@/components/icons';
+import { ArrowIcon, ArrowUpRightIcon } from '@/components/icons';
 
 export default function CaseView({ project, next }: { project: Project; next: Project }) {
   const nextRef = useRef<HTMLAnchorElement>(null);
@@ -74,6 +74,7 @@ export default function CaseView({ project, next }: { project: Project; next: Pr
                 <p>
                   <a className="text-link" href={project.live} target="_blank" rel="noreferrer noopener">
                     {project.live.replace('https://', '')}
+                    <ArrowUpRightIcon className="ext-arrow" />
                   </a>
                 </p>
               </div>

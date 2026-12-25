@@ -64,6 +64,7 @@ Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
 | Cursor | 3 layers ÷12/÷7/÷6; disc+label inflate .4s (0.34,1,.64,1); ×1.66 on tiles; preview strip .6s power2.inOut |
 | Work rows | 44/20/22/14 grid; hover: title −0.1×pad, meta +0.1×pad, siblings dim .33 |
 | Capability rows | v2.7: THREE disciplines (Design & Developments / Automation & AI / Consultancy) on the two-column hairline grid (.cap-grid, 1 col ≤720), same hover language as work rows + arrow turns blue; every row is a page link to /capabilities/[slug]. Capability pages add the "What I offer" numbered service rows (.cap-services: h5-label number + title + one-paragraph promise, hairline) |
+| Iconography | v2.8: hand-drawn set in components/icons.tsx — 24×24 grid, stroke 1.5, round caps/joins, currentColor, fill none; blue on interaction only. Carried in .icon-tile plaques (hairline rounded 8px square, 1.5em icon; row hover → blue + translateX .25em) on capability + about service rows; inline soft-ink icons on contact labels; ↗ .ext-arrow on outbound links; blue diamond ::before markers on .cap-includes. Nav rows/cards stay type-led (arrows, no icons). Content stores icon keys (`icon: IconName` in capabilities.ts), views render via the Icon registry |
 | Word masks | y 110%→0, 1s power3.out, stagger .01, reversible (restart…reset) |
 | Fade-ins | y 2em, 1.75s expo.out |
 | Marquee | 18s loop, direction flips with scroll, no velocity scaling |

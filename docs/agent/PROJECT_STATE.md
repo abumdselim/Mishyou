@@ -1,7 +1,18 @@
-# PROJECT STATE — v2.7 (2026-12-25)
+# PROJECT STATE — v2.8 (2026-12-25)
 
 ## Done
 
+- **v2.8 premium SVG iconography across all pages (2026-12-25, owner
+  request)**: 14 hand-drawn icons in `components/icons.tsx` (24 grid,
+  stroke 1.5, round caps, currentColor; blue = interaction-only) with an
+  `Icon`/`IconName` registry. Applied: 9 capability service rows +
+  4 about service rows in `.icon-tile` plaques (hover → blue + push),
+  contact label icons (mail/pin/globe), ↗ ext-arrows on outbound links
+  (case "Live", intactic.net), CompassIcon on 404, blue diamond markers
+  on "What's included". Nav rows/cards deliberately stay type-led.
+  QA: tsc/eslint/build clean, 32 captures × 1440/375, zero console
+  errors, no 375 overflow on any of the 16 routes, hover + zoom checks
+  passed (scripts/shot-all.mjs + scripts/sheet.py).
 - **v2.7 capabilities restructured into three disciplines (2026-12-25, owner's
   own list)**: /capabilities now carries THREE rows → THREE pages —
   Design & Developments (Product Planning & MVPs / Custom Web & App

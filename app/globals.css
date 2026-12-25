@@ -1396,13 +1396,27 @@ body.scrolled .site-header__menu {
 .cap-includes li {
   display: flex;
   align-items: baseline;
+  gap: 0.7em;
   padding-block: 1em;
   border-top: 1px solid var(--color-border);
 }
 
+/* v2.8: blue diamond marker — the studio's geometric signature instead of
+   a bullet; sits on the text baseline, rotated square */
+.cap-includes li::before {
+  content: '';
+  flex: none;
+  width: 0.44em;
+  height: 0.44em;
+  background: var(--color-blue);
+  border-radius: 1px;
+  transform: rotate(45deg) translateX(-0.06em);
+}
+
 /* capability page — "what I offer" numbered service rows (v2.7): the
    owner's own sub-items presented in the work-row editorial language —
-   h5-label number, title + one-paragraph promise, hairline rows */
+   h5-label number, title + one-paragraph promise, hairline rows.
+   v2.8: each row ends in an icon tile from the hand-drawn set. */
 .cap-services {
   list-style: none;
   border-bottom: 1px solid var(--color-border);
@@ -1410,7 +1424,7 @@ body.scrolled .site-header__menu {
 
 .cap-services li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: clamp(1.5em, 3vw, 3em);
   align-items: baseline;
   padding-block: clamp(1.3em, 2.8vh, 1.9em);
@@ -1439,6 +1453,38 @@ body.scrolled .site-header__menu {
   line-height: 1.55;
   color: var(--color-text-soft);
   max-width: 38em;
+}
+
+/* v2.8 icon tile — the plaque every icon sits in: hairline square, icon
+   in currentColor, accent-blue on interaction only (row hover mirrors
+   the work-row arrow: colour + a small push toward the content). */
+.icon-tile {
+  align-self: center;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(2.5em, 3.4vw, 3.1em);
+  height: clamp(2.5em, 3.4vw, 3.1em);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  transition:
+    color 0.3s var(--curve-fast),
+    transform 0.3s var(--curve-fast);
+}
+
+.icon-tile svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.cap-services li:hover .icon-tile,
+.service-row:hover .icon-tile {
+  color: var(--color-blue);
+}
+
+.cap-services li:hover .icon-tile {
+  transform: translateX(0.25em);
 }
 
 /* capability page — related work rows */
@@ -1950,10 +1996,56 @@ body.scrolled .site-header__menu {
 
 .service-row {
   display: grid;
-  grid-template-columns: 3.5em 1fr;
+  grid-template-columns: 3.5em minmax(0, 1fr) auto;
   gap: 1.2em;
   padding-block: clamp(1.5em, 3.6vh, 2.4em);
   border-top: 1px solid var(--color-border);
+}
+
+/* v2.8: about rows carry the same icon tile as capability services */
+.service-row .icon-tile {
+  align-self: center;
+}
+
+/* v2.8: inline label icons (contact details) — soft ink, never louder
+   than the label they introduce */
+.contact-details__label {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.contact-details__label svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--color-text-soft);
+}
+
+/* v2.8: outbound link arrow (case "Live", contact intactic.net) */
+.text-link .ext-arrow {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.22em;
+  vertical-align: 0.02em;
+  color: var(--color-text-soft);
+  transition: color 0.3s var(--curve-fast), transform 0.3s var(--curve-fast);
+}
+
+.text-link:hover .ext-arrow {
+  color: var(--color-blue);
+  transform: translate(0.1em, -0.1em);
+}
+
+/* v2.8: 404 — the compass above "Lost?" */
+.error-page__icon {
+  margin-bottom: 1.4em;
+}
+
+.error-page__icon svg {
+  width: 3em;
+  height: 3em;
+  color: var(--color-text-soft);
 }
 
 .service-row .index {

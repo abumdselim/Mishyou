@@ -5,7 +5,7 @@ import ContactForm from '@/components/app/ContactForm';
 import Footer from '@/components/app/Footer';
 import SocialsBand from '@/components/app/SocialsBand';
 import { site, socials } from '@/content/site';
-import { SocialIcon } from '@/components/icons';
+import { SocialIcon, Icon, ArrowUpRightIcon } from '@/components/icons';
 
 export default function ContactView() {
   return (
@@ -32,7 +32,10 @@ export default function ContactView() {
           </div>
           <div className="contact-details">
             <div className="contact-details__item">
-              <p className="h5-label">Email</p>
+              <p className="h5-label contact-details__label">
+                <Icon name="mail" />
+                Email
+              </p>
               <p>
                 <a className="text-link" href={`mailto:${site.email}`}>
                   {site.email}
@@ -40,7 +43,10 @@ export default function ContactView() {
               </p>
             </div>
             <div className="contact-details__item">
-              <p className="h5-label">Studio</p>
+              <p className="h5-label contact-details__label">
+                <Icon name="pin" />
+                Studio
+              </p>
               <p>
                 Intactic, design-led software company,
                 <br />
@@ -49,6 +55,7 @@ export default function ContactView() {
               <p style={{ marginTop: '0.6em' }}>
                 <a className="text-link" href="https://intactic.net" target="_blank" rel="noreferrer noopener">
                   intactic.net
+                  <ArrowUpRightIcon className="ext-arrow" />
                 </a>
               </p>
             </div>
@@ -72,7 +79,10 @@ export default function ContactView() {
               </div>
             </div>
             <div className="contact-details__item">
-              <p className="h5-label">Base</p>
+              <p className="h5-label contact-details__label">
+                <Icon name="globe" />
+                Base
+              </p>
               <p>
                 {site.location}, GMT+6,
                 <br />

@@ -8,7 +8,7 @@
 import PageIntro from '@/components/app/PageIntro';
 import Reveal from '@/components/app/Reveal';
 import Footer from '@/components/app/Footer';
-import { ArrowIcon } from '@/components/icons';
+import { ArrowIcon, Icon } from '@/components/icons';
 import {
   nextCapability,
   type Capability,
@@ -66,6 +66,9 @@ export default function CapabilityView({ capability }: { capability: Capability 
                 <span className="cap-services__body">
                   <span className="cap-services__title">{s.title}</span>
                   <span className="cap-services__text">{s.text}</span>
+                </span>
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon name={s.icon} />
                 </span>
               </li>
             ))}

@@ -10,22 +10,27 @@ import PageIntro from '@/components/app/PageIntro';
 import Reveal from '@/components/app/Reveal';
 import Footer from '@/components/app/Footer';
 import { site } from '@/content/site';
+import { Icon, type IconName } from '@/components/icons';
 
-const services = [
+const services: { title: string; text: string; icon: IconName }[] = [
   {
     title: 'Design',
+    icon: 'nib',
     text: 'Brand, product and interface design that starts with positioning: the visual language your company can keep using after launch.',
   },
   {
     title: 'Development',
+    icon: 'web',
     text: 'Full-stack engineering with TypeScript, React and Node, from marketing sites to platforms that run entire operations.',
   },
   {
     title: 'AI Systems',
+    icon: 'chip',
     text: 'Applied AI that earns its place: offline-friendly, on-device where it matters, always explainable to the people using it.',
   },
   {
     title: 'Product Strategy',
+    icon: 'plan',
     text: 'Venture building through Intactic: research, validation and shipping products like Ongko and Ainangon end to end.',
   },
 ];
@@ -128,6 +133,9 @@ export default function AboutPage() {
                     <h3>{s.title}</h3>
                     <p>{s.text}</p>
                   </div>
+                  <span className="icon-tile" aria-hidden="true">
+                    <Icon name={s.icon} />
+                  </span>
                 </div>
               ))}
             </div>
