@@ -1,10 +1,13 @@
 # Deployment
 
-## Current live state (2026-12-25)
+## Current live state (2026-12-25, v2.4)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
-  — running **v2.3** (capabilities pages + Projects rename), verified 2026-12-25:
-  /capabilities + 10 slugs 200 on apex/www/alias, sitemap carries the 11 URLs
+  — running **v2.4** (zoomed-out portrait hero, low name block, hero-gated
+  menu pill), deployed 2026-12-25 (commit d7befcd, 96 files); live smoke
+  ALL PASS: preloader, pill hidden mid-hero / visible past hero, curtain
+  nav to /capabilities, zero console errors; v2.4 CSS markers verified in
+  the live chunk (min(19vw,23vh,22em) + masked portrait rule)
 - **https://www.mishu.dev** — also attached (same deployment)
 - Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
   is taken by another account; the production alias is mishu-3yc.pages.dev)

@@ -2,6 +2,12 @@
 
 ## Done
 
+- **v2.4 deployed LIVE (2026-12-25)**: pushed main (13737d6..d7befcd, PAT via
+  temp file, deleted after) + wrangler deploy (96 files) to the `mishu`
+  Pages project. Live smoke ALL PASS on mishu.dev: preloader lifts, pill
+  hidden mid-hero / visible past hero, curtain nav works, zero console
+  errors; v2.4 CSS markers verified in the live chunk; worker routes
+  (mishu.dev/app) re-verified 200.
 - **v2.4 hero zoom-out + placement + hero-gated menu pill (2026-12-25,
   owner-requested)**: (1) the portrait is now a CENTRED COLUMN at full hero
   height — the whole 640×640 photo is visible (was an edge-to-edge cover
