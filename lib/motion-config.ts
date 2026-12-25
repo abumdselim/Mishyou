@@ -69,11 +69,13 @@ export const M = {
     words: { duration: 1.0, ease: 'power3.out', stagger: 0.01 },
     fade: { duration: 1.75, ease: 'expo.out', y: '2em' },
   },
-  /** Hero parallax — measured px ranges (research §A 9). Poster Depth:
-   *  the two name lines slide APART (±nameRange) so the gap widens on
-   *  scroll while the portrait drifts down through it. */
+  /** Hero parallax — measured px ranges (research §A 9). Poster Depth
+   *  full-bleed: the photo fills the hero, so the scrub keeps a small
+   *  drift and scales UP (never below 1 — the -3% bleed keeps every
+   *  edge covered) while the two name lines slide APART (±nameRange). */
   hero: {
-    portraitRange: 306,
+    portraitRange: 60,
+    portraitScale: 1.18,
     roleRange: -45,
     nameRange: -337,
     arrowDeg: 90,

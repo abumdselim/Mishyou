@@ -1,19 +1,21 @@
 'use client';
 /**
- * HomeHero.tsx — "Poster Depth" hero.
+ * HomeHero.tsx — "Poster Depth" hero, full-bleed edition.
  *
- * The name IS the layout: SELIM flush left, MISHU flush right, two full-width
- * display lines; the colour studio portrait emerges from the gap between
- * them, layered IN FRONT of the type (poster depth). The panel's wide flat
- * top arc echoes the curtain hem — the brand gesture.
+ * The colour studio portrait fills the whole hero edge to edge, centred;
+ * the two giant display lines (SELIM flush left, MISHU flush right) cross
+ * the photo IN FRONT — the poster's depth cue. The role line dropped to
+ * the bottom as the single quiet caption, right above the CTA row
+ * (owner request: no location line).
  *
  * Choreography (all from the closed interaction catalogue — DESIGN_SYSTEM.md):
  *   enter  : portrait zooms OUT from 1.12 and settles (expo.out), name rows
  *            unmask upward, role + CTA + arrow fade in — off the
  *            `site:enter` signal so it starts the instant the curtain lifts.
- *   scroll : the portrait drifts down slower than the page while scaling to
- *            0.9 (the zoom-out); the two name lines slide APART (SELIM left,
- *            MISHU right) so the gap widens as you scroll; the arrow turns.
+ *   scroll : the photo scales UP to 1.18 and drifts gently down (edge-safe:
+ *            the layer carries a -3% bleed, so no edge ever shows) while
+ *            the two name lines slide APART (SELIM left, MISHU right) so
+ *            the gap widens as you scroll; the arrow turns.
  *   hover  : the portrait follows the pointer, heavily lerped.
  */
 import { useEffect, useRef } from 'react';
@@ -37,7 +39,9 @@ export default function HomeHero() {
     // measured px ranges are 1440-based — scale down proportionally so
     // mobile keeps the drift without pushing content off-screen
     const k = Math.min(1, window.innerWidth / 1440);
-    const portraitDrift = 260 * k;
+    // full-bleed layer: small drift only — the -3% bleed + scale-up scrub
+    // (1 → 1.18) guarantee the edges never show at any scroll position
+    const portraitDrift = M.hero.portraitRange * k;
     let mouseHandler: ((e: MouseEvent) => void) | null = null;
 
     const ctx = gsap.context(() => {
@@ -70,16 +74,17 @@ export default function HomeHero() {
         window.addEventListener('site:enter', play, { once: true });
       }
 
-      // ---------- scroll: drift + zoom-out --------------------------------
+      // ---------- scroll: drift + gentle scale-up -----------------------
       // NOTE: the scrub owns the OUTER wrapper; the entrance owns the inner
       // element. Nested transforms compose, so both can drive `scale`
-      // without one clobbering the other.
+      // without one clobbering the other. Scale >= 1 keeps the full-bleed
+      // layer edge-safe at every scroll position.
       gsap.fromTo(
         '[data-hero-scroll]',
         { y: 0, scale: 1 },
         {
           y: portraitDrift,
-          scale: 0.9,
+          scale: M.hero.portraitScale,
           ease: 'none',
           scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
         },
@@ -133,8 +138,8 @@ export default function HomeHero() {
         const onMove = (e: MouseEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
-          px(nx * 16);
-          py(ny * 10);
+          px(nx * 26);
+          py(ny * 16);
         };
         mouseHandler = onMove;
         window.addEventListener('mousemove', onMove, { passive: true });
@@ -153,24 +158,26 @@ export default function HomeHero() {
       <div className="hero__grain" aria-hidden="true" />
 
       <div className="hero__top">
-        <div className="hero__role" data-hero-role data-hero-fade>
-          <h1 className="h4">
-            {site.role}
-            <span className="sr-only">: {site.name}</span>
-          </h1>
-          <p className="h5-label hero__location">
-            Based in {site.location}
-            <br />
-            Working worldwide
-          </p>
-        </div>
-
         <div className="hero__arrow" data-hero-arrow data-hero-fade aria-hidden="true">
           <ArrowDownIcon />
         </div>
       </div>
 
-      {/* ---- the poster: two full-width lines, portrait in front ---------- */}
+      {/* ---- the portrait: full-bleed backdrop, centred edge to edge ------ */}
+      <div className="hero__portrait" data-hero-scroll>
+        <div className="hero__portrait-inner" ref={portraitRef} data-hero-portrait>
+          <Image
+            src="/images/portrait-about.webp"
+            alt={`Studio portrait of ${site.name}`}
+            width={640}
+            height={640}
+            priority
+            sizes="100vw"
+          />
+        </div>
+      </div>
+
+      {/* ---- the poster: two full-width lines over the photo -------------- */}
       <div className="hero__stage">
         <h2 className="big-name" aria-label={site.name}>
           <span className="row-mask" data-hero-line-1>
@@ -194,23 +201,18 @@ export default function HomeHero() {
             </span>
           </span>
         </h2>
-
-        <div className="hero__portrait" data-hero-scroll>
-          <div className="hero__portrait-inner" ref={portraitRef} data-hero-portrait>
-            <Image
-              src="/images/portrait-about.webp"
-              alt={`Studio portrait of ${site.name}`}
-              width={640}
-              height={640}
-              priority
-              sizes="(max-width: 720px) 66vw, 26vw"
-            />
-          </div>
-        </div>
       </div>
 
-      {/* ---- CTAs: one primary action + one ghost ------------------------- */}
-      <div className="hero__cta" data-hero-fade>
+      {/* ---- bottom: the role caption + CTAs (owner: role low, no location) */}
+      <div className="hero__bottom">
+        <div className="hero__role" data-hero-role data-hero-fade>
+          <h1 className="h4">
+            {site.role}
+            <span className="sr-only">: {site.name}</span>
+          </h1>
+        </div>
+
+        <div className="hero__cta" data-hero-fade>
         {/* plain <a> on purpose: the curtain transition controller
             (lib/transition.ts) intercepts anchor clicks — same pattern
             as every other internal link on the site */}
@@ -229,6 +231,7 @@ export default function HomeHero() {
         <a className="link-ghost" href="/contact" data-transition-label="Contact">
           Get in Touch
         </a>
+        </div>
       </div>
     </section>
   );

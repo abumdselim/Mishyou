@@ -1,22 +1,28 @@
-# PROJECT STATE — v2.1 (2026-12-25)
+# PROJECT STATE — v2.2 (2026-12-25)
 
 ## Done
 
+- **v2.2 hero refinements (2026-12-25, owner-requested)**: (1) role line
+  "Developer & Founder" moved to the BOTTOM, directly above the CTA row —
+  the "Based in… / Working worldwide" location lines removed; (2) the
+  portrait now fills the hero FULL-BLEED, centred edge to edge (inset -3%
+  bleed + legibility scrims top/bottom + brightness .82; letters carry a
+  faint drop shadow, `min(22vw, 34vh, 26em)`); scroll scrub now scales the
+  photo UP to 1.18 (+60px drift) so no edge ever shows; (3) scrolled
+  header is menu-only — the wordmark was removed, just the Menu pill
+  glides down (bg .72 so it stays readable when letterforms pass under).
+  Fixed en route: stacking-context bug (photo covered the name until
+  `.hero__stage` z 1→3), fold overflows at 1280×720/1920×1080 (arrow
+  overlay + vh cap 38→34). Verified: 6 widths 320–1920 zero overflow,
+  name-on-top + CTAs in fold at every width, Menu-only scrolled header on
+  home and /work, CTA click → curtain → /work, menu open/Escape close,
+  reduced-motion static render, zero console errors; tsc/eslint/build clean.
+  VLM visual QA: 9/10 then GOOD verdict.
 - **v2.1 hero (2026-12-25, Poster Depth redesign)**: two full-width display
-  lines — SELIM flush left, MISHU flush right (`min(22vw, 38vh, 26em)`) — with
-  the colour studio portrait (`portrait-about.webp`, 4:5 straight crop,
-  grounding shadow, top scrim for letter legibility) sitting BEHIND the white
-  type; letters cross the photo, so the name stays fully readable while the
-  layering keeps poster depth. CTA row added bottom-left: "View Selected
-  Work" fill-wipe pill + "Get in Touch" ghost underline (blue on hover —
-  accent stays interaction-only, owner decision). Scroll choreography: name
-  lines slide APART (±337px) while the portrait drifts +306px; pointer
-  follows on the portrait. Owner approved direction via option set:
-  Poster Depth / role only / both CTAs / colour portrait / accent on
-  interaction. Verified: no horizontal overflow 320–1920 (14 widths),
-  name+CTA inside first viewport at 1440×900/1280×720, reduced-motion
-  static render, curtain transition + back, no console errors, tsc/eslint
-  clean on changed files.
+  lines — SELIM flush left, MISHU flush right — letters crossing the colour
+  studio portrait; CTA row bottom-left ("View Selected Work" fill-wipe pill +
+  "Get in Touch" ghost). Owner approved direction via option set: Poster
+  Depth / role only / both CTAs / colour portrait / accent on interaction.
 - Full multi-page portfolio: home, about, work (+rows/columns toggle with
   14-day persistence), 3 case pages, writing index + 3 articles, contact
   (5 numbered fields + honeypot, mailto handoff), 404.
@@ -34,8 +40,13 @@
   alias mishu-3yc.pages.dev). Domain cut over from the old `mishu-site` Worker;
   all app worker routes (mishu.dev/app*, /ii*, /iileads*, /LEADBD_*) and email
   routing verified intact after cutover. See docs/deployment.md.
-  v2.1 hero is committed on branch `redesign/hero-poster-depth`, NOT yet
-  deployed — awaiting owner approval to merge/deploy.
+  v2.1 + v2.2 hero work is committed on branch `redesign/hero-poster-depth`
+  and merged into local `main`; NOT yet pushed/deployed — the GitHub PAT and
+  Cloudflare API token were single-use in the last session (deleted after
+  use, never stored). Owner re-sent push+deploy instruction 2026-12-25;
+  awaiting fresh credentials to `git push` (GitHub) and
+  `npx wrangler pages deploy out --project-name=mishu --branch=main`
+  (Cloudflare, direct-upload per docs/deployment.md).
 
 ## Owner-review items (drafts, marked — not placeholders in UI)
 
@@ -46,11 +57,10 @@
    placeholders). Replace `/images/project-*.webp` + case blocks when real
    screenshots exist.
 3. **About-page portrait**: owner's second photo (sunglasses) is used; swap freely.
-4. **Hero portrait (v2.1)**: now the colour studio photo `portrait-about.webp`
-   (640×640, was previously unused; about page uses `about-river.webp`). On
-   retina screens it renders slightly soft at large sizes — swap in a
-   higher-res original when available. The B&W cutout `portrait-hero.webp`
-   is no longer used but kept in `public/images/` for future use.
+4. **Hero portrait (v2.2 full-bleed)**: `portrait-about.webp` (640×640) now
+   fills the whole hero — on wide desktops it is upscaled (soft on retina);
+   swap in a higher-res original when available. The B&W cutout
+   `portrait-hero.webp` is no longer used but kept in `public/images/`.
 
 ## Known limits / not done
 
@@ -65,10 +75,12 @@
 
 ## Next (suggested)
 
-- v2.1 follow-up: owner real-device pass on the new hero (letters-over-photo
-  legibility on a small OLED, portrait parallax feel), then merge
-  `redesign/hero-poster-depth` and deploy.
+- Push `main` + wrangler deploy as soon as fresh credentials arrive (see
+  Done note above); then owner real-device pass on the full-bleed hero
+  (OLED legibility, parallax feel).
 - Real screenshots for case pages, designed OG card, article slugs/titles
   finalized by owner, sitemap lastmod automation.
 - Optional: RSS for writing, analytics with consent, an `/archive` route
   if the project list grows.
+- Pre-existing lint debt (4 errors / 4 warnings, unrelated files) still
+  queued for cleanup; CI workflow (lint+typecheck+build) recommended.

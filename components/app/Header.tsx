@@ -1,16 +1,14 @@
 'use client';
 /**
- * Header.tsx — the scrolled-state header (replaces the bare hamburger pill).
+ * Header.tsx — the scrolled-state header.
  *
  * At rest the bar sits above the viewport. Once the page has scrolled 30%
- * (body.scrolled, set by AppShell) the whole bar glides down with the resize
- * curve — wordmark from the left, menu pill from the right — no overshoot,
- * corporate-smooth. While the menu is open it stays reachable above the
- * backdrop, and the pill flips to its filled state.
+ * (body.scrolled, set by AppShell) the Menu pill glides down from the top
+ * right — nothing else floats (owner request: no name in the scrolled bar,
+ * only the menu). While the menu is open the pill flips to its filled state.
  */
 import { useEffect, useRef, useState } from 'react';
 import { MENU } from '@/lib/bus';
-import { site } from '@/content/site';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -33,9 +31,6 @@ export default function Header() {
 
   return (
     <header className={`site-header${open ? ' is-menu-open' : ''}`}>
-      <a href="/" className="site-header__wordmark" data-transition-label="Home">
-        {site.name}
-      </a>
       <button
         ref={btnRef}
         type="button"
