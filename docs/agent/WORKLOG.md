@@ -1,5 +1,61 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.6.2: hero short-viewport fix (landscape phones / foldables / 200% zoom) + overflow fallback
+
+**Task** (owner: "read master, improve the hero"): polish pass on the
+finished v2.6 hero — verify every owner-tuned value first, fix only
+evidence-backed defects, no redesign.
+
+**Verified untouched (all PASS, no changes made)**:
+- "SELIM M" word gap reads correctly at 1920/1440 (word-spacing .14em).
+- Text slack 320–430px: `scripts/measure-slack.mjs` (new) measures the
+  actual glyph width via Range — slack1 20.8–26.6px, slack2 79.9–105.4px
+  across 320/360/375/390/430 (matches the docs' 21–27px claim; row boxes
+  are block-width, glyph width is what matters). No clip risk.
+- Face clearance on phones ≥561px height: 86–232px. Mobile MISHU→role
+  5px gap = recorded owner decision (2026-12-25), left alone.
+- Portrait resolution: confirmed unfixable without the owner's original
+  (see owner-review item 4). `portrait-hero.webp` (900×1005) is a
+  DIFFERENT shoot (black backdrop) — verified side-by-side, not a source
+  for `portrait-about.webp`.
+
+**Defect found** (charter §9 states never probed before): short
+viewports (max-height ≤560px) — landscape phones, foldables, 200%
+browser zoom of a laptop. 23vh display type + height-bound 86vh portrait
+bury the face: 844×390 glasses 42px UNDER "SELIM M"; 660×400 101px
+under with MISHU over the mouth; arrow overlaps the name.
+
+**Fix** (`app/globals.css`, new `@media (max-height: 560px)` block
+placed AFTER the ≤720px hero overrides so it wins on narrow short
+screens too): `.big-name` capped at `min(19vw, 16vh)`;
+`.hero__portrait-frame` at `min(88vw, 78vh)` + lift −8vh (portrait
+stays fully inside the fold — no top poke); `.hero__bottom`
+padding-bottom 1.25em + `.hero__role` margin-bottom .5em (the ~134px
+bottom block is the other space hog; CTA tap paddings untouched).
+Iterated 3× against measurement: −6vh only reached +4px/+0px; final
+measured eyes clearance: 844×390 **+32px**, 740×360 **+20px**,
+960×540 **+95px**, 660×400 **+53px** — no overflow, role/CTA in fold,
+zero console errors, screenshots reviewed (740×360: full face visible,
+glasses clear, poster depth preserved).
+
+**Compat fix**: `.hero__portrait-inner` gains `overflow: hidden` before
+`overflow: clip` (older browsers ignore `clip` and would let scrub/hover
+drift bleed; visually identical where `clip` is supported).
+
+**New QA tooling**: `scripts/measure-slack.mjs` (glyph-width slack +
+face clearance, 5 phone widths), `scripts/probe-edge-hero.mjs`
+(short-height + zoom states: overflow, fold, eyes clearance, console).
+
+**Verification**: build clean, tsc --noEmit clean, eslint clean on new
+scripts; `qa-overflow.mjs` ALL PASS (incl. reduced-motion);
+`measure-hero.mjs` at 1920/1440/375 byte-identical to baseline
+(standard viewports untouched); `shot-hero.mjs` 1440-top reviewed —
+pixel-identical composition.
+
+**Unfinished / next**: portrait higher-res swap still awaits the
+owner's original photo (owner-review item 4); real-device pass
+recommended for the new short-viewport states.
+
 ## 2026-12-25 — v2.6.1: research audit closed — 1024px smooth-scroll gate (last binding gap)
 
 **Task**: finish the research↔build constant audit (owner's standing

@@ -1,7 +1,26 @@
-# PROJECT STATE — v2.6.1 (2026-12-25)
+# PROJECT STATE — v2.6.2 (2026-12-25)
 
 ## Done
 
+- **v2.6.2 hero short-viewport fix + overflow fallback (2026-12-25, owner
+  "improve the hero" polish pass)**: found and fixed an unprobed defect
+  class — short viewports (max-height ≤560px: landscape phones, foldables,
+  200% browser zoom) buried the face under the display type (844×390:
+  glasses 42px under "SELIM M"; 660×400: 101px under, MISHU over the
+  mouth). New `@media (max-height: 560px)` block in `app/globals.css`
+  (placed after the ≤720px hero overrides): type capped `min(19vw, 16vh)`,
+  square `min(88vw, 78vh)` + lift −8vh, bottom-block padding trimmed (CTA
+  tap paddings untouched). Measured eyes clearance after fix: 844×390
+  +32px, 740×360 +20px, 960×540 +95px, 660×400 +53px — no overflow, all
+  in fold, zero console errors. Compat: `overflow: hidden` fallback added
+  before `overflow: clip` on `.hero__portrait-inner`. Owner-tuned values
+  all re-verified and untouched: word gap at display sizes, glyph slack
+  320–430 (new `scripts/measure-slack.mjs`, 20.8–26.6px), face clearance
+  ≥561px height, mobile MISHU→role 5px gap (owner decision). Portrait
+  higher-res swap still blocked on the owner's original (confirmed
+  `portrait-hero.webp` is a different shoot). New QA:
+  `scripts/probe-edge-hero.mjs`. QA: build/tsc/eslint clean, qa-overflow
+  ALL PASS, measure-hero 1920/1440/375 byte-identical to baseline.
 - **v2.6.1 research audit closed + 1024px smooth-scroll gate (2026-12-25)**:
   full constant audit against `docs/research/` finished — cursor lerp
   ÷12/÷7/÷6, Lenis 0.1/native-touch, 540/721 gates, magnetic budgets,
