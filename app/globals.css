@@ -1325,7 +1325,7 @@ body.scrolled .site-header__menu {
   display: flex;
   align-items: center;
   gap: 1.4em;
-  padding-block: clamp(1.25em, 2.8vh, 1.9em);
+  padding-block: clamp(1.3em, 3.2vh, 2.2em);
   border-top: 1px solid var(--color-border);
   transition: opacity 0.3s ease-out;
 }
@@ -1348,24 +1348,26 @@ body.scrolled .site-header__menu {
 }
 
 .cap-card__title {
-  font-size: clamp(1.3em, 2.1vw, 1.85em);
+  /* v2.8.1: discipline names speak the work-row type scale — big and bold
+     like Intactic/Ongko/Ainangon (owner: "Products-এর মতো Capabilities-ও") */
+  font-size: clamp(1.95em, 3.7vw, 3.4em);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.065;
   letter-spacing: -0.02em;
   transition: transform 0.3s var(--curve-fast);
   will-change: transform;
 }
 
 .cap-card__tag {
-  font-size: 0.88em;
+  font-size: 0.9em;
   color: var(--color-text-soft);
   transition: transform 0.3s var(--curve-fast);
 }
 
 .cap-card__arrow {
   flex: none;
-  width: 2em;
-  height: 2em;
+  width: 2.6em;
+  height: 2.6em;
   transition:
     transform 0.3s var(--curve-fast),
     color 0.3s ease;
@@ -2388,6 +2390,11 @@ body.scrolled .site-header__menu {
   .cap-includes,
   .cap-services {
     grid-template-columns: 1fr;
+  }
+
+  /* v2.8.1: big-bold discipline titles follow the work-row mobile scale */
+  .cap-card__title {
+    font-size: clamp(1.8em, 8vw, 2.5em);
   }
 
   .cap-card__arrow {

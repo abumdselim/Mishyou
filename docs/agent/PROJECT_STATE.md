@@ -1,7 +1,12 @@
-# PROJECT STATE — v2.8 (2026-12-25)
+# PROJECT STATE — v2.8.1 (2026-12-25)
 
 ## Done
 
+- **v2.8.1 capability titles = product-row type scale (2026-12-25, owner
+  request)**: .cap-card__title big-bold like work rows (clamp 1.95→3.4em,
+  lh 1.065) on home + /capabilities; row rhythm, tag size, arrow size and
+  the ≤720 mobile scale matched to work rows. QA: build clean, 5 captures,
+  no overflow/errors, hover intact.
 - **v2.8 premium SVG iconography across all pages (2026-12-25, owner
   request)**: 14 hand-drawn icons in `components/icons.tsx` (24 grid,
   stroke 1.5, round caps, currentColor; blue = interaction-only) with an

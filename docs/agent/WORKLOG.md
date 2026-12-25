@@ -1,5 +1,16 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.8.1: capability discipline titles match product-row type scale (owner: "Products-এর মতো Capabilities-ও")
+
+`.cap-card__title` now speaks the work-row scale exactly:
+clamp(1.95em, 3.7vw, 3.4em), lh 1.065 (was 1.3/2.1vw/1.85em, lh 1.1).
+Row rhythm matched too: card padding clamp(1.3em, 3.2vh, 2.2em), tag
+0.9em, arrow 2.6em; mobile (≤720) title clamp(1.8em, 8vw, 2.5em) per
+work-row's mobile override. Applies on home + /capabilities (shared
+.cap-grid). Long names wrap naturally at half width ("Design &
+Developments"). QA: build clean, 5 captures (1440/375 × home+/capabilities
++ hover), no overflow, no errors; hover choreography intact.
+
 ## 2026-12-25 — v2.8: premium SVG iconography across all pages (owner: "sob gula page khub professionally visual and premium svg icons diye design kore debe")
 
 **Set design** (`components/icons.tsx`): 14 hand-drawn icons in one
