@@ -1,5 +1,52 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.5: owner's 8-point refinement pass
+
+**Task (owner, Bangla/Banglish + 3 annotated phone screenshots)**: (1) hero
+name block into the marked blank strip (mobile); (2) remove the 01/02
+numbers under Capabilities — no numbers anywhere; (3) "Projects" heading
+with "That I built, teams I lead" BELOW it in a genuinely bold face,
+replacing the flagship-work label; (4) the services strip above Writings
+does nothing for him — remove it; (5) "Read more" → "Read"; (6) hide
+Researches & Collaborations for now; (7) footer circle CTA arrow must sit
+parallel ON the text line + stronger hover interactivity; (8) pill on
+inner pages reads Home/Back and clicks home (smooth curtain), Menu stays
+on home.
+
+**Work**:
+- Hero: mobile stage padding-bottom 3.5vh → 0.4vh — MISHU now sits right
+  on the role caption (marked strip closed).
+- Numbers: CapabilityList index span + `.cap-card__index` CSS removed;
+  CapabilityView page label "Capabilities / 0N" → "Capabilities"; includes
+  01–06 spans + their CSS removed (verified: only "08" left on the page is
+  the footer clock).
+- Projects heading split; new `.section-header__sub-bold` (700 weight).
+- Marquee DELETED (component + CSS + `services` export + M.marquee): it
+  animated in headless but not on his phone (reduced-motion early-return
+  is the likely cause) and he asked why it existed; capabilities now
+  carries that story.
+- PostGrid "Read"; research section behind `SHOW_RESEARCH_SECTION = false`.
+- Footer circle: label is now one inline-flex line (`.btn-circle__label`),
+  arrow parallel with the text; hover = fill rise (existing initFill) +
+  colour flip + ring→blue + arrow nudges +0.3em; :active scale .97 for
+  touch.
+- Pill: Header branches on pathname — home = Menu (opens menu); inner =
+  Home/Back flip pill (`.pill-flip`, 0.5s expo face swap on hover/focus),
+  bars icon hidden, click → `transition.navigate('Home')`. Also fixed a
+  latent bug: Menu's route-change `MENU.close()` dispatch made Header
+  focus the pill on every load (stray focus ring) — now focus returns
+  only when the menu was actually open.
+
+**Verification**: tsc + eslint (changed files) + build clean;
+qa-entrances ALL PASS (pill gates + 21 curtain nav legs + cold loads, zero
+console errors); qa-overflow ALL PASS (8 widths × 6 routes + reduced-motion);
+ behavioural: inner pill label "Home", hover flip transform 19.6px→0,
+click → lands `/` through the curtain; marquee/research absent from the
+rendered DOM; screenshots reviewed (hero mobile, projects header, footer
+desktop+mobile, inner pill).
+
+**Not done / next**: owner real-device pass still open.
+
 ## 2026-12-25 — v2.4: hero zoom-out, text placement, hero-gated menu pill + full entrance QA
 
 **Task (owner, Bangla + credentials re-sent)**: (0) push the pending docs

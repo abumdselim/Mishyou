@@ -1,4 +1,4 @@
-# PROJECT STATE — v2.4 (2026-12-25)
+# PROJECT STATE — v2.5 (2026-12-25)
 
 ## Done
 

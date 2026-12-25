@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.addInitScript(() => sessionStorage.setItem('mishu-preloaded', '1'));
+await p.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(2200);
+const before = await p.evaluate(() => document.activeElement?.className || 'none');
+await p.evaluate(() => window.scrollTo(0, window.innerHeight * 1.2));
+await p.waitForTimeout(1500);
+const after = await p.evaluate(() => document.activeElement?.className || 'none');
+console.log('activeElement before scroll:', before, '| after:', after);
+await b.close();

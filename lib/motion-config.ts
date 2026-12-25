@@ -80,7 +80,6 @@ export const M = {
     nameRange: -337,
     arrowDeg: 90,
   },
-  marquee: { duration: 18 },
   clock: { timeZone: 'Asia/Dhaka', tick: 1000 },
 } as const;
 

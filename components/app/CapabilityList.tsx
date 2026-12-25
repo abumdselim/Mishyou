@@ -24,7 +24,7 @@ export default function CapabilityList() {
 
   return (
     <div className="cap-grid" ref={ref}>
-      {capabilities.map((cap, i) => (
+      {capabilities.map((cap) => (
         <a
           key={cap.slug}
           href={`/capabilities/${cap.slug}`}
@@ -32,7 +32,6 @@ export default function CapabilityList() {
           data-reveal="fade"
           data-transition-label={cap.title}
         >
-          <span className="cap-card__index">0{i + 1}</span>
           <span className="cap-card__body">
             <span className="cap-card__title">{cap.title}</span>
             <span className="cap-card__tag">{cap.tagline}</span>

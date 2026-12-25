@@ -270,6 +270,18 @@ h4 {
   opacity: 0.92;
 }
 
+/* owner request: the projects section subtitle sits under the heading in a
+   genuinely bold face (replaces the tiny label pattern) */
+.section-header__sub-bold {
+  display: block;
+  margin-top: 0.4em;
+  font-size: clamp(1.05em, 1.5vw, 1.35em);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
 main {
   display: block;
   overflow: clip;
@@ -378,6 +390,14 @@ main {
   will-change: transform;
 }
 
+/* owner fix: the arrow rides ON the text line (parallel), never below it */
+.btn-circle__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  white-space: nowrap;
+}
+
 .btn-circle .btn-fill {
   position: absolute;
   z-index: -1;
@@ -397,7 +417,20 @@ main {
 .btn-circle svg {
   width: 2.4em;
   height: 2.4em;
-  margin-top: 0.6em;
+  flex: none;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* hover interactivity (owner: the circle must answer the pointer) —
+   fill rise + colour flip are bound by initFill; the arrow nudges on
+   the text line and the ring picks up the blue */
+.btn-circle:hover svg,
+.btn-circle:focus-visible svg {
+  transform: translateX(0.3em);
+}
+
+.btn-circle:active {
+  transform: scale(0.97);
 }
 
 /* --------------------------------------------------------------------------
@@ -612,6 +645,41 @@ body.scrolled .site-header__menu {
   /* solid enough that the label stays readable when the giant hero
      letterforms pass underneath it mid-scroll */
   background: rgba(20, 21, 23, 0.72);
+}
+
+/* Home/Back flip pill (inner pages, owner request): the label reads
+   Home and flips smoothly to Back on hover/focus — same expo family
+   as every other label motion on the site. */
+.pill-flip {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.pill-flip__face {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pill-flip__face--alt {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+}
+
+.site-header__menu:hover .pill-flip__face,
+.site-header__menu:focus-visible .pill-flip__face {
+  transform: translateY(-115%);
+}
+
+.site-header__menu:hover .pill-flip__face--alt,
+.site-header__menu:focus-visible .pill-flip__face--alt {
+  transform: translateY(0);
+}
+
+/* the bars icon belongs to the menu only — inner pages are Home/Back */
+.site-header--inner .bars {
+  display: none;
 }
 
 .site-header.is-menu-open .site-header__menu {
@@ -1218,15 +1286,6 @@ body.scrolled .site-header__menu {
   opacity: 1;
 }
 
-.cap-card__index {
-  flex: none;
-  font-size: 0.6em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.5;
-  font-weight: 500;
-}
-
 .cap-card__body {
   flex: 1;
   min-width: 0;
@@ -1284,14 +1343,8 @@ body.scrolled .site-header__menu {
 .cap-includes li {
   display: flex;
   align-items: baseline;
-  gap: 1.2em;
   padding-block: 1em;
   border-top: 1px solid var(--color-border);
-}
-
-.cap-includes li .h5-label {
-  flex: none;
-  opacity: 0.5;
 }
 
 /* capability page — related work rows */
@@ -1382,42 +1435,6 @@ body.scrolled .site-header__menu {
 
 .tile__caption .h5-label {
   opacity: 0.5;
-}
-
-/* --------------------------------------------------------------------------
-   Marquee
-   -------------------------------------------------------------------------- */
-
-.marquee {
-  overflow: clip;
-  padding-block: clamp(1.2em, 3vh, 2em);
-  border-block: 1px solid var(--color-border);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  gap: 0;
-  will-change: transform;
-}
-
-.marquee__item {
-  display: flex;
-  align-items: center;
-  gap: 0.9em;
-  padding-inline: 0.45em;
-  font-size: clamp(2.2em, 4.8vw, 4.2em);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.marquee__item .dot {
-  width: 0.28em;
-  height: 0.28em;
-  border-radius: 999px;
-  background: var(--color-blue);
-  margin-left: 0.9em;
 }
 
 /* --------------------------------------------------------------------------
@@ -2141,6 +2158,9 @@ body.scrolled .site-header__menu {
        block and the FACE stays clear above them (owner: placement fix) */
     justify-content: flex-end;
     padding-top: 5vh;
+    /* owner (2026-12-25): the marked blank strip between MISHU and the
+       role caption should close — the name sits right on top of it */
+    padding-bottom: 0.4vh;
   }
 
   .big-name {

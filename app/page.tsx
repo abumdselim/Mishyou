@@ -1,13 +1,16 @@
 import HomeHero from '@/components/app/HomeHero';
 import WorkList from '@/components/app/WorkList';
 import CapabilityList from '@/components/app/CapabilityList';
-import Marquee from '@/components/app/Marquee';
 import PostGrid from '@/components/app/PostGrid';
 import SocialsBand from '@/components/app/SocialsBand';
 import Footer from '@/components/app/Footer';
 import Reveal from '@/components/app/Reveal';
 import { ArrowIcon } from '@/components/icons';
 import { researchAreas } from '@/content/site';
+
+/** Owner (2026-12-25): hide the Researches & Collaborations section for
+ *  now — flip to true to bring it back. Content stays in content/site.ts. */
+const SHOW_RESEARCH_SECTION = false;
 
 export default function HomePage() {
   return (
@@ -48,10 +51,8 @@ export default function HomePage() {
       <section className="section container" id="works" aria-label="Projects">
         <div className="section-header">
           <div>
-            <h2 className="h2">
-              <strong>Projects</strong> that I built, teams I lead
-            </h2>
-            <p className="h5-label section-header__sub">Flagship work, shipped &amp; running</p>
+            <h2 className="h2">Projects</h2>
+            <p className="section-header__sub-bold">That I built, teams I lead</p>
           </div>
         </div>
         <WorkList />
@@ -68,8 +69,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---- services marquee --------------------------------------------- */}
-      <Marquee />
+      {/* ---- services marquee: REMOVED (owner 2026-12-25: it did nothing
+           for him and he asked why it was kept — the capabilities section
+           now carries the services story) ------------------------------- */}
 
       {/* ---- writings ------------------------------------------------------ */}
       <section className="section container" id="writings" aria-label="Writing">
@@ -82,7 +84,8 @@ export default function HomePage() {
         <PostGrid />
       </section>
 
-      {/* ---- researches & collaborations ----------------------------------- */}
+      {/* ---- researches & collaborations (hidden — SHOW_RESEARCH_SECTION) --- */}
+      {SHOW_RESEARCH_SECTION && (
       <section className="section container" id="research" aria-label="Research and collaborations">
         <div className="research-grid">
           <Reveal>
@@ -120,6 +123,7 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* ---- socials -------------------------------------------------------- */}
       <SocialsBand />

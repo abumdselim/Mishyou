@@ -62,7 +62,7 @@ export default function PostGrid() {
             <p className="post-card__excerpt">{post.excerpt}</p>
             <p className="read-more">
               <span className="text-link read-more-link">
-                Read more <ArrowIcon className="inline-icon" />
+                Read <ArrowIcon className="inline-icon" />
               </span>
             </p>
           </div>

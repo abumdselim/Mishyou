@@ -81,9 +81,8 @@ export default function Footer() {
             data-transition-label="Contact"
           >
             <span className="btn-fill" aria-hidden="true" />
-            <span data-magnetic-label>
+            <span className="btn-circle__label" data-magnetic-label>
               Get in touch
-              <br />
               <ArrowIcon />
             </span>
           </a>

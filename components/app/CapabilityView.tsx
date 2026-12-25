@@ -9,15 +9,12 @@ import Reveal from '@/components/app/Reveal';
 import Footer from '@/components/app/Footer';
 import { ArrowIcon } from '@/components/icons';
 import {
-  capabilities,
   nextCapability,
   type Capability,
 } from '@/content/capabilities';
 import { getProject } from '@/content/projects';
 
 export default function CapabilityView({ capability }: { capability: Capability }) {
-  const idx = capabilities.findIndex((c) => c.slug === capability.slug);
-  const num = String(idx + 1).padStart(2, '0');
   const next = nextCapability(capability.slug);
   const related = capability.projectSlugs
     .map((slug) => getProject(slug))
@@ -27,7 +24,7 @@ export default function CapabilityView({ capability }: { capability: Capability 
     <main>
       <PageIntro>
         <section className="container page-header">
-          <p className="h5-label">Capabilities / {num}</p>
+          <p className="h5-label">Capabilities</p>
           <h1>{capability.title}</h1>
           <p className="subtitle">{capability.tagline}</p>
         </section>
@@ -60,9 +57,8 @@ export default function CapabilityView({ capability }: { capability: Capability 
         </div>
         <Reveal>
           <ul className="cap-includes">
-            {capability.includes.map((item, i) => (
+            {capability.includes.map((item) => (
               <li key={item} data-reveal="fade">
-                <span className="h5-label">{String(i + 1).padStart(2, '0')}</span>
                 <span>{item}</span>
               </li>
             ))}

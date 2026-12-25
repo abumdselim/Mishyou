@@ -42,18 +42,6 @@ export const greetings = [
   'Salam',
 ];
 
-/** Services marquee strip. */
-export const services = [
-  'Design',
-  'Development',
-  'AI Systems',
-  'Legal Tech',
-  'E-Commerce',
-  'Product Strategy',
-  'Offline-First',
-  'SaaS',
-];
-
 /** Research & collaboration areas — derived from the three flagship projects. */
 export const researchAreas = [
   {
