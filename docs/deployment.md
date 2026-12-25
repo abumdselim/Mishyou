@@ -1,13 +1,15 @@
 # Deployment
 
-## Current live state (2026-12-25, v2.4)
+## Current live state (2026-12-25, v2.5)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
-  — running **v2.4** (zoomed-out portrait hero, low name block, hero-gated
-  menu pill), deployed 2026-12-25 (commit d7befcd, 96 files); live smoke
-  ALL PASS: preloader, pill hidden mid-hero / visible past hero, curtain
-  nav to /capabilities, zero console errors; v2.4 CSS markers verified in
-  the live chunk (min(19vw,23vh,22em) + masked portrait rule)
+  — running **v2.5** (8-point refinement pass: hero name gap, no capability
+  numbers, Projects bold subtitle, marquee removed, Read, research hidden,
+  footer circle arrow parallel + hover, inner Home/Back pill), deployed
+  2026-12-25 (commit e70245c, 106 files); live smoke: marquee/research
+  absent, no "Read more", bold subtitle present, includes without numbers,
+  pill "Home" → curtain to /, circle label inline, zero console errors;
+  screenshots verified on live (mobile hero, footer hover)
 - **https://www.mishu.dev** — also attached (same deployment)
 - Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
   is taken by another account; the production alias is mishu-3yc.pages.dev)

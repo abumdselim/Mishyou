@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 375, height: 700 } })).newPage();
+await p.goto('https://mishu.dev/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(6500);
+await p.screenshot({ path: '/tmp/shots/live-hero-mobile.png' });
+const footer = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await footer.goto('https://mishu.dev/', { waitUntil: 'networkidle' });
+await footer.waitForTimeout(3000);
+await footer.evaluate(() => document.querySelector('#footer').scrollIntoView({ block: 'center' }));
+await footer.waitForTimeout(1200);
+await footer.hover('.btn-circle');
+await footer.waitForTimeout(700);
+await footer.screenshot({ path: '/tmp/shots/live-footer-hover.png' });
+await b.close();
+console.log('done');
