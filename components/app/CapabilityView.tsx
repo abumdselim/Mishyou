@@ -2,7 +2,8 @@
 /**
  * CapabilityView — one capability's own page (owner request: every
  * capability, new and old, opens its own page interactively).
- * Header → lead + body → what's included → related work → next capability.
+ * Header → lead + body → what I offer (services) → what's included →
+ * related work → next capability.
  */
 import PageIntro from '@/components/app/PageIntro';
 import Reveal from '@/components/app/Reveal';
@@ -23,7 +24,7 @@ export default function CapabilityView({ capability }: { capability: Capability 
   return (
     <main>
       <PageIntro>
-        <section className="container page-header">
+        <section className="container page-header page-header--caps">
           <p className="h5-label">Capabilities</p>
           <h1>{capability.title}</h1>
           <p className="subtitle">{capability.tagline}</p>
@@ -44,6 +45,31 @@ export default function CapabilityView({ capability }: { capability: Capability 
               {para}
             </p>
           ))}
+        </Reveal>
+      </section>
+
+      {/* ---- what I offer (the owner's own sub-items) --------------------- */}
+      <section className="section-sm container">
+        <div className="section-header" style={{ marginBottom: '2em' }}>
+          <div>
+            <h2 className="h4">What I offer</h2>
+            <p className="h5-label section-header__sub">The services behind the discipline</p>
+          </div>
+        </div>
+        <Reveal>
+          <ol className="cap-services">
+            {capability.services.map((s, i) => (
+              <li key={s.title} data-reveal="fade">
+                <span className="h5-label cap-services__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="cap-services__body">
+                  <span className="cap-services__title">{s.title}</span>
+                  <span className="cap-services__text">{s.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </section>
 

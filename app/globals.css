@@ -1400,6 +1400,47 @@ body.scrolled .site-header__menu {
   border-top: 1px solid var(--color-border);
 }
 
+/* capability page — "what I offer" numbered service rows (v2.7): the
+   owner's own sub-items presented in the work-row editorial language —
+   h5-label number, title + one-paragraph promise, hairline rows */
+.cap-services {
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cap-services li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5em, 3vw, 3em);
+  align-items: baseline;
+  padding-block: clamp(1.3em, 2.8vh, 1.9em);
+  border-top: 1px solid var(--color-border);
+}
+
+.cap-services__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.cap-services__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.cap-services__title {
+  font-size: clamp(1.3em, 2.1vw, 1.85em);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cap-services__text {
+  font-size: 0.95em;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+  max-width: 38em;
+}
+
 /* capability page — related work rows */
 .cap-related {
   border-bottom: 1px solid var(--color-border);
@@ -1706,6 +1747,17 @@ body.scrolled .site-header__menu {
 
 .page-header h1 {
   max-width: 9em;
+}
+
+/* capability pages: the titles are long single words ("Developments") — the
+   global 53px page-title floor clips them at the container edge on phones
+   (measured 375: word 354px in a 315px box, 320: 85px over). Scoped smaller
+   floor — 9.5vw keeps the longest word inside the container down to 320px
+   (word ≈203px in a 269px box); other pages keep their scale. */
+@media (max-width: 540px) {
+  .page-header--caps h1 {
+    font-size: clamp(2.1em, 9.5vw, 3em);
+  }
 }
 
 .page-header .subtitle {
@@ -2241,7 +2293,8 @@ body.scrolled .site-header__menu {
 
   /* capabilities: single column on small screens */
   .cap-grid,
-  .cap-includes {
+  .cap-includes,
+  .cap-services {
     grid-template-columns: 1fr;
   }
 

@@ -1,7 +1,25 @@
-# PROJECT STATE — v2.6.2 (2026-12-25)
+# PROJECT STATE — v2.7 (2026-12-25)
 
 ## Done
 
+- **v2.7 capabilities restructured into three disciplines (2026-12-25, owner's
+  own list)**: /capabilities now carries THREE rows → THREE pages —
+  Design & Developments (Product Planning & MVPs / Custom Web & App
+  Development / Full Custom Systems & CMS), Automation & AI (AI Integration /
+  Custom Agentic AI Development / Business Automation), Consultancy
+  (Technical Advisory / AI Adoption Paths / Audit & Rescue Missions). Each
+  page: header → lead+body → new "What I offer" numbered service rows
+  (`.cap-services`) → what's included → related work → next capability.
+  The ten v2.3 pages fold into these three; `public/_redirects` 301s the
+  nine retired slugs; sitemap carries the three. Owner's "More" became a
+  body line folding e-commerce / offline-first / SaaS / legal tech into the
+  studio scope. Fixed en route: ≤540px page-title floor clipped
+  "Developments" (354px word in a 315px box at 375) — scoped
+  `.page-header--caps h1` `clamp(2.1em, 9.5vw, 3em)`. QA: build/tsc/eslint
+  clean, 8 captures × 1440/375 zero console errors, qa-overflow ALL PASS,
+  link cycle verified, sitemap.xml = exactly three capability slugs.
+  Copy is DRAFT for owner review (marked in WORKLOG) — grounded only in
+  real products (Intactic, Ongko, Ainangon).
 - **v2.6.2 hero short-viewport fix + overflow fallback (2026-12-25, owner
   "improve the hero" polish pass)**: found and fixed an unprobed defect
   class — short viewports (max-height ≤560px: landscape phones, foldables,

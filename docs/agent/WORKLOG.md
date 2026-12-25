@@ -1,5 +1,53 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.7: capabilities restructured into three disciplines (owner's own list)
+
+**Task (owner)**: rebuild the Capabilities section around his three groups —
+1/ Design & Developments (Product Planning & MVPs, Custom web/app
+development, Full Custom Systems & CMS, more), 2/ Automation & AI (AI
+Integration, Custom Agentic AI Development, Business Automation), 3/
+Consultancy — "as well design these pages professionally".
+
+**Interpretation stated to owner**: three disciplines = three rows on
+/capabilities → three pages; his sub-items become the pages' "What I
+offer" service lists. The ten v2.3 pages fold into these three.
+
+**Content** (`content/capabilities.ts` rewritten, type gains
+`CapabilityService {title, text}` + `services[]`): every owner item is a
+service row, professionalised from his words (tagline 1 keeps "plan,
+execute, care" verbatim; "More" became a body line folding the old
+e-commerce / offline-first / SaaS / legal-tech pages into the studio's
+scope). Copy grounded in real products only (Intactic, Ongko, Ainangon) —
+no invented facts. Consultancy services derived from its existing page.
+
+**Pages** (`CapabilityView.tsx`): new "What I offer" section (numbered
+01/02/03 editorial rows in the work-row hairline language, `.cap-services`
+in `globals.css`; new `.page-header--caps` modifier; mobile collapse ≤720).
+Index subtitle "Ten disciplines…" → "Three disciplines…"; metadata updated.
+
+**Link stability** (`public/_redirects`, new): nine dead v2.3 slugs 301 to
+their new discipline page (consultancy keeps its slug, no entry needed).
+Cloudflare Pages honours `_redirects` on deploy. `app/sitemap.ts` now
+carries the three slugs (verified in sitemap.xml output).
+
+**Defect found + fixed en route**: at ≤540px the global 53px page-title
+floor clipped long single words — "Developments" measured 354px wide in a
+315px box at 375 (85px over at 320). Scoped fix (`.page-header--caps h1`
+→ `clamp(2.1em, 9.5vw, 3em)` ≤540): word ≈203px in a 269px box at 320,
+other pages keep their scale.
+
+**QA**: build/tsc/eslint clean; 8 route captures (index + 3 pages ×
+1440/375) zero console errors; scroll-reveal verified (service rows
+opacity ≈1.0 after scroll — full-page capture blanks are the reveal
+system, not missing content); qa-overflow ALL PASS; next-capability cycle
+design-development → automation-ai → consultancy → design-development;
+services + related work verified per page; sitemap.xml = exactly the
+three slugs. New QA script: `scripts/shot-capabilities.mjs`.
+
+**Unfinished / next**: owner reviews the copy (drafts marked here, live
+UI text final); live deploy + `_redirects` verification on mishu.dev
+pending owner go-ahead.
+
 ## 2026-12-25 — v2.6.2: hero short-viewport fix (landscape phones / foldables / 200% zoom) + overflow fallback
 
 **Task** (owner: "read master, improve the hero"): polish pass on the

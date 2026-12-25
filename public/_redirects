@@ -1,0 +1,11 @@
+# v2.7: the ten v2.3 capability pages fold into three disciplines.
+# Cloudflare Pages honours this file on deploy — old URLs keep working.
+/capabilities/ui-ux-prototypes   /capabilities/design-development 301
+/capabilities/full-stack-builds  /capabilities/design-development 301
+/capabilities/websites-web-apps  /capabilities/design-development 301
+/capabilities/product-planning   /capabilities/design-development 301
+/capabilities/e-commerce         /capabilities/design-development 301
+/capabilities/offline-first-pwa  /capabilities/design-development 301
+/capabilities/saas-products      /capabilities/design-development 301
+/capabilities/ai-systems         /capabilities/automation-ai 301
+/capabilities/legal-tech         /capabilities/design-development 301
