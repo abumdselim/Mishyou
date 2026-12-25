@@ -222,10 +222,10 @@ export default function HomeHero() {
           className="btn-click on-dark"
           data-magnetic="pill"
           data-fill
-          data-transition-label="Work"
+          data-transition-label="Projects"
         >
           <span className="btn-fill" aria-hidden="true" />
-          <span data-magnetic-label>View Selected Work</span>
+          <span data-magnetic-label>View Projects</span>
           <ArrowIcon />
         </a>
         <a className="link-ghost" href="/contact" data-transition-label="Contact">

@@ -75,7 +75,7 @@ export default function WorkPage() {
     <main>
       <PageIntro>
         <section className="container page-header">
-          <h1>Works</h1>
+          <h1>Projects</h1>
           <p className="subtitle">
             Products, platforms and the occasional out-of-the-box website,
             built with care from Dhaka.
@@ -85,7 +85,7 @@ export default function WorkPage() {
 
       <section className="section-sm container" style={{ paddingBottom: 0 }}>
         <div className="section-header" style={{ marginBottom: '2em' }}>
-          <p className="h5-label">All works / 2024 · present</p>
+          <p className="h5-label">All projects / 2024 · present</p>
           <div className="view-toggle" role="group" aria-label="View mode">
             <button
               type="button"

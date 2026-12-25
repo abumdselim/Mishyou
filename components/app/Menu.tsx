@@ -1,9 +1,10 @@
 'use client';
 /**
  * Menu.tsx — right-side dark panel with the arc edge.
- * Panel slides in .8s cubic-bezier(.7,0,.2,1); links cascade from 15vw with
- * .1/.13/.16/.19/.22 delays; backdrop fades to .35; Escape/backdrop closes;
- * smooth scroll pauses while open. research §A 12–13.
+ * Panel slides in .8s cubic-bezier(.7,0,.2,1); links cascade from 15vw,
+ * delays computed per link (0.1 + i×.03 — six nav links since v2.3);
+ * backdrop fades to .35; Escape/backdrop closes; smooth scroll pauses
+ * while open. research §A 12–13.
  *
  * Layout: nav block is vertically centered (owner feedback: the links were
  * cramped against the top) with generous per-link rhythm; contact foot is

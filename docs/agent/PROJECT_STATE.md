@@ -1,7 +1,31 @@
-# PROJECT STATE — v2.2 (2026-12-25)
+# PROJECT STATE — v2.3 (2026-12-25)
 
 ## Done
 
+- **v2.3 Capabilities + Projects rename (2026-12-25, owner-requested)**: new
+  home section “Capabilities — What I do & what I offer to do” sits BEFORE
+  the work section; ten capability rows (owner's five: UI/UX & Prototypes,
+  Full-Stack Builds, Websites/Web Apps, Product Planning, Consultancy — plus
+  AI Systems, Legal Tech, E-Commerce, Offline-First & PWA, SaaS Products
+  grown from the services marquee; Design/Development/Product Strategy are
+  absorbed). Each capability opens its OWN page at /capabilities/[slug]
+  (index at /capabilities) — header, lead, body, numbered “What's included",
+  related work rows, next-capability CTA — all behind the curtain
+  transitions. “Work” renamed to “Projects” everywhere it is a label (home
+  section heading is now “**Projects** that I built, teams I lead” with the
+  bold word; /work h1, hero CTA, nav link, menu, transition labels; URL
+  stays /work for link stability). Nav grew to six links (menu panel compact
+  rules added at ≤820px viewport height so the foot never clips on
+  720px-tall laptops). Sitemap + footer quick links updated. QA: section
+  order, 10 cards, strong=600 weight, capability page cycle via next links,
+  6-link menu, /work rename, zero overflow home/capability pages at
+  1440/375, zero console errors; VLM desktop 9/10, menu PASS.
+  Known-absorbed: marquee services strip unchanged (decorative).
+- **v2.2 deployed LIVE (2026-12-25)**: pushed main (bcc8aae..b723312, PAT via
+  temp file, deleted after) + wrangler direct upload (57 files) to the
+  `mishu` Pages project — https://mishu.dev / www / mishu-3yc.pages.dev all
+  verified 200 with v2.2 markers (hero__bottom, no Based-in, no wordmark);
+  worker routes (mishu.dev/app) re-verified 200 post-deploy.
 - **v2.2 hero refinements (2026-12-25, owner-requested)**: (1) role line
   "Developer & Founder" moved to the BOTTOM, directly above the CTA row —
   the "Based in… / Working worldwide" location lines removed; (2) the
@@ -41,12 +65,9 @@
   all app worker routes (mishu.dev/app*, /ii*, /iileads*, /LEADBD_*) and email
   routing verified intact after cutover. See docs/deployment.md.
   v2.1 + v2.2 hero work is committed on branch `redesign/hero-poster-depth`
-  and merged into local `main`; NOT yet pushed/deployed — the GitHub PAT and
-  Cloudflare API token were single-use in the last session (deleted after
-  use, never stored). Owner re-sent push+deploy instruction 2026-12-25;
-  awaiting fresh credentials to `git push` (GitHub) and
-  `npx wrangler pages deploy out --project-name=mishu --branch=main`
-  (Cloudflare, direct-upload per docs/deployment.md).
+  and merged into local `main`; v2.2 pushed and deployed 2026-12-25 after
+  the owner re-sent single-use credentials (never stored; see docs/
+  deployment.md for the redeploy commands).
 
 ## Owner-review items (drafts, marked — not placeholders in UI)
 
@@ -75,12 +96,12 @@
 
 ## Next (suggested)
 
-- Push `main` + wrangler deploy as soon as fresh credentials arrive (see
-  Done note above); then owner real-device pass on the full-bleed hero
-  (OLED legibility, parallax feel).
+- Owner real-device pass on the full-bleed hero + the new capabilities
+  pages (OLED legibility, menu panel feel at laptop heights).
 - Real screenshots for case pages, designed OG card, article slugs/titles
   finalized by owner, sitemap lastmod automation.
-- Optional: RSS for writing, analytics with consent, an `/archive` route
-  if the project list grows.
-- Pre-existing lint debt (4 errors / 4 warnings, unrelated files) still
-  queued for cleanup; CI workflow (lint+typecheck+build) recommended.
+- Optional: capability-page OG images, RSS for writing, analytics with
+  consent, an `/archive` route if the project list grows.
+- Pre-existing lint debt (now 3 errors / 3 warnings in unrelated files —
+  two were cleaned in app/page.tsx during v2.3) still queued; CI workflow
+  (lint+typecheck+build) recommended.

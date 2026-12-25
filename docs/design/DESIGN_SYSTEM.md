@@ -63,10 +63,11 @@ Display tracking −0.02em (Instrument Sans needs it; Neue Montreal doesn't).
 | Fill wipe | circle 150%×200% slides through centre, .6s power2.inOut; label colour .3s (+.3 leave delay) |
 | Cursor | 3 layers ÷12/÷7/÷6; disc+label inflate .4s (0.34,1,.64,1); ×1.66 on tiles; preview strip .6s power2.inOut |
 | Work rows | 44/20/22/14 grid; hover: title −0.1×pad, meta +0.1×pad, siblings dim .33 |
+| Capability rows | two-column hairline grid (.cap-grid, 1 col ≤720), same hover language as work rows + arrow turns blue; every row is a page link to /capabilities/[slug] (v2.3) |
 | Word masks | y 110%→0, 1s power3.out, stagger .01, reversible (restart…reset) |
 | Fade-ins | y 2em, 1.75s expo.out |
 | Marquee | 18s loop, direction flips with scroll, no velocity scaling |
-| Menu | panel .8s cubic(.7,0,.2,1); arc 6vw→0 .85s; links 15vw delays .1–.22; backdrop .35; Escape closes |
+| Menu | panel .8s cubic(.7,0,.2,1); arc 6vw→0 .85s; links 15vw, delays 0.1+i×.03 (six since v2.3; panel compacts ≤820px vh); backdrop .35; Escape closes |
 | Footer | hem 7.5vh→0 scrub; 1s clock (Asia/Dhaka) |
 | View toggle | fade .25 → 700ms deterministic jump → swap → fade-in; 14-day persistence |
 

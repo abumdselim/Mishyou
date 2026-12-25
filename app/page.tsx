@@ -1,12 +1,13 @@
 import HomeHero from '@/components/app/HomeHero';
 import WorkList from '@/components/app/WorkList';
+import CapabilityList from '@/components/app/CapabilityList';
 import Marquee from '@/components/app/Marquee';
 import PostGrid from '@/components/app/PostGrid';
 import SocialsBand from '@/components/app/SocialsBand';
 import Footer from '@/components/app/Footer';
 import Reveal from '@/components/app/Reveal';
 import { ArrowIcon } from '@/components/icons';
-import { researchAreas, site } from '@/content/site';
+import { researchAreas } from '@/content/site';
 
 export default function HomePage() {
   return (
@@ -32,14 +33,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---- works ------------------------------------------------------- */}
-      <section className="section container" id="works" aria-label="Works">
+      {/* ---- capabilities (owner request: before the projects) ----------- */}
+      <section className="section container" id="capabilities" aria-label="Capabilities">
         <div className="section-header">
-          <h2 className="h2">Works</h2>
+          <div>
+            <h2 className="h2">Capabilities</h2>
+            <p className="h5-label section-header__sub">What I do &amp; what I offer to do</p>
+          </div>
+        </div>
+        <CapabilityList />
+      </section>
+
+      {/* ---- projects ------------------------------------------------------ */}
+      <section className="section container" id="works" aria-label="Projects">
+        <div className="section-header">
+          <div>
+            <h2 className="h2">
+              <strong>Projects</strong> that I built, teams I lead
+            </h2>
+            <p className="h5-label section-header__sub">Flagship work, shipped &amp; running</p>
+          </div>
         </div>
         <WorkList />
         <div className="u-left mt-cta">
-          <a href="/work" className="btn-click" data-magnetic="pill" data-fill data-transition-label="Work">
+          {/* plain <a> on purpose: the curtain transition controller
+              (lib/transition.ts) intercepts anchor clicks — same pattern
+              as every other internal link on the site */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/work" className="btn-click" data-magnetic="pill" data-fill data-transition-label="Projects">
             <span className="btn-fill" aria-hidden="true" />
             <span data-magnetic-label>Explore More Projects</span>
             <ArrowIcon />

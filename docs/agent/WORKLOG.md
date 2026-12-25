@@ -1,5 +1,58 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.3: Capabilities section + per-capability pages + Projects rename + first live deploy
+
+**Task (two messages)**: (1) push + deploy v2.2 — owner re-sent all
+credentials (GitHub PAT, Cloudflare token/account, R2 keys — used once,
+never stored). (2) Rename Work → "**Projects** that I built, teams I lead"
+(bold word), add a "Capabilities — What I do & what I offer to do" section
+BEFORE it on the home page (owner's list: UI/UX & Prototypes, Full-Stack
+Builds, Websites/Web Apps, Product Planning, Consultancy + "what else
+fits?"), and give every capability — new and existing — its own page that
+opens interactively.
+
+**Work**:
+- Phase A (deploy): pushed `main` bcc8aae..b723312 + feature branch (PAT via
+  temp file, one-shot credential helper, masked output, file deleted);
+  `wrangler pages deploy out --project-name=mishu --branch=main` (57 files);
+  verified live: mishu.dev / www / mishu-3yc.pages.dev → 200 with v2.2
+  markers, worker routes intact.
+- `content/capabilities.ts`: new content model — 10 capabilities (owner's
+  five + AI Systems, Legal Tech, E-Commerce, Offline-First & PWA, SaaS
+  Products from the services strip; Design/Development/Product Strategy
+  absorbed into UI/UX, Full-Stack, Product Planning). Real, grounded copy:
+  lead + 2 paragraphs + 6 "includes" + related-project slugs each.
+- `components/app/CapabilityList.tsx` + `CapabilityView.tsx` + routes
+  `/capabilities` + `/capabilities/[slug]` (10 SSG pages): interactive
+  two-column hairline grid (hover: siblings dim .33, title −0.1×pad, arrow
+  slides + blue accent — the site's row language), page template with
+  header, lead/body, numbered includes grid, related-work rows, next
+  capability CTA — all behind the curtain transitions.
+- `app/page.tsx`: Capabilities section inserted before the projects
+  section; projects heading "**Projects** that I built, teams I lead"
+  (`.h2 strong` = 600); anchor lint-disable comment documented (pattern
+  parity with HomeHero), unused import removed.
+- Labels renamed Work → Projects: `content/site.ts` nav (+ Capabilities
+  link, six total), `HomeHero` CTA ("View Projects"), `/work` page h1 +
+  "All projects" label, transition labels, footer quick links (auto).
+- `app/sitemap.ts`: +/capabilities and the 10 slugs.
+- `app/globals.css`: cap grid/cards/includes/related styles + mobile
+  single-column; menu panel compact rules at ≤820px viewport height
+  (six links overflowed 720px-tall laptops by 48–70px — measured, fixed,
+  re-measured: 0 overflow at 900/720, foot visible).
+- QA tooling note: python http.server cannot serve the export's clean URLs
+  (`work.html` for `/work`) — added scripts/serve-static.js mirroring
+  Cloudflare Pages resolution; earlier "missing header" was that, not a bug.
+
+**QA**: Playwright — section order (caps before projects), 10 cards,
+strong 600 vs h2 500, card click → curtain → /capabilities/ui-ux-prototypes
+(6 includes, 2 related), next-capability cycle, /capabilities index,
+/work h1 "Projects", 6-link menu, zero horizontal overflow home +
+capability pages at 1440/375, zero console errors, hero v2.2 intact;
+VLM: capabilities pages 9/10, menu PASS both heights.
+
+**Not done / next**: capability OG images; owner real-device pass.
+
 ## 2026-12-25 — v2.2 hero: owner refinements (role bottom, full-bleed portrait, menu-only header)
 
 **Task**: owner (Bengali) asked for three hero/header changes + push + deploy:

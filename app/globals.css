@@ -184,6 +184,11 @@ h2 {
   letter-spacing: -0.02em;
 }
 
+/* the projects headline carries one deliberately bold word (owner request) */
+.h2 strong {
+  font-weight: 600;
+}
+
 .h3,
 h3 {
   font-size: clamp(2.9em, 5vw, 5.8em);
@@ -721,7 +726,7 @@ body.scrolled .site-header__menu {
 
 .menu__label {
   color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 1.6em;
+  margin-bottom: 1.4em;
 }
 
 .menu__links {
@@ -767,7 +772,7 @@ body.scrolled .site-header__menu {
 }
 
 .menu__foot {
-  margin-top: 3em;
+  margin-top: 2.5em;
   display: flex;
   flex-wrap: wrap;
   gap: 1.5em 2.5em;
@@ -785,6 +790,26 @@ body.scrolled .site-header__menu {
 
 .menu__location {
   color: rgba(255, 255, 255, 0.85);
+}
+
+/* six nav links since v2.3 — compact the panel on short viewports so the
+   foot never rides off the fold (720px laptops measured 70px over) */
+@media (max-height: 820px) {
+  .menu__link {
+    font-size: 2.9em;
+  }
+
+  .menu__label {
+    margin-bottom: 1.1em;
+  }
+
+  .menu__links {
+    gap: 0.1em;
+  }
+
+  .menu__foot {
+    margin-top: 1.8em;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1129,6 +1154,164 @@ body.scrolled .site-header__menu {
 
 .work-row:hover .work-row__tagline {
   transform: translateX(var(--row-shift));
+}
+
+/* --------------------------------------------------------------------------
+   Capabilities — interactive two-column grid (home + /capabilities).
+   Every row opens its own page (curtain transition). Gestures follow the
+   work-row language: siblings dim, title shifts −0.1×container-pad, the
+   arrow slides and picks up the blue accent on interaction.
+   -------------------------------------------------------------------------- */
+
+.cap-grid {
+  --cap-shift: clamp(3px, 0.8vw, 11.5px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2em, 5vw, 4.5em);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cap-card {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  padding-block: clamp(1.25em, 2.8vh, 1.9em);
+  border-top: 1px solid var(--color-border);
+  transition: opacity 0.3s ease-out;
+}
+
+.cap-grid:hover .cap-card {
+  opacity: 0.33;
+}
+
+.cap-grid:hover .cap-card:hover,
+.cap-grid:focus-within .cap-card:focus-within {
+  opacity: 1;
+}
+
+.cap-card__index {
+  flex: none;
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.5;
+  font-weight: 500;
+}
+
+.cap-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.cap-card__title {
+  font-size: clamp(1.3em, 2.1vw, 1.85em);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: transform 0.3s var(--curve-fast);
+  will-change: transform;
+}
+
+.cap-card__tag {
+  font-size: 0.88em;
+  color: var(--color-text-soft);
+  transition: transform 0.3s var(--curve-fast);
+}
+
+.cap-card__arrow {
+  flex: none;
+  width: 2em;
+  height: 2em;
+  transition:
+    transform 0.3s var(--curve-fast),
+    color 0.3s ease;
+}
+
+.cap-card:hover .cap-card__title {
+  transform: translateX(calc(var(--cap-shift) * -1));
+}
+
+.cap-card:hover .cap-card__tag {
+  transform: translateX(var(--cap-shift));
+}
+
+.cap-card:hover .cap-card__arrow {
+  transform: translateX(0.4em);
+  color: var(--color-blue); /* accent on interaction only */
+}
+
+/* capability page — "what's included" numbered list */
+.cap-includes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2em, 5vw, 4.5em);
+  border-bottom: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.cap-includes li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2em;
+  padding-block: 1em;
+  border-top: 1px solid var(--color-border);
+}
+
+.cap-includes li .h5-label {
+  flex: none;
+  opacity: 0.5;
+}
+
+/* capability page — related work rows */
+.cap-related {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cap-related__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1.5em;
+  padding-block: clamp(1.1em, 2.6vh, 1.7em);
+  border-top: 1px solid var(--color-border);
+  transition: opacity 0.3s ease-out;
+}
+
+.cap-related:hover .cap-related__row {
+  opacity: 0.33;
+}
+
+.cap-related:hover .cap-related__row:hover,
+.cap-related:focus-within .cap-related__row:focus-within {
+  opacity: 1;
+}
+
+.cap-related__title {
+  font-size: clamp(1.3em, 2.1vw, 1.85em);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: transform 0.3s var(--curve-fast);
+}
+
+.cap-related__arrow {
+  width: 2em;
+  height: 2em;
+  transition:
+    transform 0.3s var(--curve-fast),
+    color 0.3s ease;
+}
+
+.cap-related__row:hover .cap-related__title {
+  transform: translateX(calc(var(--cap-shift, 8px) * -1));
+}
+
+.cap-related__row:hover .cap-related__arrow {
+  transform: translateX(0.4em);
+  color: var(--color-blue);
 }
 
 /* --------------------------------------------------------------------------
@@ -1941,6 +2124,17 @@ body.scrolled .site-header__menu {
   .hero__cta {
     flex-wrap: wrap;
     gap: 0.95em 1.75em;
+  }
+
+  /* capabilities: single column on small screens */
+  .cap-grid,
+  .cap-includes {
+    grid-template-columns: 1fr;
+  }
+
+  .cap-card__arrow {
+    width: 1.7em;
+    height: 1.7em;
   }
 
   .hero__cta .btn-click {
