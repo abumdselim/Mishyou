@@ -1,5 +1,28 @@
 # WORKLOG (newest first)
 
+## 2026-12-26 — v3.3: hero portrait background replacement (owner brief)
+
+Owner uploaded the hero design and asked for a professional background
+replacement: remove the glowing ring, dot grid and diagonal lines, put the
+portrait on a smooth charcoal gradient (#101010 to #050505) with subtle
+warm amber ambient light, keep identity and all UI exactly as-is.
+
+- Pipeline: measured the mockup (card bounds via border-ridge profile,
+  Menu/scroll/amber-underline bboxes), erased UI from the photo-region
+  crop, AI-edited only that region (864x1152, identity-preserving
+  prompt), composited back with 26px feathered seams, restored the Menu
+  and scroll strokes pixel-exactly via brightness masks (no bg boxes),
+  and cleaned the decorative amber slivers outside the edit region.
+- Result: ring/dots/lines gone, smooth gradient + subtle amber glow +
+  rim light, identity preserved (verified in close-up crops), UI
+  untouched, no seams visible.
+- Site: public/images/portrait-about.webp replaced (640x640, the hero
+  portrait) and hero-abstract.webp replaced with the new OG image
+  (864x1152, same metadata dims). Build clean; hero screenshots checked
+  desktop + mobile.
+- Deliverables also saved to download/: hero-design-background-replaced.png,
+  portrait-about-new.webp, og-image-new.png.
+
 ## 2026-12-26 — v3.2: Writing — three professional essays with interactive figures
 
 Owner asked for professional, realistic blog posts on three given topics

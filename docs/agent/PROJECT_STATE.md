@@ -1,6 +1,11 @@
-# PROJECT STATE — v3.2 (2026-12-26) — LIVE
+# PROJECT STATE — v3.3 (2026-12-26) — LIVE
 
 ## Done
+
+- **v3.3 Hero background replacement (2026-12-26)**: owner-supplied hero
+  design edited — decorative ring/dot-grid/diagonals removed, portrait on
+  smooth charcoal gradient with subtle amber ambient light, identity and
+  UI preserved; portrait-about.webp + OG image updated on the live site.
 
 - **v3.2 Writing (2026-12-26)**: three owner-requested professional
   essays with generated covers + inline images + TWO interactive
