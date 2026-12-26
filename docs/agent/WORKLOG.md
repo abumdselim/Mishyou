@@ -1,5 +1,36 @@
 # WORKLOG (newest first)
 
+## 2026-12-26 — v3.2: Writing — three professional essays with interactive figures
+
+Owner asked for professional, realistic blog posts on three given topics
+(grammar-corrected titles) with relevant visuals, then upgraded the ask:
+interactive architectural SVGs between the paragraphs of every article.
+
+- content/posts.ts rebuilt: three owner-requested essays lead the section
+  ("Why every professional should have a portfolio", "How Cloudflare can
+  be a blessing for a beginner", "Building custom AI on your own
+  reasoning logic is not that hard nowadays"), each with full copy, an
+  AI-generated cover, an inline editorial image and TWO interactive
+  diagrams. The three venture drafts stay beneath (grid = six cards).
+- components/app/PostFigure.tsx: data-driven interactive diagram system
+  (nodes/edges laid out in posts.ts on a 1200-wide canvas): hover, tap
+  and keyboard focus select a node, its edges light amber, and a detail
+  panel under the canvas explains it; the canvas keeps a readable
+  minimum width and swipes inside its frame on phones (wide-table
+  pattern), no page-level overflow.
+- Six diagrams: claim-vs-evidence + portfolio flywheel (post 1); the
+  free-floor stack + six-step weekend path (post 2); then-vs-now
+  difficulty shift + the reasoning pipeline with escalate branch
+  (post 3). Cloudflare limits verified against
+  developers.cloudflare.com (Workers 100k req/day UTC reset + 10ms CPU;
+  Pages unlimited static requests + 500 builds/mo; R2 10 GB-month,
+  zero egress; Email Routing forward-only).
+- PostView renders inline images + figures between sections; CSS adds
+  the figure frame, scroll container, panel and caption styles.
+- Verified: tsc/eslint/build clean; playwright interaction tests (hover
+  Workers node → panel shows the detail; tap R2 on mobile → same), no
+  page overflow at 375; screenshots checked desktop + mobile.
+
 ## 2026-12-26 — v3.1: hero — one bold name line, no status tag, portrait lift
 
 Owner sent a mobile screenshot (hero) with three asks: the name must be

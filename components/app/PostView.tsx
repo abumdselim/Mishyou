@@ -6,6 +6,7 @@ import Reveal from '@/components/app/Reveal';
 import Footer from '@/components/app/Footer';
 import { ArrowIcon } from '@/components/icons';
 import { posts, type Post } from '@/content/posts';
+import PostFigure from '@/components/app/PostFigure';
 
 export default function PostView({ post }: { post: Post }) {
   const idx = posts.findIndex((p) => p.slug === post.slug);
@@ -51,6 +52,21 @@ export default function PostView({ post }: { post: Post }) {
                     {p}
                   </p>
                 ))}
+                {section.image && (
+                  <figure className="post-inline" data-reveal="fade">
+                    <Image
+                      src={section.image.src}
+                      alt=""
+                      width={1200}
+                      height={640}
+                      sizes="(max-width: 840px) 100vw, 44em"
+                    />
+                    <figcaption className="post-figure__caption">
+                      {section.image.caption}
+                    </figcaption>
+                  </figure>
+                )}
+                {section.figure && <PostFigure figure={section.figure} />}
               </section>
             ))}
           </Reveal>

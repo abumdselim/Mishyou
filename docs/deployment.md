@@ -1,9 +1,9 @@
 # Deployment
 
-## Current live state (2026-12-26, v3.1)
+## Current live state (2026-12-26, v3.2)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
-  — running **v3.1** (hero per owner screenshot 2026-12-26: the display name
+  — running **v3.2** (Writing: three owner-requested professional essays with generated covers, inline editorial images and two interactive architecture figures per article via PostFigure — hover/tap node details, mobile swipe canvas; Cloudflare limits verified against developers.cloudflare.com. v3.1 underneath: hero per owner screenshot 2026-12-26: the display name
   "Selim M Mishu" is ONE bold line on mobile and PC — font-size
   min(9.7vw, 21vh), weight 700, staircase rows removed; "Available for new
   projects" status tag removed from the hero with its CSS/keyframes; the

@@ -1,6 +1,12 @@
-# PROJECT STATE — v3.1 (2026-12-26) — LIVE
+# PROJECT STATE — v3.2 (2026-12-26) — LIVE
 
 ## Done
+
+- **v3.2 Writing (2026-12-26)**: three owner-requested professional
+  essays with generated covers + inline images + TWO interactive
+  architecture SVG figures per article (PostFigure: hover/tap/keyboard
+  node selection with detail panel, mobile swipe canvas). Facts
+  verified against developers.cloudflare.com. Grid = six posts.
 
 - **v3.1 hero (2026-12-26)**: owner-screenshot pass — name one bold line
   (min(9.7vw,21vh), 700) on all viewports, status tag removed, portrait
