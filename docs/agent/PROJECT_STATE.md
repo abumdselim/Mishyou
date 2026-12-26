@@ -1,7 +1,14 @@
-# PROJECT STATE — v2.8.1 (2026-12-25)
+# PROJECT STATE — v2.9 (2026-12-25)
 
 ## Done
 
+- **v2.9 editorial systems polish (2026-12-25, "improve more more")**:
+  hero availability status with pulse dot; editorial "(03)" section
+  counters (home/about/capability pages, dynamic); discipline icons on
+  capability page intro labels (specificity fix: p.cap-intro__label
+  beats .page-header .h5-label's display:block); service titles 2.15em
+  max; theme-matched thin scrollbar. QA clean (build/tsc/eslint, 9
+  captures, no overflow/errors).
 - **v2.8.1 capability titles = product-row type scale (2026-12-25, owner
   request)**: .cap-card__title big-bold like work rows (clamp 1.95→3.4em,
   lh 1.065) on home + /capabilities; row rhythm, tag size, arrow size and

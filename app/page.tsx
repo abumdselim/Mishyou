@@ -43,6 +43,7 @@ export default function HomePage() {
             <h2 className="h2">Capabilities</h2>
             <p className="h5-label section-header__sub">What I do &amp; what I offer to do</p>
           </div>
+          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <CapabilityList />
       </section>
@@ -54,6 +55,7 @@ export default function HomePage() {
             <h2 className="h2">Projects</h2>
             <p className="section-header__sub-bold">That I built, teams I lead</p>
           </div>
+          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <WorkList />
         <div className="u-left mt-cta">
@@ -80,6 +82,7 @@ export default function HomePage() {
             <h2 className="h2">Writings</h2>
             <p className="h5-label section-header__sub">Case studies, Blogs &amp; Opinions</p>
           </div>
+          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <PostGrid />
       </section>

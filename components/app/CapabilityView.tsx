@@ -25,7 +25,10 @@ export default function CapabilityView({ capability }: { capability: Capability 
     <main>
       <PageIntro>
         <section className="container page-header page-header--caps">
-          <p className="h5-label">Capabilities</p>
+          <p className="h5-label cap-intro__label">
+            (Capabilities)
+            <Icon name={capability.icon} />
+          </p>
           <h1>{capability.title}</h1>
           <p className="subtitle">{capability.tagline}</p>
         </section>
@@ -55,6 +58,9 @@ export default function CapabilityView({ capability }: { capability: Capability 
             <h2 className="h4">What I offer</h2>
             <p className="h5-label section-header__sub">The services behind the discipline</p>
           </div>
+          <p className="section-header__count" aria-hidden="true">
+            ({String(capability.services.length).padStart(2, '0')})
+          </p>
         </div>
         <Reveal>
           <ol className="cap-services">
@@ -83,6 +89,9 @@ export default function CapabilityView({ capability }: { capability: Capability 
             <h2 className="h4">What&apos;s included</h2>
             <p className="h5-label section-header__sub">The work behind the label</p>
           </div>
+          <p className="section-header__count" aria-hidden="true">
+            ({String(related.length).padStart(2, '0')})
+          </p>
         </div>
         <Reveal>
           <ul className="cap-includes">

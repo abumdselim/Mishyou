@@ -123,6 +123,7 @@ export default function AboutPage() {
               <p className="h5-label">(Capabilities)</p>
               <h2 className="h2">What I do</h2>
             </div>
+            <p className="section-header__count" aria-hidden="true">(04)</p>
           </div>
           <Reveal>
             <div className="services-list">

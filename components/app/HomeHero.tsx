@@ -211,6 +211,10 @@ export default function HomeHero() {
       {/* ---- bottom: the role caption + CTAs (owner: role low, no location) */}
       <div className="hero__bottom">
         <div className="hero__role" data-hero-role data-hero-fade>
+          <p className="hero__status">
+            <span className="hero__status-dot" aria-hidden="true" />
+            Available for new projects
+          </p>
           <h1 className="h4">
             {site.role}
             <span className="sr-only">: {site.name}</span>

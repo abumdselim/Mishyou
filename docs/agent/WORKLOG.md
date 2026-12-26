@@ -1,5 +1,30 @@
 # WORKLOG (newest first)
 
+## 2026-12-25 — v2.9: editorial systems polish ("improve more more")
+
+- **hero availability status**: blue pulse dot + "Available for new
+  projects" (tracked uppercase, soft white) above the role line; pulse
+  off under prefers-reduced-motion
+- **editorial index counters**: right-aligned soft "(03)" on section
+  headers — home Capabilities/Projects/Writings, about "What I do" (04),
+  capability pages services + related work (dynamic padStart counts)
+- **capability page intro icons**: discipline icon (web/chip/advisory)
+  inline after the "(Capabilities)" label — contact-label pattern. CSS
+  lesson: `.page-header .h5-label` (line 1867) sets display:block at
+  (0,2,0) — needed `p.cap-intro__label` (0,2,1) to win regardless of
+  order; flex verified in DOM (sameLine true)
+- **service titles bump**: .cap-services__title 1.85→2.15em max so the
+  sub-hierarchy holds under the 3.4em discipline names
+- **theme scrollbar**: thin, mid-ink thumb (visible on light + dark),
+  webkit + Firefox scrollbar-width/color
+- deliberately skipped: post-card dates (no date data in content — do
+  not invent), text-link underline animation (risk > reward), work-row
+  indices (4-col grid rhythm is right as is)
+
+QA: tsc/eslint/build clean; 9 captures 1440+375 (hero both, counters,
+services, about, cap intro) — no overflow, no page errors; label icon
+verified inline via DOM metrics + zoom crops.
+
 ## 2026-12-25 — v2.8.1: capability discipline titles match product-row type scale (owner: "Products-এর মতো Capabilities-ও")
 
 `.cap-card__title` now speaks the work-row scale exactly:

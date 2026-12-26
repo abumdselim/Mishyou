@@ -18,6 +18,7 @@ export type CapabilityService = {
 
 export type Capability = {
   slug: string;
+  icon: IconName;
   title: string;
   tagline: string; // row + page subtitle
   lead: string; // page opener
@@ -30,6 +31,7 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     slug: 'design-development',
+    icon: 'web',
     title: 'Design & Developments',
     tagline: 'Implementation from your idea — plan, execute, care.',
     lead: 'One practice from the first sketch to the shipped product: the idea gets planned, the plan gets built, and the build gets cared for after launch.',
@@ -66,6 +68,7 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'automation-ai',
+    icon: 'chip',
     title: 'Automation & AI',
     tagline: 'AI that earns its place, automation that survives real workdays.',
     lead: "AI in a product is not decoration. It should read the user's own data, surface what actually matters, and explain itself in plain language — while a professional stays in charge of every decision.",
@@ -102,6 +105,7 @@ export const capabilities: Capability[] = [
   },
   {
     slug: 'consultancy',
+    icon: 'advisory',
     title: 'Consultancy',
     tagline: 'A second brain for teams that ship.',
     lead: 'For teams that already build and want a sharper eye: technical advisory, architecture reviews, design-direction calls, and honest answers about where AI actually earns its place.',
