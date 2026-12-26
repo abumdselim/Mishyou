@@ -43,9 +43,16 @@ export default function HomePage() {
             <h2 className="h2">Capabilities</h2>
             <p className="h5-label section-header__sub">What I do &amp; what I offer to do</p>
           </div>
-          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <CapabilityList />
+        <div className="u-left mt-cta">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/capabilities" className="btn-click" data-magnetic="pill" data-fill data-transition-label="Capabilities">
+            <span className="btn-fill" aria-hidden="true" />
+            <span data-magnetic-label>Explore More Capabilities</span>
+            <ArrowIcon />
+          </a>
+        </div>
       </section>
 
       {/* ---- projects ------------------------------------------------------ */}
@@ -53,9 +60,8 @@ export default function HomePage() {
         <div className="section-header">
           <div>
             <h2 className="h2">Projects</h2>
-            <p className="section-header__sub-bold">That I built, teams I lead</p>
+            <p className="h5-label section-header__sub">That I built, teams I lead</p>
           </div>
-          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <WorkList />
         <div className="u-left mt-cta">
@@ -82,7 +88,6 @@ export default function HomePage() {
             <h2 className="h2">Writings</h2>
             <p className="h5-label section-header__sub">Case studies, Blogs &amp; Opinions</p>
           </div>
-          <p className="section-header__count" aria-hidden="true">(03)</p>
         </div>
         <PostGrid />
       </section>

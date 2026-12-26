@@ -21,8 +21,9 @@ Writings → Researches & Collaborations → socials (icon-only) → simple foot
    PHP/Kirby + Barba site; the Barba sync:true curtain semantics were re-built
    on the App Router with a link-interception transition controller
    (`lib/transition.ts`).
-3. Content: owner-provided identity (socials, email, Intactic domain, three
-   flagship projects, real portraits, Intactic brand banner). Article copy is
+3. Content: owner-provided identity (socials, email, Intactic domain, four
+   flagship projects — Intactic, Ongko, Ainangon, Standby.im — real portraits,
+   Intactic brand banner). Article copy is
    an owner-review draft (see PROJECT_STATE).
 
 ## Source of truth

@@ -1,7 +1,14 @@
-# PROJECT STATE — v2.9 (2026-12-25)
+# PROJECT STATE — v3.0 (2026-12-26)
 
 ## Done
 
+- **v3.0 Standby.im case + owner fixes (2026-12-26)**: fourth project
+  added from the owner's blueprint package (sby-main.zip) with real
+  imagery (live screenshots + shipped diagrams); Projects sub-line back
+  to h5-label weight; all "(03)" counters removed; Explore More added
+  under home Capabilities. Owner also supplied MASTER AGENT CHARTER v4
+  (upload/Master.txt) — binding for future tasks. QA clean (12
+  captures, tsc/eslint/build, no overflow/errors).
 - **v2.9 editorial systems polish (2026-12-25, "improve more more")**:
   hero availability status with pulse dot; editorial "(03)" section
   counters (home/about/capability pages, dynamic); discipline icons on

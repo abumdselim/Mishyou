@@ -1,4 +1,4 @@
-/** projects.ts — the three flagship works. Descriptions are the owner's own words. */
+/** projects.ts — the flagship works. Descriptions are the owner's own words. */
 
 export type Block =
   | { kind: 'text'; title?: string; body: string[]; bg?: string }
@@ -122,6 +122,64 @@ export const projects: Project[] = [
           'The result is a chamber that spends less time on administration and more time on advocacy.',
         ],
         bg: '#E9EAEB',
+      },
+    ],
+  },
+  {
+    slug: 'standby',
+    title: 'Standby.im',
+    field: 'SaaS Product',
+    tagline: 'Your Telegram is your helpdesk',
+    image: '/images/project-standby.webp',
+    description:
+      'A website chat widget whose inbox is Telegram — visitor messages land in the owner’s Telegram in under a second, live at standby.im.',
+    live: 'https://standby.im',
+    caseBlocks: [
+      {
+        kind: 'text',
+        title: 'Your Telegram is your helpdesk',
+        body: [
+          'Standby is a website chat widget whose inbox is Telegram. A visitor opens the chat on any site, the message lands in the owner’s Telegram instantly, and a reply typed under that notification routes back to the exact visitor’s window in under a second. No second app to open, no separate inbox to babysit.',
+          'It is live today at standby.im: registration, the Mini App dashboard, team answering and premium self-serve checkout, all running on a single Cloudflare Worker at a monthly cost of zero.',
+        ],
+      },
+      {
+        kind: 'image',
+        image: '/images/project-standby-widget.webp',
+        variant: 'device',
+        caption: 'The live demo on standby.im — a real visitor message in flight, delivered with the double tick; the answer comes back from Telegram.',
+      },
+      {
+        kind: 'text',
+        title: 'Built so a customer message is never lost',
+        body: [
+          'Every message is durable in D1 before Telegram is ever called. If Telegram is down, a D1 outbox with exponential backoff keeps reconciling for 24 hours — a crash or an outage loses nothing.',
+          'Routing is an invariant, not a guard: one visitor message equals one notification equals one stored telegram_message_id, and replies route only by the anchor they reply to. The broadcast-reply bug that haunts this category is structurally impossible here. Multi-tenancy was in the first schema — every row keys to a site, every query is owner-scoped.',
+        ],
+      },
+      {
+        kind: 'image',
+        image: '/images/standby-flow.webp',
+        caption: 'Anatomy of one message: the steps between a visitor’s keyboard and the owner’s Telegram, and back.',
+      },
+      {
+        kind: 'image',
+        image: '/images/standby-architecture.webp',
+        caption: 'The whole system: one Worker, three stores with three contracts, Telegram as the only external dependency.',
+      },
+      {
+        kind: 'text',
+        title: 'Honest capacity, measured not modeled',
+        body: [
+          'The synthetic load test runs the real handlers against real D1 and audits the live schema: ten rows written per visitor message, twenty-one per full round-trip. That math means the free-tier cap of 100k rows written per day buys roughly 4,700 round-trips a day, about ten thousand visitor messages.',
+          'The plan split keeps the promise honest: Free covers 100 visitor messages a day with compressed photos; Premium unlocks fair-use unlimited messaging, full-quality media up to 8 MB, 365-day history, team answering and the monthly Telegram report with CSV and HTML exports.',
+        ],
+        bg: '#E9EAEB',
+      },
+      {
+        kind: 'logo',
+        image: '/images/standby-lockup.webp',
+        note: 'The Standby mark: the hexagon stands for stability, the diagonal band for the transition between the two planes, visitor and owner.',
       },
     ],
   },
