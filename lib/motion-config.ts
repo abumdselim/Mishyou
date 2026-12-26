@@ -72,12 +72,12 @@ export const M = {
   /** Hero parallax — measured px ranges (research §A 9). Poster Depth
    *  full-bleed: the photo fills the hero, so the scrub keeps a small
    *  drift and scales UP (never below 1 — the -3% bleed keeps every
-   *  edge covered) while the two name lines slide APART (±nameRange). */
+   *  edge covered); the display name stays put (owner: one bold line,
+   *  no slide-apart on a single row). */
   hero: {
     portraitRange: 60,
     portraitScale: 1.18,
     roleRange: -45,
-    nameRange: -337,
     arrowDeg: 90,
   },
   clock: { timeZone: 'Asia/Dhaka', tick: 1000 },

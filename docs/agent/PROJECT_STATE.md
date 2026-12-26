@@ -1,6 +1,11 @@
-# PROJECT STATE — v3.0.1 (2026-12-26) — LIVE
+# PROJECT STATE — v3.1 (2026-12-26) — LIVE
 
 ## Done
+
+- **v3.1 hero (2026-12-26)**: owner-screenshot pass — name one bold line
+  (min(9.7vw,21vh), 700) on all viewports, status tag removed, portrait
+  lifted (-6vh desktop / -4vh phones); slide-apart scrub dropped.
+  Deployed to mishu.dev, smoke-verified.
 
 - **v3.0.1 deploy (2026-12-26)**: mishu.dev runs v3.0 via Cloudflare Pages
   project `mishu` (wrangler direct upload, branch main = production).

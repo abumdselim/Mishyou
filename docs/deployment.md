@@ -1,17 +1,21 @@
 # Deployment
 
-## Current live state (2026-12-26, v3.0)
+## Current live state (2026-12-26, v3.1)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
-  — running **v3.0** (Standby.im as the fourth project with a full case page
-  built from the owner's blueprint package; Projects sub-line back to the
-  h5-label weight; all "(03)" section counters removed; "Explore More
-  Capabilities" CTA under the home Capabilities section), deployed
-  2026-12-26 (commit 5ccfe9f, 84 files uploaded / 41 reused; deployment alias
-  `ec9bc871.mishu-3yc.pages.dev`); production smoke: home 200 with the new
-  CTA + Standby.im row, zero `section-header__count` markup,
-  `/work/standby` 200 with case content, `/work` 200 with four rows,
-  `/images/standby-flow.webp` 200
+  — running **v3.1** (hero per owner screenshot 2026-12-26: the display name
+  "Selim M Mishu" is ONE bold line on mobile and PC — font-size
+  min(9.7vw, 21vh), weight 700, staircase rows removed; "Available for new
+  projects" status tag removed from the hero with its CSS/keyframes; the
+  portrait rides higher on every device — desktop -6vh, phones -4vh; the
+  two-line slide-apart scrub dropped as meaningless on one row). v3.0
+  underneath: Standby.im fourth project + full case page, h5-label
+  sub-line, no "(03)" counters, Explore More under Capabilities.
+  Deployed 2026-12-26 (deployment alias `36d56ed1.mishu-3yc.pages.dev`);
+  hero verified playwright-measured: one line, no overflow at
+  320/375/430/768/1024/1280/1440/1920 and short 844×390 + 660×400;
+  production smoke below in the worklog. Previous v3.0 deploy: commit
+  5ccfe9f, alias `ec9bc871.mishu-3yc.pages.dev`.
 - **https://www.mishu.dev** — also attached (same deployment)
 - Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
   is taken by another account; the production alias is mishu-3yc.pages.dev)

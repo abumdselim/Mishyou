@@ -279,34 +279,6 @@ h4 {
   color: var(--color-text-soft);
 }
 
-.hero__status {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-bottom: 0.85em;
-  font-size: 0.78em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(235, 236, 240, 0.72);
-}
-
-.hero__status-dot {
-  flex: none;
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: var(--color-blue);
-  animation: status-pulse 2.6s ease-out infinite;
-}
-
-@keyframes status-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(69, 92, 233, 0.5); }
-  70%, 100% { box-shadow: 0 0 0 0.5em rgba(69, 92, 233, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__status-dot { animation: none; }
-}
 
 html {
   scrollbar-width: thin;
@@ -1085,25 +1057,25 @@ body.scrolled .site-header__menu {
   z-index: 3;
 }
 
-/* "SELIM M" flush left, "MISHU" flush right — the staircase the portrait
-   bridges (owner: the display name is the full "Selim M Mishu").
-   The type sits IN FRONT of the photo: every letter stays readable while
-   the layering keeps the poster depth (reference DNA: name over portrait). */
+/* One bold display line — the owner's full "Selim M Mishu" on a single
+   row on mobile and PC (owner request 2026-12-26). The type sits IN FRONT
+   of the photo: every letter stays readable while the layering keeps the
+   poster depth (reference DNA: name over portrait). Sized to fill the
+   container without ever wrapping: the uppercase name is ~8.4em wide, so
+   9.7vw keeps 320px (pad 8vw) through 1920px (pad 7.5rem cap) on one line
+   — playwright-measured scrollWidth < clientWidth at every breakpoint. */
 .big-name {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 2vh, 2rem);
   padding-inline: var(--container-pad);
   position: relative;
   z-index: 3;
   color: #fff;
   text-transform: uppercase;
-  /* sized by width AND height so a 720px-tall laptop never clips the
-     second line or pushes the role/CTA block below the fold — and low
-     enough that the portrait's face stays clear above the letters */
-  font-size: min(19vw, 23vh, 22em);
+  /* height-capped so a 720px-tall laptop never pushes the role/CTA block
+     below the fold — and low enough that the portrait's face stays clear
+     above the letters */
+  font-size: min(9.7vw, 21vh);
   line-height: 0.84;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.02em;
   /* poster legibility — a faint drop shadow keeps the white lines crisp
      where they cross the photo's brighter backdrop zones */
@@ -1127,9 +1099,6 @@ body.scrolled .site-header__menu {
   will-change: transform;
 }
 
-.big-name .row-mask--2 {
-  align-self: flex-end;
-}
 
 /* the portrait: a centred SQUARE at min(88vw, 86vh) — v2.6 zooms the whole
    photo further out on every viewport (owner request), so the subject reads
@@ -1165,9 +1134,10 @@ body.scrolled .site-header__menu {
   flex: none;
   width: min(88vw, 86vh);
   /* landscape screens: lift the medallion so the eyes/glasses clear the
-     first display line (measured 1280×720 → 1920×1080); the shirt stays
-     behind the letters — the poster's depth cue survives */
-  transform: translateY(-3vh);
+     display line (measured 1280×720 → 1920×1080) — owner 2026-12-26 wants
+     the photo a touch higher still; the shirt stays behind the letters —
+     the poster's depth cue survives */
+  transform: translateY(-6vh);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -2419,17 +2389,9 @@ body.scrolled .site-header__menu {
     padding-bottom: 0.4vh;
   }
 
-  .big-name {
-    /* 19vw: "SELIM M" + word-spacing needs guaranteed slack at 320–430
-       (21vw measured 1–2px — one fallback-font rounding from shaving M) */
-    font-size: 19vw;
-    gap: clamp(0.5rem, 1.5vh, 1.25rem);
-  }
-
   .hero__portrait-frame {
-    /* phones are portrait: the face already clears the type with room —
-       keep the medallion optically centred, no lift */
-    transform: none;
+    /* phones: owner 2026-12-26 — the photo rides a little higher */
+    transform: translateY(-4vh);
   }
 
   .hero__role {
@@ -2475,11 +2437,11 @@ body.scrolled .site-header__menu {
    square, -6vh lift — the eyes clear the type everywhere (measured:
    844×390 +34px, 660×400 +33px, 960×540 +97px, 740×360 +23px) and the
    portrait stays fully inside the fold. Placed AFTER the ≤720px hero
-   overrides so it wins on narrow short screens as well (mobile
-   `transform: none` and `19vw` are same-specificity). */
+   overrides so it wins on narrow short screens as well (the mobile
+   lift and the one-line type cap are same-specificity). */
 @media (max-height: 560px) {
   .big-name {
-    font-size: min(19vw, 16vh);
+    font-size: min(9.7vw, 16vh);
   }
 
   .hero__portrait-frame {

@@ -5,10 +5,10 @@
  * The graded colour studio portrait sits as a centred square (min(88vw,
  * 86vh)) on the charcoal field, edges dissolving into a warm key-light
  * wash that bridges the photo's umber backdrop into the site charcoal;
- * the two giant display lines ("SELIM M" flush left, "MISHU" flush
- * right — the owner's full display name) cross the poster IN FRONT.
+ * the owner's full display name crosses the poster IN FRONT as one
+ * bold line (owner request 2026-12-26: one line on mobile and PC).
  * The role line sits at the bottom as the single quiet caption, right
- * above the CTA row (owner request: no location line).
+ * above the CTA row (owner request: no location line, no status tag).
  *
  * Choreography (all from the closed interaction catalogue — DESIGN_SYSTEM.md):
  *   enter  : portrait zooms OUT from 1.12 and settles (expo.out), name rows
@@ -16,9 +16,8 @@
  *            `site:enter` signal so it starts the instant the curtain lifts.
  *   scroll : the photo scales UP to 1.18 and drifts gently down (edge-safe:
  *            the layer carries a -3% bleed and the square never fills the
- *            viewport, so no edge ever shows) while the two name lines slide
- *            APART ("SELIM M" left, "MISHU" right) so the gap widens as you
- *            scroll; the arrow turns.
+ *            viewport, so no edge ever shows) and rides a little higher on
+ *            every device (owner request); the arrow turns.
  *   hover  : the portrait follows the pointer, heavily lerped.
  */
 import { useEffect, useRef } from 'react';
@@ -102,25 +101,6 @@ export default function HomeHero() {
           scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
         },
       );
-      // name lines slide APART — the gap widens as you scroll
-      gsap.fromTo(
-        '[data-hero-line-1]',
-        { x: 0 },
-        {
-          x: M.hero.nameRange * k,
-          ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
-        },
-      );
-      gsap.fromTo(
-        '[data-hero-line-2]',
-        { x: 0 },
-        {
-          x: -M.hero.nameRange * k,
-          ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
-        },
-      );
       // arrow rotates 90° on scrub — desktop only (reference parity)
       if (window.matchMedia('(min-width: 721px)').matches) {
         gsap.fromTo(
@@ -192,17 +172,7 @@ export default function HomeHero() {
                 rowRefs.current[0] = el;
               }}
             >
-              Selim M
-            </span>
-          </span>
-          <span className="row-mask row-mask--2" data-hero-line-2>
-            <span
-              className="row"
-              ref={(el) => {
-                rowRefs.current[1] = el;
-              }}
-            >
-              Mishu
+              Selim M Mishu
             </span>
           </span>
         </h2>
@@ -211,10 +181,6 @@ export default function HomeHero() {
       {/* ---- bottom: the role caption + CTAs (owner: role low, no location) */}
       <div className="hero__bottom">
         <div className="hero__role" data-hero-role data-hero-fade>
-          <p className="hero__status">
-            <span className="hero__status-dot" aria-hidden="true" />
-            Available for new projects
-          </p>
           <h1 className="h4">
             {site.role}
             <span className="sr-only">: {site.name}</span>

@@ -1,5 +1,26 @@
 # WORKLOG (newest first)
 
+## 2026-12-26 — v3.1: hero — one bold name line, no status tag, portrait lift
+
+Owner sent a mobile screenshot (hero) with three asks: the name must be
+bold and stay on ONE line on mobile and PC; "Available for new projects"
+must go; the portrait a touch higher.
+
+- components/app/HomeHero.tsx: the staircase rows ("Selim M" / "Mishu")
+  became a single masked row with the full name; the ±nameRange
+  slide-apart scrub removed (meaningless on one row — motion-config key
+  dropped); the hero__status <p> removed.
+- app/globals.css: .big-name → one line, min(9.7vw, 21vh), weight 700;
+  .row-mask--2 dead rule removed; status tag CSS + status-pulse keyframes
+  + reduced-motion rule removed; portrait lift desktop -3vh → -6vh,
+  phones none → -4vh; short-viewport cap min(9.7vw, 16vh).
+- Verification: tsc/eslint/build clean; playwright-measured the row at
+  320/375/430/768/1024/1280/1440/1920 and short 844×390 + 660×400 — one
+  line, zero overflow, weight 700 everywhere; hero screenshots checked on
+  375 / 1440 / 844×390 (name in front of photo, face clears the type).
+- Deployed to production (wrangler pages deploy, branch main), alias
+  36d56ed1.mishu-3yc.pages.dev; smoke on mishu.dev below.
+
 ## 2026-12-26 — v3.0.1: deployed to production
 
 Owner supplied Cloudflare credentials and asked for push + deploy. Token
