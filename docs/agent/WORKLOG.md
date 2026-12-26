@@ -1,5 +1,17 @@
 # WORKLOG (newest first)
 
+## 2026-12-26 — v3.0.1: deployed to production
+
+Owner supplied Cloudflare credentials and asked for push + deploy. Token
+verified against the Pages API; Pages project `mishu` found (custom domain
+mishu.dev). Fresh `npm run build` (0 errors), direct upload via
+`wrangler pages deploy out --project-name=mishu --branch=main` — 84 files
+uploaded, 41 reused. Production smoke on mishu.dev: home 200 with "Explore
+More Capabilities" + Standby.im row, no counter markup, /work/standby 200
+with case content, /work 200 (four rows), diagram asset 200. R2 credentials
+not needed (static site; reserved for future media). docs/deployment.md
+live-state updated to v3.0. Commit: docs only.
+
 ## 2026-12-26 — v3.0: Standby.im case + owner feedback fixes
 
 Owner provided the full Standby.im blueprint package (upload: Master.txt

@@ -1,7 +1,11 @@
-# PROJECT STATE — v3.0 (2026-12-26)
+# PROJECT STATE — v3.0.1 (2026-12-26) — LIVE
 
 ## Done
 
+- **v3.0.1 deploy (2026-12-26)**: mishu.dev runs v3.0 via Cloudflare Pages
+  project `mishu` (wrangler direct upload, branch main = production).
+  Smoke-verified on production (home, /work, /work/standby, diagram asset).
+  Deploy/rollback procedure: docs/deployment.md. R2 keys unused so far.
 - **v3.0 Standby.im case + owner fixes (2026-12-26)**: fourth project
   added from the owner's blueprint package (sby-main.zip) with real
   imagery (live screenshots + shipped diagrams); Projects sub-line back

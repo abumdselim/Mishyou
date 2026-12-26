@@ -1,15 +1,17 @@
 # Deployment
 
-## Current live state (2026-12-25, v2.5)
+## Current live state (2026-12-26, v3.0)
 
 - **https://mishu.dev** — production (Cloudflare Pages, custom domain, active)
-  — running **v2.5** (8-point refinement pass: hero name gap, no capability
-  numbers, Projects bold subtitle, marquee removed, Read, research hidden,
-  footer circle arrow parallel + hover, inner Home/Back pill), deployed
-  2026-12-25 (commit e70245c, 106 files); live smoke: marquee/research
-  absent, no "Read more", bold subtitle present, includes without numbers,
-  pill "Home" → curtain to /, circle label inline, zero console errors;
-  screenshots verified on live (mobile hero, footer hover)
+  — running **v3.0** (Standby.im as the fourth project with a full case page
+  built from the owner's blueprint package; Projects sub-line back to the
+  h5-label weight; all "(03)" section counters removed; "Explore More
+  Capabilities" CTA under the home Capabilities section), deployed
+  2026-12-26 (commit 5ccfe9f, 84 files uploaded / 41 reused; deployment alias
+  `ec9bc871.mishu-3yc.pages.dev`); production smoke: home 200 with the new
+  CTA + Standby.im row, zero `section-header__count` markup,
+  `/work/standby` 200 with case content, `/work` 200 with four rows,
+  `/images/standby-flow.webp` 200
 - **https://www.mishu.dev** — also attached (same deployment)
 - Pages project: `mishu` (subdomain `mishu-3yc.pages.dev` — "mishu" subdomain
   is taken by another account; the production alias is mishu-3yc.pages.dev)
